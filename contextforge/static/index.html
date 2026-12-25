@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContextForge</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1 class="mark"><span class="a">Context</span><span class="b">Forge</span></h1>
+  <nav aria-label="Views">
+    <button data-view="merge">Merge</button>
+    <button data-view="bisect">Bisect</button>
+    <button data-view="graph">Graph</button>
+    <button data-view="history">History</button>
+  </nav>
+  <button class="line" data-act="open-import">Add a chat</button>
+</header>
+<main id="main" tabindex="-1"></main>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

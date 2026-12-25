@@ -1,0 +1,63 @@
+[
+ {
+  "uuid": "demo-a",
+  "name": "Field app architecture",
+  "chat_messages": [
+   {
+    "uuid": "a0",
+    "sender": "human",
+    "text": "I'm planning a field survey app for our campus biodiversity club. Volunteers walk the wetland trail and log birds and plants. The trail has almost no phone signal. What should the storage look like?"
+   },
+   {
+    "uuid": "a1",
+    "sender": "assistant",
+    "text": "With no signal, the phone has to hold the data first and send it later. A small embedded database fits: one file, no server on the trail. You could also keep plain JSON files, but queries get slow once you have a season of records."
+   },
+   {
+    "uuid": "a2",
+    "sender": "human",
+    "text": "Makes sense. We'll use SQLite as the database on each phone. The app must work offline for a full day of recording."
+   },
+   {
+    "uuid": "a3",
+    "sender": "assistant",
+    "text": "Good. Then treat upload as a separate step. Each phone keeps a queue, and every record gets an ID created on the phone, so two volunteers never clash."
+   },
+   {
+    "uuid": "a4",
+    "sender": "human",
+    "text": "Agreed, record IDs are created on the phone. Photos must be limited to 5 MB each, otherwise the upload queue will choke. I measured last season's data: 1,840 records and about 3 GB of photos."
+   },
+   {
+    "uuid": "a5",
+    "sender": "assistant",
+    "text": "At that size a nightly upload over hostel Wi-Fi is realistic. Two people may still edit the same sighting. Keeping both versions for review is safer than overwriting."
+   },
+   {
+    "uuid": "a6",
+    "sender": "human",
+    "text": "Decision: sync runs once a night over Wi-Fi and keeps both versions when two people edit a record. Now the interface. People hold binoculars in the other hand."
+   },
+   {
+    "uuid": "a7",
+    "sender": "assistant",
+    "text": "Then the main screen should need one thumb. Put a large record button at the bottom, and let species, count and photo be filled in any order."
+   },
+   {
+    "uuid": "a8",
+    "sender": "human",
+    "text": "We'll make the record button reachable with one thumb. The form must save a draft after every field. We ruled out a map on the first screen because it drains the battery."
+   },
+   {
+    "uuid": "a9",
+    "sender": "assistant",
+    "text": "A list of today's sightings can take its place. When do you want to launch?"
+   },
+   {
+    "uuid": "a10",
+    "sender": "human",
+    "text": "We'll launch the pilot on 14 February, in time for the winter bird count. Still open question: whether the plant list needs Hindi names in the first version."
+   }
+  ]
+ }
+]

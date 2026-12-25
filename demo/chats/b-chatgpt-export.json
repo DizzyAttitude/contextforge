@@ -1,0 +1,212 @@
+[
+ {
+  "title": "Volunteer interviews",
+  "mapping": {
+   "root": {
+    "id": "root",
+    "message": null,
+    "parent": null,
+    "children": [
+     "b0"
+    ]
+   },
+   "b0": {
+    "id": "b0",
+    "parent": "root",
+    "children": [
+     "b1"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "I interviewed people about our wetland survey app and want to turn that into requirements. I spoke to 12 volunteers and 2 faculty members."
+      ]
+     }
+    }
+   },
+   "b1": {
+    "id": "b1",
+    "parent": "b0",
+    "children": [
+     "b2"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "What did they have trouble with last season? The strongest requirements usually come from what they already work around."
+      ]
+     }
+    }
+   },
+   "b2": {
+    "id": "b2",
+    "parent": "b1",
+    "children": [
+     "b3"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "9 of the 12 volunteers lost records when their signal dropped. So the app must work offline for a full day of recording. 7 volunteers reported they write on paper first because typing outdoors is slow."
+      ]
+     }
+    }
+   },
+   "b3": {
+    "id": "b3",
+    "parent": "b2",
+    "children": [
+     "b4"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "That points to quick capture and a shared place for faculty to read results. Faculty will want to query across all volunteers."
+      ]
+     }
+    }
+   },
+   "b4": {
+    "id": "b4",
+    "parent": "b3",
+    "children": [
+     "b5"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Yes. Faculty told us they need to export a CSV every month for the state biodiversity register. We'll use PostgreSQL as the database so faculty can query everything in one place."
+      ]
+     }
+    }
+   },
+   "b5": {
+    "id": "b5",
+    "parent": "b4",
+    "children": [
+     "b6"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "A hosted database adds a running cost. Is there a budget?"
+      ]
+     }
+    }
+   },
+   "b6": {
+    "id": "b6",
+    "parent": "b5",
+    "children": [
+     "b7"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "The budget is 6,000 rupees for the whole year, so hosting has to fit inside it. Many volunteers have older phones with little space, so photos must be limited to 2 MB each before upload."
+      ]
+     }
+    }
+   },
+   "b7": {
+    "id": "b7",
+    "parent": "b6",
+    "children": [
+     "b8"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Location data on rare species is sensitive. Publishing exact nest sites can attract disturbance."
+      ]
+     }
+    }
+   },
+   "b8": {
+    "id": "b8",
+    "parent": "b7",
+    "children": [
+     "b9"
+    ],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Good point. Exact GPS location of rare species must be hidden from public exports. We'll ask every volunteer for consent before their name appears on a record."
+      ]
+     }
+    }
+   },
+   "b9": {
+    "id": "b9",
+    "parent": "b8",
+    "children": [
+     "b10"
+    ],
+    "message": {
+     "author": {
+      "role": "assistant"
+     },
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "And timing? Exams and the bird count both affect turnout."
+      ]
+     }
+    }
+   },
+   "b10": {
+    "id": "b10",
+    "parent": "b9",
+    "children": [],
+    "message": {
+     "author": {
+      "role": "user"
+     },
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Mid-semester exams end on 21 February. We'll launch the pilot on 28 February, once exams are over. We decided against leaderboards because 5 volunteers said they would encourage false sightings."
+      ]
+     }
+    }
+   }
+  },
+  "current_node": "b10"
+ }
+]

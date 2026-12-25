@@ -1,0 +1,17 @@
+{
+  "name": "contextforge",
+  "version": "0.1.0",
+  "description": "Bring single decisions back from another branch or chat, checked against the exact words.",
+  "author": { "name": "Akashdeep Singh" },
+  "homepage": "https://github.com/DizzyAttitude/contextforge",
+  "repository": "https://github.com/DizzyAttitude/contextforge",
+  "license": "MIT",
+  "skills": "./skills/",
+  "hooks": "./hooks/codex.json",
+  "mcpServers": "./hooks/codex.mcp.json",
+  "interface": {
+    "displayName": "ContextForge",
+    "shortDescription": "Merge decisions between branches of a chat",
+    "defaultPrompt": ["Merge the decisions from my other branch into this chat"]
+  }
+}

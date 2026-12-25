@@ -1,0 +1,7 @@
+{
+  "name": "contextforge",
+  "owner": { "name": "Akashdeep Singh" },
+  "plugins": [
+    { "name": "contextforge", "source": "./", "description": "Adds the missing /merge to /branch, for Claude Code and Codex." }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "python3 -I \"${PLUGIN_ROOT}/run.py\" hook", "timeout": 10 }] }
+    ]
+  }
+}

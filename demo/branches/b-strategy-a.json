@@ -1,0 +1,60 @@
+[
+ {
+  "uuid": "demo",
+  "name": "Strategy A",
+  "chat_messages": [
+   {
+    "sender": "human",
+    "text": "I want to work out the product strategy for a revision app for university students. We'll start with one campus before going anywhere else."
+   },
+   {
+    "sender": "assistant",
+    "text": "One campus keeps the feedback loop short. Two things to settle early are who pays and what you can spend before launch."
+   },
+   {
+    "sender": "human",
+    "text": "We'll charge students 99 rupees per month. The launch budget is 50,000 rupees."
+   },
+   {
+    "sender": "assistant",
+    "text": "That gives you room for a small pilot. When do you want it in people's hands, and in which languages?"
+   },
+   {
+    "sender": "human",
+    "text": "We'll launch the app in August, when the semester starts. The app must support Hindi and English."
+   },
+   {
+    "sender": "assistant",
+    "text": "There is a second route: sell to colleges and let students use it free. It changes the price, the sales work and the timing, so it may deserve its own chat."
+   },
+   {
+    "sender": "human",
+    "text": "This is strategy A: colleges pay. I spoke to 6 colleges and 4 told us they already have a budget for quiz tools."
+   },
+   {
+    "sender": "assistant",
+    "text": "So there is an existing budget line. What would they pay for yours, and what do they need to see?"
+   },
+   {
+    "sender": "human",
+    "text": "We'll charge each college 40,000 rupees per year, so students never pay per month."
+   },
+   {
+    "sender": "assistant",
+    "text": "That is one signature instead of hundreds of small payments. Approval will be slower, though."
+   },
+   {
+    "sender": "human",
+    "text": "Agreed. We'll launch the app in January, because colleges approve new tools once a semester."
+   },
+   {
+    "sender": "assistant",
+    "text": "They will also ask for proof that students use it."
+   },
+   {
+    "sender": "human",
+    "text": "The app must send teachers a weekly progress report. 3 colleges told us students revise more when a teacher can see the streak."
+   }
+  ]
+ }
+]

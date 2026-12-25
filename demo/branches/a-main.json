@@ -1,0 +1,60 @@
+[
+ {
+  "uuid": "demo",
+  "name": "Main strategy",
+  "chat_messages": [
+   {
+    "sender": "human",
+    "text": "I want to work out the product strategy for a revision app for university students. We'll start with one campus before going anywhere else."
+   },
+   {
+    "sender": "assistant",
+    "text": "One campus keeps the feedback loop short. Two things to settle early are who pays and what you can spend before launch."
+   },
+   {
+    "sender": "human",
+    "text": "We'll charge students 99 rupees per month. The launch budget is 50,000 rupees."
+   },
+   {
+    "sender": "assistant",
+    "text": "That gives you room for a small pilot. When do you want it in people's hands, and in which languages?"
+   },
+   {
+    "sender": "human",
+    "text": "We'll launch the app in August, when the semester starts. The app must support Hindi and English."
+   },
+   {
+    "sender": "assistant",
+    "text": "There is a second route: sell to colleges and let students use it free. It changes the price, the sales work and the timing, so it may deserve its own chat."
+   },
+   {
+    "sender": "human",
+    "text": "I moved the college idea to its own branch. I asked 20 students about the price, and 14 told us 99 rupees is too much."
+   },
+   {
+    "sender": "assistant",
+    "text": "Then the price is the first thing to fix. A lower monthly price is easier to test than a new feature."
+   },
+   {
+    "sender": "human",
+    "text": "We'll charge students 49 rupees per month."
+   },
+   {
+    "sender": "assistant",
+    "text": "That halves the income per student, so watch the spending."
+   },
+   {
+    "sender": "human",
+    "text": "Yes, the grant came in smaller. The launch budget is 30,000 rupees."
+   },
+   {
+    "sender": "assistant",
+    "text": "With that budget, word of mouth matters more than advertising."
+   },
+   {
+    "sender": "human",
+    "text": "We'll find the first users through 5 student ambassadors. We ruled out paid ads because they brought the wrong people last time."
+   }
+  ]
+ }
+]

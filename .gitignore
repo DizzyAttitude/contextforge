@@ -1,0 +1,9 @@
+*.db
+*.db-journal
+__pycache__/
+.claude/settings.local.json
+
+# Kept on the author's computer
+deck/
+docs/commercial.md
+docs/demo-script.md
