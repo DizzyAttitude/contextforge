@@ -18,7 +18,7 @@ KINDS = ("decision", "constraint", "fact", "rejected", "question")
 
 def parse_import(name, text):
     """Return [{title, source, messages: [{role, text}]}] from an export or a pasted chat."""
-    stripped = text.strip()
+    stripped = clean(text)
     if not stripped:
         raise ValueError("The file is empty.")
     stem = re.sub(r"\.\w+$", "", name or "").replace("-", " ").replace("_", " ").strip()
@@ -26,7 +26,11 @@ def parse_import(name, text):
         try:
             data = json.loads(stripped)
         except json.JSONDecodeError as e:
-            raise ValueError(f"This looks like JSON but does not parse: {e.msg} at line {e.lineno}.")
+            raise ValueError(f"This looks like JSON but does not parse: {e.msg} at line {e.lineno}. The file may have been cut off.")
+        except RecursionError:
+            raise ValueError("This JSON is nested too deeply to be a chat export.")
+        if isinstance(data, dict) and str(data.get("format")).startswith("contextforge/"):
+            raise ValueError("This is a finished ContextForge context, not a chat. Paste it into a new conversation, or import the project file instead.")
         chats = _from_json(data, stem)
     else:
         chats = [_from_text(stripped, stem)]
@@ -36,20 +40,29 @@ def parse_import(name, text):
     return chats
 
 
+def clean(text):
+    """Text that is safe to store: no half characters, which some exports contain."""
+    return text.encode("utf-8", "replace").decode("utf-8").replace("\0", "").strip() if isinstance(text, str) else ""
+
+
 def _from_json(data, stem):
     if isinstance(data, list) and data and isinstance(data[0], dict) and "role" in data[0]:
-        data = {"title": stem, "messages": data}
+        gemini = isinstance(data[0].get("parts"), list)  # /chat share in Gemini CLI writes a bare list of these
+        data = {"title": stem, "messages": data, "source": "Gemini CLI" if gemini else None}
     out = []
     for c in data if isinstance(data, list) else [data]:
         if not isinstance(c, dict):
             continue
         title = str(c.get("name") or c.get("title") or stem or "Untitled chat")
+        done = len(out)
         if isinstance(c.get("chat_messages"), list):
             out.append(_chat(title, "Claude", [(m.get("sender"), m.get("text") or _content(m.get("content"))) for m in c["chat_messages"] if isinstance(m, dict)]))
         elif isinstance(c.get("mapping"), dict):
             out.append(_chat(title, "ChatGPT", _chatgpt_path(c)))
         elif isinstance(c.get("messages"), list):
-            out.append(_chat(title, str(c.get("source") or "Imported"), [(m.get("role"), _content(m.get("content") or m.get("text"))) for m in c["messages"] if isinstance(m, dict)]))
+            out.append(_chat(title, str(c.get("source") or "Imported"), [(m.get("role"), _content(m.get("content") or m.get("text") or m.get("parts"))) for m in c["messages"] if isinstance(m, dict)]))
+        if len(out) > done and clean(c.get("project")):
+            out[-1]["project"] = clean(c["project"])[:100]
     return out
 
 
@@ -57,6 +70,8 @@ def _content(c):
     if isinstance(c, str):
         return c
     if isinstance(c, dict):
+        if c.get("thought"):  # Gemini marks its private reasoning
+            return ""
         return _content(c.get("parts") or c.get("text"))
     if isinstance(c, list):
         return "\n".join(filter(None, (_content(p) for p in c)))
@@ -65,18 +80,22 @@ def _content(c):
 
 def _chatgpt_path(c):
     """Follow parents from the active node, so regenerated answers are not mixed in."""
-    nodes, seen, path = c["mapping"], set(), []
+    nodes, seen, path = {k: n for k, n in c["mapping"].items() if isinstance(n, dict)}, set(), []
     cur = c.get("current_node") or next((k for k, n in reversed(nodes.items()) if not n.get("children")), None)
     while cur in nodes and cur not in seen:
         seen.add(cur)
         m = nodes[cur].get("message")
-        if m:
-            path.append(((m.get("author") or {}).get("role"), _content(m.get("content"))))
+        if isinstance(m, dict):
+            path.append(((m["author"] if isinstance(m.get("author"), dict) else {}).get("role"), _content(m.get("content"))))
         cur = nodes[cur].get("parent")
     return path[::-1]
 
 
 def _from_text(text, stem):
+    turns = re.split(r"(?m)^## (USER|MODEL) (?:🧑‍💻|✨)\s*$", text)  # the Markdown that Gemini CLI writes
+    if len(turns) > 2:
+        return _chat(stem or "Gemini chat", "Gemini CLI", [(r, re.sub(r"\n+---\s*$", "", t)) for r, t in zip(turns[1::2], turns[2::2])
+                                                           if not t.strip().startswith(("**Tool Command**", "**Tool Response**"))])
     parts = re.split(r"(?im)^\s*(?:#+\s*|\*\*)?(user|you|human|assistant|claude|chatgpt|ai)(?:\*\*)?\s*:\s*(?:\*\*)?", text)
     if len(parts) < 3:
         return _chat(stem or "Handoff", "Document", [("document", text)])
@@ -87,8 +106,8 @@ def _chat(title, source, pairs):
     msgs = []
     for role, text in pairs:
         role = str(role or "").lower()
-        text = (text or "").strip()
-        if role in ("system", "tool") or not text:
+        text = clean(text)
+        if role in ("system", "tool") or not text or text.startswith("<session_context>"):
             continue
         role = "user" if role in ("user", "human", "you") else "document" if role == "document" else "assistant"
         msgs.append({"role": role, "text": text})

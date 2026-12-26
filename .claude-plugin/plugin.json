@@ -1,7 +1,7 @@
 {
   "name": "contextforge",
   "displayName": "ContextForge",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Adds the missing /merge to /branch: bring single decisions back from another branch or chat, checked against the exact words.",
   "author": { "name": "Akashdeep Singh" },
   "homepage": "https://github.com/DizzyAttitude/contextforge",

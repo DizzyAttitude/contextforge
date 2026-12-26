@@ -1,0 +1,59 @@
+{
+ "title": "QR codes",
+ "source": "Codex",
+ "project": "Library seats (demo)",
+ "messages": [
+  {
+   "role": "user",
+   "content": "I want an app that shows students which library seats are free. We'll start with the ground floor of one library."
+  },
+  {
+   "role": "assistant",
+   "content": "A small pilot keeps it honest. Two early choices are how you learn that a seat is taken, and what you can spend."
+  },
+  {
+   "role": "user",
+   "content": "We'll ask students to report free seats by hand. The pilot budget is 20,000 rupees."
+  },
+  {
+   "role": "assistant",
+   "content": "Reports by hand cost nothing, but they go stale. When do you want students to use it?"
+  },
+  {
+   "role": "user",
+   "content": "We'll launch the pilot in March, before the exams. The app must work without an account."
+  },
+  {
+   "role": "assistant",
+   "content": "There are other ways to know that a seat is taken: sensors under the desks, or something students scan. Each one changes the money and the timing, so each deserves its own branch."
+  },
+  {
+   "role": "user",
+   "content": "This branch tries paper. We'll put a printed QR code on every desk. Printing 200 of them costs 1,500 rupees."
+  },
+  {
+   "role": "assistant",
+   "content": "That is cheap. The weak spot is people who leave without telling the app."
+  },
+  {
+   "role": "user",
+   "content": "Students must scan the QR code again when they leave. We'll keep a seat marked as taken for 90 minutes, in case they forget."
+  },
+  {
+   "role": "assistant",
+   "content": "A long hold is fine if most people scan. Can you test that before you build it?"
+  },
+  {
+   "role": "user",
+   "content": "I tried it with 25 students, and 21 scanned the QR code without a reminder."
+  },
+  {
+   "role": "assistant",
+   "content": "That is a strong result for something made of paper. We'll also need a page where librarians reprint a damaged QR code."
+  },
+  {
+   "role": "user",
+   "content": "The pilot budget is 6,000 rupees. We'll launch the pilot in February, because QR codes need no wiring."
+  }
+ ]
+}

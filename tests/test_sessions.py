@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from contextforge import core, mcp, server, sessions
+from contextforge import core, hook, mcp, server, sessions
 
 
 def user(id_, parent, text, **more):
@@ -270,7 +270,7 @@ class Sessions(unittest.TestCase):
         self.assertIn("### Message 5, Person\nActually", self.ask("read_chat", session="main", chat=fork, from_message=5)[0])
         text, bad = self.ask("merge", session="main", chat=fork, into="here", decisions=[self.PICK])
         self.assertFalse(bad, text)
-        self.assertIn("- The launch budget is 30,000 rupees.\n  - This replaces: the launch budget is 50,000 rupees\n", text)
+        self.assertIn("- The launch budget is 30,000 rupees. (message 5)\n  - This replaces: the launch budget is 50,000 rupees\n", text)
         cid = self.db.execute("SELECT id FROM conversations WHERE session=?", (main,)).fetchone()["id"]
         self.assertEqual(self.plan(cid), ["We decided to launch in June.", "The launch budget is 30,000 rupees."])
         self.assertEqual(self.hook("main"), "")  # it is in the conversation already
@@ -293,6 +293,54 @@ class Sessions(unittest.TestCase):
             self.assertTrue(bad)
             self.assertIn("Nothing was changed", text)
         self.assertEqual(self.db.execute("SELECT count(*) FROM updates").fetchone()[0], 0)
+
+    def test_merge_stops_at_a_contradiction_until_the_person_settles_it(self):
+        main, fork = self.fork()
+        silent = {k: v for k, v in self.PICK.items() if k != "replaces"}
+        text, bad = self.ask("merge", session="main", chat=fork, into="here", decisions=[silent])
+        self.assertTrue(bad)
+        self.assertIn("contradict message 1", text)
+        self.assertIn("50,000 rupees", text)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM updates").fetchone()[0], 0)
+        text, bad = self.ask("merge", session="main", chat=fork, into="here", decisions=[{**silent, "alongside": True}])
+        self.assertFalse(bad, text)
+        self.assertIn("This stands alongside: We decided the launch budget is 50,000 rupees.", text)
+
+    def test_merge_names_what_was_left_out(self):
+        main, fork = self.fork()
+        text, _ = self.ask("merge", session="main", chat=fork, into="here", decisions=[{**self.PICK, "relies_on": ["We use SQLite."]}])
+        self.assertIn("relies on a decision that was left out: We use SQLite.", text)
+
+    # ---------- interruptions ----------
+
+    def test_a_session_that_was_cut_off_in_the_middle_of_a_line(self):
+        rows = [json.dumps(r) for r in MAIN + [user("u3", "a2", "We decided the launch budget is 30,000 rupees.")]]
+        self.write("main", rows[:-1] + [rows[-1][:60]])
+        cid, = self.add(sessions.key("main"))
+        self.assertEqual(self.plan(cid)[0], "We decided the launch budget is 50,000 rupees.")
+        self.write("main", rows)  # the tool finishes writing it later
+        self.assertEqual(server.refresh(self.db), {"new": 1})
+        self.assertIn("We decided the launch budget is 30,000 rupees.", self.plan(cid))
+
+    def test_a_stopped_reply_is_not_read_as_a_decision(self):
+        self.write("main", MAIN + [user("u3", "a2", "And the database?"), reply("a3", "u3", "We'll use MongoDB as the data", stop=None), user("u4", "a3", "[Request interrupted by user]")])
+        cid, = self.add(sessions.key("main"))
+        self.assertNotIn("MongoDB", " ".join(self.plan(cid)))
+
+    def test_an_update_is_offered_again_if_the_hand_over_was_cut_off(self):
+        a, b = self.two()
+        self.bring(a, b, "30,000")
+        self.assertIn("30,000", hook.deliver(self.db, sessions.key("main"), 1))
+        self.db.rollback()  # the tool was closed before the hook could finish
+        self.assertIn("30,000", self.hook("main"))
+        self.assertEqual(self.hook("main"), "")
+
+    def test_a_missing_session_file_keeps_what_was_read(self):
+        a, b = self.two()
+        for f in self.claude.glob("projects/*/*.jsonl"):
+            f.unlink()
+        self.assertEqual(server.refresh(self.db), {"new": 0})
+        self.assertEqual(len(self.plan(b)), 2)
 
     def test_a_merged_decision_can_be_replaced_later(self):
         main, fork = self.fork()

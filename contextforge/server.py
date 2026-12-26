@@ -4,11 +4,13 @@ import json
 import mimetypes
 import pathlib
 import sys
+import tempfile
 import traceback
 import urllib.parse
+import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from . import core, sessions
+from . import core, extract, portable, sessions
 from .hook import default_db
 
 ROOT = pathlib.Path(__file__).parent
@@ -16,13 +18,31 @@ DEMO = ROOT.parent / "demo"
 MAX_BODY = 60_000_000
 
 
+DEMO_PROJECT = "Library seats (demo)"
 DEMOS = {"branches": "Revision app plan", "chats": "Field app plan"}
 
 
 def load_demo(db, name):
-    for f in sorted((DEMO / name).glob("*.json")) if name in DEMOS else ():
-        core.import_text(db, f.name, f.read_text("utf-8"))
-    core.create_context(db, DEMOS[name])
+    if name == "project":  # the guided demo always starts fresh
+        core.delete_project(db, DEMO_PROJECT)
+    elif name not in DEMOS:
+        raise ValueError("Unknown demo.")
+    ids = [i for f in sorted((DEMO / name).glob("*.json")) for i in core.import_text(db, f.name, f.read_text("utf-8"))]
+    if name in DEMOS:
+        core.create_context(db, DEMOS[name])
+    return {"ids": ids}
+
+
+def import_file(db, name, text):
+    if '"contextforge/' in text[:200]:
+        try:
+            data = json.loads(extract.clean(text))
+        except ValueError:
+            raise ValueError("This ContextForge file is damaged or was cut off. Nothing was imported.")
+        if isinstance(data, dict) and data.get("format") == portable.FORMAT:
+            ids, missing = portable.load(db, data)
+            return {"ids": ids, "missing": missing}
+    return {"ids": core.import_text(db, name, text), "missing": 0}
 
 
 def list_sessions(db):
@@ -79,7 +99,7 @@ POST = {
     "import-sessions": lambda db, b: sync(db, b["ids"]),
     "refresh": lambda db, b: refresh(db),
     "connect": lambda db, b: connect(b["tool"], bool(b["on"])),
-    "import": lambda db, b: {"ids": core.import_text(db, b["name"], b["text"])},
+    "import": lambda db, b: import_file(db, b["name"], b["text"]),
     "demo": lambda db, b: load_demo(db, b["name"]),
     "branch": lambda db, b: {"id": core.branch(db, b["conversation"], b["message"], b["title"])},
     "message": lambda db, b: core.add_message(db, b["conversation"], b["role"], b["text"]),
@@ -89,8 +109,11 @@ POST = {
     "context": lambda db, b: {"id": core.create_context(db, b["title"])},
     "preview": lambda db, b: core.preview(db, b["context"], b["conversations"], b["picks"], b["choices"]),
     "merge": lambda db, b: {"id": core.merge(db, b["context"], b["conversations"], b["picks"], b["choices"], b["hash"])},
-    "branches": lambda db, b: core.branches(db, b["a"], b["b"], b["picks"], b["keep"]),
-    "bring": lambda db, b: {"done": core.bring(db, b["a"], b["b"], b["picks"], b["keep"], b["hash"])},
+    "branches": lambda db, b: core.branches(db, b["a"], b["b"], b["picks"], b["keep"], b.get("settled", ())),
+    "bring": lambda db, b: {"done": core.bring(db, b["a"], b["b"], b["picks"], b["keep"], b["hash"], b.get("settled", ()))},
+    "leave-out": lambda db, b: core.leave_out(db, b["memory"], b["from"], b["into"], bool(b["on"])),
+    "organise": lambda db, b: core.organise(db, b["conversation"], b.get("title"), b.get("project")),
+    "delete-project": lambda db, b: core.delete_project(db, b["project"]),
     "bisect": lambda db, b: core.bisect(db, b["conversation"], b.get("good", 0), b.get("bad")),
     "undo-updates": lambda db, b: core.undo_updates(db, b["done"]),
     "checkpoint": lambda db, b: {"id": core.checkpoint(db, b["context"], b["label"])},
@@ -147,6 +170,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._run(list_sessions)
         if url.path == "/api/conversation":
             return self._run(lambda db: {"messages": core.path(db, q["id"])})
+        if url.path == "/api/map":
+            return self._run(lambda db: {"chats": core.chart(db, q.get("project") or None)})
+        if url.path == "/api/handoff":
+            return self._run(lambda db: {"text": portable.bundle(db, q.get("project") or None) if q["format"] == "project" else portable.handoff(db, q["id"], q["format"])})
         if url.path == "/api/export":
             return self._run(lambda db: {"text": core.export(db, q["commit"], q["format"])})
         f = (ROOT / "static" / (url.path.lstrip("/") or "index.html")).resolve()
@@ -169,11 +196,19 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     p = argparse.ArgumentParser(prog="contextforge")
-    p.add_argument("do", nargs="?", default="serve", choices=["serve", "connect", "disconnect", "mcp"],
-                   help="connect: let approved updates reach Claude Code and Codex by themselves. disconnect: undo that")
+    p.add_argument("do", nargs="?", default="serve", choices=["serve", "demo", "connect", "disconnect", "mcp"],
+                   help="demo: try it with made-up chats in a database that is thrown away. connect: let approved updates reach Claude Code and Codex by themselves. disconnect: undo that")
     p.add_argument("--port", type=int, default=4173)
     p.add_argument("--db", default=default_db())
+    p.add_argument("--no-open", action="store_true", help="with demo: do not open the browser")
     a = p.parse_args()
+    if a.do == "demo":
+        with tempfile.TemporaryDirectory(prefix="contextforge-demo-") as d:
+            db = core.connect(str(pathlib.Path(d) / "demo.db"))
+            with db:
+                load_demo(db, "project")
+            db.close()
+            return run(str(pathlib.Path(d) / "demo.db"), a.port, None if a.no_open else "/?tour")
     if a.do == "mcp":
         from . import mcp
         return mcp.serve(a.db)
@@ -187,10 +222,22 @@ def main():
         if a.do == "connect":
             print("In Codex, open /hooks once and trust the new hook. Codex skips it until you do.")
         return
-    Handler.db_path = a.db
-    core.connect(a.db).close()
-    print(f"ContextForge is running at http://127.0.0.1:{a.port}", flush=True)
+    run(a.db, a.port)
+
+
+def run(db_path, port, page=None):
+    Handler.db_path = db_path
+    core.connect(db_path).close()
     try:
-        ThreadingHTTPServer(("127.0.0.1", a.port), Handler).serve_forever()
+        srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    except OSError:
+        sys.exit(f"Port {port} is in use, perhaps by ContextForge itself. Open http://127.0.0.1:{port}, or add --port {port + 1}.")
+    print(f"ContextForge is running at http://127.0.0.1:{port}. Press Ctrl+C to stop.", flush=True)
+    if page:
+        webbrowser.open(f"http://127.0.0.1:{port}{page}")
+    try:
+        srv.serve_forever()
     except KeyboardInterrupt:
         pass
+    finally:
+        srv.server_close()

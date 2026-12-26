@@ -150,11 +150,11 @@ class Branches(unittest.TestCase):
     def ids(self, side, *words):
         return [m["id"] for m in self.diff()["sides"][side] if any(w in m["text"] for w in words)]
 
-    def diff(self, picks=(), keep=()):
-        return core.branches(self.db, self.main, self.a, picks, keep)
+    def diff(self, picks=(), keep=(), settled=()):
+        return core.branches(self.db, self.main, self.a, picks, keep, settled)
 
-    def bring(self, picks, keep=()):
-        return core.bring(self.db, self.main, self.a, picks, keep, self.diff(picks, keep)["hash"])
+    def bring(self, picks, keep=(), settled=()):
+        return core.bring(self.db, self.main, self.a, picks, keep, self.diff(picks, keep)["hash"], settled)
 
     def holds(self, cid):
         return " ".join(m["text"] for m in core.memories(self.db, cid))
@@ -181,7 +181,11 @@ class Branches(unittest.TestCase):
         self.assertTrue(all(m["held"] for m in self.diff()["sides"][0] if "budget" in m["text"]))
 
     def test_choosing_a_side_replaces_the_other(self):
-        self.bring(self.ids(1, "40,000"))
+        p = self.ids(1, "40,000")
+        self.assertEqual(self.diff(p)["open"], [{"id": p[0], "why": "clash"}])
+        with self.assertRaises(core.Conflict):  # a contradiction never goes through on a tick alone
+            self.bring(p)
+        self.bring(p, settled=p)
         self.assertNotIn("49 rupees", self.holds(self.main))
         self.assertEqual(self.diff()["clashes"], [])
 
