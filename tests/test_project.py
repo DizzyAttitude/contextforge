@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 from contextforge import core, extract, portable, server
 
@@ -128,6 +129,12 @@ class Project(unittest.TestCase):
         undo, merge = core.history(self.db)
         self.assertEqual((undo["kind"], merge["undone"], merge["can_undo"]), ("undo", True, False))
         self.assertEqual(merge["items"][0]["memory"]["quote"], "We'll put a printed QR code on every desk.")
+
+    def test_history_keeps_its_order_when_the_clock_stands_still(self):
+        with mock.patch("contextforge.core.time.time", return_value=1000.0):  # Windows ticks only every 16 ms on older Pythons
+            for _ in range(2):
+                core.undo_updates(self.db, self.bring("every desk"))
+        self.assertEqual([e["kind"] for e in core.history(self.db)], ["undo", "merge", "undo", "merge"])
 
     def test_a_decision_left_out_stays_left_out_until_it_is_brought(self):
         x, = self.ids("costs 1,500")

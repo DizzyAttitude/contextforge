@@ -738,7 +738,7 @@ def history(db):
     """Every merge between chats, every undo and every decision left out, newest first. Nothing here is ever rewritten."""
     heads = {r["id"]: r["head_id"] for r in db.execute("SELECT id, head_id FROM conversations")}
     sent = {r["message_id"]: dict(r) for r in db.execute("SELECT * FROM updates")}
-    events = [dict(r, items=json.loads(r["items"])) for r in db.execute("SELECT * FROM events")]
+    events = [dict(r, items=json.loads(r["items"])) for r in db.execute("SELECT * FROM events ORDER BY rowid")]
     logged, undone = {e["message_id"] for e in events}, {e["message_id"] for e in events if e["kind"] == "undo"}
     for mid, u in sent.items():
         if mid not in logged:  # merged by a version that kept no history
@@ -753,7 +753,7 @@ def history(db):
     for r in db.execute("SELECT * FROM left_out"):
         events.append({"id": r["memory_id"] + r["into_id"], "created": r["created"], "kind": "left out", "from_id": r["from_id"], "from_title": names.get(r["from_id"], "a deleted chat"),
                        "into_id": r["into_id"], "into_title": names.get(r["into_id"], "a deleted chat"), "items": [{"memory": json.loads(r["item"]), "replaces": []}], "message_id": None})
-    return sorted(events, key=lambda e: -e["created"])
+    return sorted(reversed(events), key=lambda e: -e["created"])  # two entries can share a time on a coarse clock; the later one still comes first
 
 
 def record(db, into, source, decisions, delivered):

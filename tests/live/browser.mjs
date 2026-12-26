@@ -76,8 +76,10 @@ try {
   }
   check("no script errors", !errors.length, errors);
 } catch (e) { failed = true; console.log("FAIL", e.message); } finally {
-  ws?.close(); app.kill(); chrome.kill();
-  await Promise.race([new Promise((r) => chrome.on("exit", r)), sleep(3000)]);
-  fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  const gone = new Promise((r) => chrome.on("exit", r));
+  if (ws?.readyState === 1) ws.send(JSON.stringify({ id: 0, method: "Browser.close" })); // lets Chrome end its helpers, which still write to the folder
+  app.kill(); await Promise.race([gone, sleep(3000)]); chrome.kill();
+  for (let i = 0; i < 20 && fs.existsSync(dir); i++) try { fs.rmSync(dir, { recursive: true, force: true }); } catch { await sleep(250); }
+  if (fs.existsSync(dir)) console.log("Left behind:", dir); // untidy, but no fault of the journey
   process.exit(failed ? 1 : 0);
 }
