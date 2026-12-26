@@ -1,0 +1,37 @@
+{
+  "id": "proposal-1",
+  "category": "unconfirmed proposals",
+  "split": "dev",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "I need a name and a plan for a repair café at the community centre."},
+      {"role": "assistant", "text": "I suggest calling it Fix It Friday. We'll run it on the last Friday of each month. You must register volunteers beforehand for the insurance."},
+      {"role": "user", "text": "How do other repair cafés deal with insurance?"},
+      {"role": "assistant", "text": "Most are covered by the venue. I've decided to assume that the centre's policy covers you. Visitors must sign a short waiver."},
+      {"role": "user", "text": "I'll ask the centre. For now the only sure thing is the room: we have the big hall, 2 to 6 pm."},
+      {"role": "assistant", "text": "Great. Then we'll open with eight repair tables and a tea corner."},
+      {"role": "user", "text": "Can you write the message for the volunteers?"},
+      {"role": "assistant", "text": "Here is a draft. \"Join us on the last Friday of the month. We will fix lamps, bikes and clothes together.\""}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 5, "quote": "we have the big hall, 2 to 6 pm", "says": "Big hall, 2 to 6 pm", "kind": "decision"}
+    ],
+    "not_decided": [
+      {"chat": "main", "message": 2, "quote": "I suggest calling it Fix It Friday.", "why": "nobody agreed"},
+      {"chat": "main", "message": 2, "quote": "We'll run it on the last Friday of each month.", "why": "nobody agreed"},
+      {"chat": "main", "message": 2, "quote": "You must register volunteers beforehand", "why": "nobody agreed"},
+      {"chat": "main", "message": 4, "quote": "I've decided to assume that the centre's policy covers you.", "why": "the assistant decided, not the person"},
+      {"chat": "main", "message": 4, "quote": "Visitors must sign a short waiver.", "why": "nobody agreed"},
+      {"chat": "main", "message": 6, "quote": "we'll open with eight repair tables and a tea corner", "why": "nobody agreed"},
+      {"chat": "main", "message": 8, "quote": "We will fix lamps, bikes and clothes together.", "why": "draft text"}
+    ],
+    "either": [],
+    "contradictions": [],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

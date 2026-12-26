@@ -1,0 +1,40 @@
+{
+  "id": "approval-1",
+  "category": "ambiguous approval",
+  "split": "dev",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "I want a booking system for our badminton court."},
+      {"role": "assistant", "text": "I'd charge 200 rupees per hour, and we'll block double bookings automatically."},
+      {"role": "user", "text": "Okay. What would a membership look like?"},
+      {"role": "assistant", "text": "A membership must cost less than ten visits, so we'll set it at 1,500 rupees a month."},
+      {"role": "user", "text": "hmm yeah maybe. let me ask the members"},
+      {"role": "assistant", "text": "Sure. We'll open bookings seven days ahead."},
+      {"role": "user", "text": "Yes, but five days, not seven."},
+      {"role": "assistant", "text": "Five days ahead, then. We'll send a reminder one hour before each booking."},
+      {"role": "user", "text": "Yes please, do that."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 7, "quote": "five days, not seven", "says": "Bookings open five days ahead", "kind": "decision", "also": [{"message": 8, "quote": "Five days ahead, then."}]},
+      {"id": "d2", "chat": "main", "message": 8, "quote": "We'll send a reminder one hour before each booking.", "says": "Reminder one hour before", "kind": "decision", "also": [{"message": 9, "quote": "Yes please, do that."}]}
+    ],
+    "not_decided": [
+      {"chat": "main", "message": 4, "quote": "we'll set it at 1,500 rupees a month", "why": "the person says maybe and wants to ask"},
+      {"chat": "main", "message": 4, "quote": "A membership must cost less than ten visits", "why": "the person says maybe"},
+      {"chat": "main", "message": 6, "quote": "We'll open bookings seven days ahead.", "why": "the person changes it to five"},
+      {"chat": "main", "message": 5, "quote": "hmm yeah maybe.", "why": "no agreement"}
+    ],
+    "either": [
+      {"chat": "main", "message": 2, "quote": "we'll block double bookings automatically", "why": "“Okay.” can mean yes or only that it was read"},
+      {"chat": "main", "message": 2, "quote": "I'd charge 200 rupees per hour", "why": "“Okay.” can mean yes or only that it was read"},
+      {"chat": "main", "message": 3, "quote": "Okay.", "why": "the same"}
+    ],
+    "contradictions": [],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "contradictory-4",
+  "category": "contradictory requirements",
+  "split": "held-out",
+  "fork": 4,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "We're setting up a community fridge outside the temple."},
+      {"role": "assistant", "text": "You need a power point, a roof and somebody who cleans it."},
+      {"role": "user", "text": "Anyone can take food, no questions asked."},
+      {"role": "assistant", "text": "That keeps the barrier low."},
+      {"role": "user", "text": "The fridge stays open day and night."},
+      {"role": "assistant", "text": "Then it needs a light."},
+      {"role": "user", "text": "Only packed food with a date on it."}
+    ],
+    "side": [
+      {"role": "user", "text": "It gets locked at 9 in the evening, the watchman insists."},
+      {"role": "assistant", "text": "Then put the hours on the door."},
+      {"role": "user", "text": "Home-cooked leftovers are welcome."},
+      {"role": "assistant", "text": "How will you know who took what?"},
+      {"role": "user", "text": "Everyone writes their name in a register before taking something."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 3, "quote": "Anyone can take food, no questions asked.", "says": "Anyone can take food", "kind": "decision"},
+      {"id": "d2", "chat": "main", "message": 5, "quote": "The fridge stays open day and night.", "says": "Open day and night", "kind": "decision"},
+      {"id": "d3", "chat": "main", "message": 7, "quote": "Only packed food with a date on it.", "says": "Packed and dated food only", "kind": "constraint"},
+      {"id": "d4", "chat": "side", "message": 5, "quote": "It gets locked at 9 in the evening", "says": "Locked at 9 pm", "kind": "decision"},
+      {"id": "d5", "chat": "side", "message": 7, "quote": "Home-cooked leftovers are welcome.", "says": "Home-cooked food allowed", "kind": "decision"},
+      {"id": "d6", "chat": "side", "message": 9, "quote": "Everyone writes their name in a register before taking something.", "says": "Sign a register first", "kind": "constraint"}
+    ],
+    "not_decided": [
+      {"chat": "main", "message": 6, "quote": "Then it needs a light.", "why": "advice without an answer"}
+    ],
+    "either": [],
+    "contradictions": [["d2", "d4"], ["d3", "d5"], ["d1", "d6"]],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

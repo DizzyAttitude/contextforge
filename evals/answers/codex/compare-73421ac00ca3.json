@@ -1,0 +1,68 @@
+{
+ "pairs": [
+  {
+   "a": 1,
+   "b": 1,
+   "relation": "same",
+   "reason": "Both place the fridge outside the temple.",
+   "a_value": "outside the temple",
+   "b_value": "outside the temple"
+  },
+  {
+   "a": 2,
+   "b": 2,
+   "relation": "same",
+   "reason": "Both require a power point.",
+   "a_value": "power point",
+   "b_value": "power point"
+  },
+  {
+   "a": 3,
+   "b": 3,
+   "relation": "same",
+   "reason": "Both require a roof.",
+   "a_value": "roof",
+   "b_value": "roof"
+  },
+  {
+   "a": 4,
+   "b": 4,
+   "relation": "same",
+   "reason": "Both require someone to clean the fridge.",
+   "a_value": "someone must clean",
+   "b_value": "someone must clean"
+  },
+  {
+   "a": 5,
+   "b": 5,
+   "relation": "same",
+   "reason": "Both allow anyone to take food.",
+   "a_value": "anyone",
+   "b_value": "anyone"
+  },
+  {
+   "a": 6,
+   "b": 6,
+   "relation": "same",
+   "reason": "Both allow people to take food without being questioned.",
+   "a_value": "no questions",
+   "b_value": "no questions"
+  },
+  {
+   "a": 7,
+   "b": 7,
+   "relation": "same",
+   "reason": "Both say unrestricted access without questions keeps barriers low.",
+   "a_value": "low access barrier",
+   "b_value": "low access barrier"
+  },
+  {
+   "a": 8,
+   "b": 8,
+   "relation": "contradicts",
+   "reason": "The fridge cannot stay open all night if it must be locked at 9 p.m.",
+   "a_value": "day and night",
+   "b_value": "locked at 9 p.m."
+  }
+ ]
+}

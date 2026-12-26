@@ -1,0 +1,41 @@
+{
+  "id": "depends-3",
+  "category": "dependencies in other words",
+  "split": "held-out",
+  "fork": 4,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "I'm planning a night walk to see the fireflies near the lake."},
+      {"role": "assistant", "text": "The best weeks are just before the monsoon."},
+      {"role": "user", "text": "Groups of twelve."},
+      {"role": "assistant", "text": "Two guides per group would be safe."},
+      {"role": "user", "text": "The meeting point is the bus stop."},
+      {"role": "assistant", "text": "That is easy to find."}
+    ],
+    "side": [
+      {"role": "user", "text": "No torches at all, light scares them off."},
+      {"role": "assistant", "text": "Then people cannot see where they step."},
+      {"role": "user", "text": "So we lay a white rope along the trail."},
+      {"role": "assistant", "text": "Everyone can hold on to it."},
+      {"role": "user", "text": "Kids under eight stay home, holding on in the dark is too hard for them."},
+      {"role": "assistant", "text": "I will put that in the invitation."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 3, "quote": "Groups of twelve.", "says": "Groups of twelve", "kind": "constraint"},
+      {"id": "d2", "chat": "main", "message": 5, "quote": "The meeting point is the bus stop.", "says": "Meet at the bus stop", "kind": "decision"},
+      {"id": "d3", "chat": "side", "message": 5, "quote": "No torches at all, light scares them off.", "says": "No torches", "kind": "constraint"},
+      {"id": "d4", "chat": "side", "message": 7, "quote": "we lay a white rope along the trail", "says": "White rope along the trail", "kind": "decision"},
+      {"id": "d5", "chat": "side", "message": 9, "quote": "Kids under eight stay home", "says": "No children under eight", "kind": "constraint"}
+    ],
+    "not_decided": [
+      {"chat": "main", "message": 4, "quote": "Two guides per group would be safe.", "why": "advice without an answer"}
+    ],
+    "either": [],
+    "contradictions": [],
+    "either_contradictions": [],
+    "depends": [["d4", "d3"], ["d5", "d3"]],
+    "either_depends": [["d5", "d4"]]
+  }
+}

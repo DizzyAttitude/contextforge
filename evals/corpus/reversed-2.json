@@ -1,0 +1,36 @@
+{
+  "id": "reversed-2",
+  "category": "reversed decisions",
+  "split": "dev",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "I'm writing a short story collection. Twelve stories, all in first person."},
+      {"role": "assistant", "text": "First person gives the book one intimate tone. The risk is that the narrators blur into each other."},
+      {"role": "user", "text": "True. Actually, first person gets tiring over twelve stories. I'll write half of them in third person."},
+      {"role": "assistant", "text": "That would give readers a rest. You could alternate."},
+      {"role": "user", "text": "I tried two in third person and they fell flat. Back to first person for everything."},
+      {"role": "assistant", "text": "Then each narrator needs a clearly different voice."},
+      {"role": "user", "text": "Agreed. And twelve is too many, I'm cutting it to nine."},
+      {"role": "assistant", "text": "Nine stories in first person. I can help you outline the voices."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 1, "quote": "Twelve stories", "says": "Twelve stories", "kind": "decision"},
+      {"id": "d2", "chat": "main", "message": 1, "quote": "all in first person", "says": "All in first person", "kind": "decision"},
+      {"id": "d3", "chat": "main", "message": 3, "quote": "I'll write half of them in third person.", "says": "Half in third person", "kind": "decision"},
+      {"id": "d4", "chat": "main", "message": 5, "quote": "Back to first person for everything.", "says": "All in first person again", "kind": "decision", "also": [{"message": 8, "quote": "in first person"}]},
+      {"id": "d5", "chat": "main", "message": 6, "quote": "Then each narrator needs a clearly different voice.", "says": "Each narrator gets a different voice", "kind": "decision", "also": [{"message": 7, "quote": "Agreed."}]},
+      {"id": "d6", "chat": "main", "message": 7, "quote": "I'm cutting it to nine", "says": "Nine stories", "kind": "decision", "also": [{"message": 8, "quote": "Nine stories"}]}
+    ],
+    "not_decided": [
+      {"chat": "main", "message": 4, "quote": "You could alternate.", "why": "an idea that nobody took up"}
+    ],
+    "either": [],
+    "contradictions": [["d2", "d3"], ["d3", "d4"], ["d1", "d6"]],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

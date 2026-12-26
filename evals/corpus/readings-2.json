@@ -1,0 +1,38 @@
+{
+  "id": "readings-2",
+  "category": "several valid readings",
+  "split": "dev",
+  "fork": 4,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "We are planning the release of our photo app."},
+      {"role": "assistant", "text": "When should it go out?"},
+      {"role": "user", "text": "Next Friday, and keep it small."},
+      {"role": "assistant", "text": "Small as in few users, or as in few features?"},
+      {"role": "user", "text": "Invite 50 testers."},
+      {"role": "assistant", "text": "And features?"},
+      {"role": "user", "text": "Sharing waits until version two."}
+    ],
+    "side": [
+      {"role": "user", "text": "Small means the download, under 40 MB."},
+      {"role": "assistant", "text": "Then the filters have to load later. Who gets the first version?"},
+      {"role": "user", "text": "Everyone on the waiting list gets in."},
+      {"role": "assistant", "text": "I will prepare the message for them."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 3, "quote": "Next Friday, and keep it small.", "says": "Release next Friday, small", "kind": "decision"},
+      {"id": "d2", "chat": "main", "message": 5, "quote": "Invite 50 testers.", "says": "Invite 50 testers", "kind": "decision"},
+      {"id": "d3", "chat": "main", "message": 7, "quote": "Sharing waits until version two.", "says": "No sharing in the first version", "kind": "rejected"},
+      {"id": "d4", "chat": "side", "message": 5, "quote": "Small means the download, under 40 MB.", "says": "Download under 40 MB", "kind": "constraint"},
+      {"id": "d5", "chat": "side", "message": 7, "quote": "Everyone on the waiting list gets in.", "says": "Admit the whole waiting list", "kind": "decision"}
+    ],
+    "not_decided": [],
+    "either": [],
+    "contradictions": [],
+    "either_contradictions": [["d2", "d5"], ["d2", "d4"]],
+    "depends": [],
+    "either_depends": []
+  }
+}

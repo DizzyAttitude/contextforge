@@ -21,6 +21,15 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python3 -m unittest discover -s tests
+  browser:
+    runs-on: ubuntu-latest # Chrome comes with the image
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/live/browser.mjs
   live:
     strategy:
       fail-fast: false

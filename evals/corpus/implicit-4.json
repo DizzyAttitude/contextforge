@@ -1,0 +1,38 @@
+{
+  "id": "implicit-4",
+  "category": "implicit decisions",
+  "split": "held-out",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "I'm drafting the agenda for Saturday's residents' meeting. We have 90 minutes."},
+      {"role": "assistant", "text": "I suggest parking, water supply, elections and other matters."},
+      {"role": "user", "text": "Elections first or nobody stays for them."},
+      {"role": "assistant", "text": "Then elections, parking, water. Fifteen minutes for parking?"},
+      {"role": "user", "text": "Parking always explodes. Give it thirty."},
+      {"role": "assistant", "text": "That leaves 25 minutes for water."},
+      {"role": "user", "text": "Works. And skip other matters, people can write to me."},
+      {"role": "assistant", "text": "Shall I plan tea during the meeting?"},
+      {"role": "user", "text": "After, not during."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 3, "quote": "Elections first or nobody stays for them.", "says": "Elections come first", "kind": "decision", "also": [{"message": 4, "quote": "Then elections, parking, water."}]},
+      {"id": "d2", "chat": "main", "message": 5, "quote": "Give it thirty.", "says": "Thirty minutes for parking", "kind": "decision"},
+      {"id": "d3", "chat": "main", "message": 6, "quote": "That leaves 25 minutes for water.", "says": "25 minutes for water", "kind": "decision", "also": [{"message": 7, "quote": "Works."}]},
+      {"id": "d4", "chat": "main", "message": 7, "quote": "skip other matters", "says": "No “other matters” item", "kind": "rejected"},
+      {"id": "d5", "chat": "main", "message": 9, "quote": "After, not during.", "says": "Tea after the meeting", "kind": "decision"}
+    ],
+    "not_decided": [
+      {"chat": "main", "message": 4, "quote": "Fifteen minutes for parking?", "why": "the person doubles it"}
+    ],
+    "either": [
+      {"chat": "main", "message": 1, "quote": "We have 90 minutes.", "why": "a fact or a limit"}
+    ],
+    "contradictions": [],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

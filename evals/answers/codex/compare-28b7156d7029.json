@@ -1,0 +1,36 @@
+{
+ "pairs": [
+  {
+   "a": 1,
+   "b": 1,
+   "relation": "same",
+   "reason": "Both say four people share the flat.",
+   "a_value": "Four people",
+   "b_value": "Four people"
+  },
+  {
+   "a": 2,
+   "b": 2,
+   "relation": "same",
+   "reason": "Both require quiet after 11 p.m.",
+   "a_value": "Quiet after 11 p.m.",
+   "b_value": "Quiet after 11 p.m."
+  },
+  {
+   "a": 3,
+   "b": 3,
+   "relation": "same",
+   "reason": "Both allow guests in the flat.",
+   "a_value": "Guests allowed",
+   "b_value": "Guests allowed"
+  },
+  {
+   "a": 4,
+   "b": 5,
+   "relation": "contradicts",
+   "reason": "A requires asking permission for overnight guests while B says no guests require permission.",
+   "a_value": "Must ask first",
+   "b_value": "No permission needed"
+  }
+ ]
+}

@@ -51,6 +51,25 @@ None of these describes choosing single decisions with their quotes, replacing t
 | **`UserPromptSubmit` hook** | **Chosen.** Documented by [Claude Code](https://code.claude.com/docs/en/hooks) and [Codex](https://learn.chatgpt.com/docs/hooks) with the same output format, names the session, and works in the middle of a conversation |
 | **Plugin with commands and an MCP server** | **Chosen for `/merge`.** Both tools install one from a repository. The tool's answer is already in the open chat, so nothing needs delivering |
 
+## Other providers
+
+Checked on 26 December 2026. Only documented exports count; anything that needs private APIs or app internals was left out.
+
+| Tool | Documented way out | Decision |
+|---|---|---|
+| Gemini CLI | [`/chat share file.json` or `file.md`](https://geminicli.com/docs/reference/commands/) | **Added.** The format was read from [its export code](https://github.com/google-gemini/gemini-cli/blob/main/packages/cli/src/ui/utils/historyExportUtils.ts), and tool calls and private reasoning are left out |
+| OpenCode | `opencode session export <id>` | Waiting. The JSON shape is not documented, and the command was renamed from `opencode export` |
+
+## One interface for models
+
+Checked on 26 December 2026. The question was how to let a model read a chat without tying ContextForge to a provider or a paid key.
+
+| Way | Finding | Decision |
+|---|---|---|
+| A library for each provider | Adds packages, keys and upkeep | No |
+| The OpenAI chat format with a JSON schema | Documented by [Ollama](https://docs.ollama.com/capabilities/structured-outputs), [LM Studio](https://lmstudio.ai/docs/developer/openai-compat/structured-output) and [llama.cpp](https://llama.app/docs/api), which all run on the person's own computer. llama.cpp documents the schema in a slightly different place | An example, not a dependency. It also puts the schema into the prompt |
+| **A command with JSON in and out** | **Works with all of the above, with Claude Code and with a few lines of any language** | **Chosen**, see [model readers](readers.md) |
+
 ## What came from Mnemosyne
 
 Ideas only; no code was copied. Its MCP tools include `why`, `recall_at` and `when_did`. `/bisect` answers the same kind of question for chats. Its `inbox` and `approve` commands use the same split as `/merge`: the agent proposes and a person approves. Its merge can also settle a conflict with the original value or a new one, which ContextForge does not offer yet.

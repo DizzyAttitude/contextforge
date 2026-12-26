@@ -1,0 +1,41 @@
+{
+  "id": "depends-4",
+  "category": "dependencies in other words",
+  "split": "held-out",
+  "fork": 4,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "I'm opening a tiny bookshop in my garage."},
+      {"role": "assistant", "text": "Small shops do well with a clear theme."},
+      {"role": "user", "text": "Only second-hand books."},
+      {"role": "assistant", "text": "Then you can buy stock from neighbours."},
+      {"role": "user", "text": "I open on weekends only."},
+      {"role": "assistant", "text": "That fits around a job."}
+    ],
+    "side": [
+      {"role": "user", "text": "I won't hire anyone, so nobody watches the till."},
+      {"role": "assistant", "text": "How do people pay, then?"},
+      {"role": "user", "text": "Customers pay by scanning a code at the door."},
+      {"role": "assistant", "text": "Some will forget to."},
+      {"role": "user", "text": "Nothing in the shop costs over 200 rupees, so one missing copy doesn't hurt."},
+      {"role": "assistant", "text": "And rare first editions?"},
+      {"role": "user", "text": "Those go online, they are too valuable to leave lying around."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 3, "quote": "Only second-hand books.", "says": "Second-hand books only", "kind": "constraint"},
+      {"id": "d2", "chat": "main", "message": 5, "quote": "I open on weekends only.", "says": "Open on weekends only", "kind": "constraint"},
+      {"id": "d3", "chat": "side", "message": 5, "quote": "I won't hire anyone", "says": "No staff", "kind": "rejected", "also": [{"message": 5, "quote": "nobody watches the till"}]},
+      {"id": "d4", "chat": "side", "message": 7, "quote": "Customers pay by scanning a code at the door.", "says": "Customers pay with a code at the door", "kind": "decision"},
+      {"id": "d5", "chat": "side", "message": 9, "quote": "Nothing in the shop costs over 200 rupees", "says": "Nothing over 200 rupees", "kind": "constraint"},
+      {"id": "d6", "chat": "side", "message": 11, "quote": "Those go online", "says": "Rare books are sold online", "kind": "decision"}
+    ],
+    "not_decided": [],
+    "either": [],
+    "contradictions": [],
+    "either_contradictions": [],
+    "depends": [["d4", "d3"], ["d6", "d5"]],
+    "either_depends": [["d6", "d4"], ["d5", "d4"], ["d5", "d3"], ["d6", "d3"]]
+  }
+}

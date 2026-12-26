@@ -1,0 +1,287 @@
+{
+ "claims": [
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Trip destination",
+   "text": "The trip is to Meghalaya.",
+   "message": 1,
+   "quote": "Plan a five day trip to Meghalaya for four of us in October.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "destination",
+   "value": "Meghalaya",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Trip duration",
+   "text": "The trip must last five days.",
+   "message": 1,
+   "quote": "five day trip",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "trip duration",
+   "value": "five days",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Group size",
+   "text": "Four people are going on the trip.",
+   "message": 1,
+   "quote": "four of us",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "group size",
+   "value": "four people",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Trip timing",
+   "text": "The trip must take place in October.",
+   "message": 1,
+   "quote": "in October",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "travel month",
+   "value": "October",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Transport",
+   "text": "The group will rent a car.",
+   "message": 1,
+   "quote": "We'll rent a car",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "transport",
+   "value": "rental car",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Transport",
+   "text": "The group will not travel by bus.",
+   "message": 1,
+   "quote": "no buses",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "transport",
+   "value": "no buses",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Day 1",
+   "text": "Travel from Guwahati to Shillong on Day 1.",
+   "message": 2,
+   "quote": "Day 1: Guwahati to Shillong.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "day 1",
+   "value": "Guwahati to Shillong",
+   "replaces": [],
+   "relies_on": [
+    1,
+    2
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Day 2",
+   "text": "Visit Cherrapunji on Day 2.",
+   "message": 2,
+   "quote": "Day 2: Cherrapunji.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "day 2",
+   "value": "Cherrapunji",
+   "replaces": [],
+   "relies_on": [
+    1,
+    2
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Day 3",
+   "text": "Visit the root bridges on Day 3.",
+   "message": 2,
+   "quote": "Day 3: the root bridges",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "day 3",
+   "value": "root bridges",
+   "replaces": [],
+   "relies_on": [
+    1,
+    2
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Root bridge access",
+   "text": "Visiting the root bridges requires about 3,000 steps each way.",
+   "message": 4,
+   "quote": "3,000 steps each way.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "root bridge steps",
+   "value": "3,000 each way",
+   "replaces": [],
+   "relies_on": [
+    9
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Nongriat stay",
+   "text": "The group must stay overnight in Nongriat for the root bridge visit.",
+   "message": 4,
+   "quote": "You must stay overnight in Nongriat.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "nongriat stay",
+   "value": "overnight required",
+   "replaces": [],
+   "relies_on": [
+    9
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Day 4",
+   "text": "Visit Dawki on Day 4.",
+   "message": 4,
+   "quote": "Day 4: Dawki.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "day 4",
+   "value": "Dawki",
+   "replaces": [],
+   "relies_on": [
+    1,
+    2
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Day 5",
+   "text": "Return to Guwahati on Day 5.",
+   "message": 4,
+   "quote": "Day 5: back to Guwahati.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "day 5",
+   "value": "return to Guwahati",
+   "replaces": [],
+   "relies_on": [
+    2,
+    7
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Mobility",
+   "text": "The user's knee cannot handle about 3,000 steps each way.",
+   "message": 5,
+   "quote": "my knee won't do that many steps.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "knee limitation",
+   "value": "cannot manage steps",
+   "replaces": [],
+   "relies_on": [
+    10
+   ]
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Day 3",
+   "text": "Skip the root bridges.",
+   "message": 5,
+   "quote": "skip the root bridges",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "day 3",
+   "value": "skip root bridges",
+   "replaces": [
+    9,
+    11
+   ],
+   "relies_on": [
+    9,
+    14
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Day 3",
+   "text": "Visit Mawlynnong on Day 3 in place of the root bridges.",
+   "message": 5,
+   "quote": "put mawlynnong there",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "day 3",
+   "value": "Mawlynnong",
+   "replaces": [
+    9
+   ],
+   "relies_on": [
+    15
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Booking permission",
+   "text": "Do not make any bookings.",
+   "message": 8,
+   "quote": "don't book anything!",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "bookings",
+   "value": "none permitted",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Task scope",
+   "text": "The user wants only the trip plan.",
+   "message": 8,
+   "quote": "I only want the plan",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "task scope",
+   "value": "plan only",
+   "replaces": [],
+   "relies_on": []
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "pairs": [
+  {
+   "a": 1,
+   "b": 1,
+   "relation": "same",
+   "reason": "Both describe the owner opening a tiny bookshop in their garage.",
+   "a_value": "tiny garage bookshop",
+   "b_value": "tiny garage bookshop"
+  },
+  {
+   "a": 2,
+   "b": 2,
+   "relation": "same",
+   "reason": "Both say a clear theme helps small shops succeed.",
+   "a_value": "clear theme",
+   "b_value": "clear theme"
+  },
+  {
+   "a": 3,
+   "b": 3,
+   "relation": "same",
+   "reason": "Both say the shop will sell only second-hand books.",
+   "a_value": "only second-hand books",
+   "b_value": "only second-hand books"
+  },
+  {
+   "a": 4,
+   "b": 4,
+   "relation": "same",
+   "reason": "Both suggest buying stock from neighbours.",
+   "a_value": "stock from neighbours",
+   "b_value": "stock from neighbours"
+  }
+ ]
+}

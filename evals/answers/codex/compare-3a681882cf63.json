@@ -1,0 +1,60 @@
+{
+ "pairs": [
+  {
+   "a": 2,
+   "b": 1,
+   "relation": "same",
+   "reason": "Both specify the college courtyard as the venue.",
+   "a_value": "college courtyard",
+   "b_value": "college courtyard"
+  },
+  {
+   "a": 3,
+   "b": 2,
+   "relation": "same",
+   "reason": "Both specify November as the performance month.",
+   "a_value": "November",
+   "b_value": "November"
+  },
+  {
+   "a": 4,
+   "b": 3,
+   "relation": "same",
+   "reason": "Both call for special attention to outdoor sound planning.",
+   "a_value": "outdoor sound planning",
+   "b_value": "outdoor sound planning"
+  },
+  {
+   "a": 5,
+   "b": 4,
+   "relation": "same",
+   "reason": "Both call for special attention to outdoor lighting planning.",
+   "a_value": "outdoor lighting planning",
+   "b_value": "outdoor lighting planning"
+  },
+  {
+   "a": 6,
+   "b": 5,
+   "relation": "same",
+   "reason": "Both give the same evening start time.",
+   "a_value": "7 PM",
+   "b_value": "7 PM"
+  },
+  {
+   "a": 7,
+   "b": 6,
+   "relation": "same",
+   "reason": "Both say it will be dark by performance time.",
+   "a_value": "dark by performance",
+   "b_value": "dark by performance"
+  },
+  {
+   "a": 8,
+   "b": 7,
+   "relation": "same",
+   "reason": "Both say the performance requires stage lights.",
+   "a_value": "stage lights required",
+   "b_value": "stage lights required"
+  }
+ ]
+}

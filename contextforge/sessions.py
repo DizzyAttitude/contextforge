@@ -205,7 +205,7 @@ def load(session):
         messages, whole = _claude_messages(session["file"]), True
     if not messages:
         raise ValueError(f"No messages could be read from “{session['title']}”. {session['tool']} may have changed its file format.")
-    return {"id": session["id"], "source": session["tool"], "title": session["title"], "messages": messages, "whole": whole}
+    return {"id": session["id"], "source": session["tool"], "title": session["title"], "messages": messages, "whole": whole, "project": session.get("project"), "updated": session.get("updated")}
 
 
 # ---------- the hook ----------

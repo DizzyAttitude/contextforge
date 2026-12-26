@@ -1,0 +1,281 @@
+{
+ "claims": [
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Logo brief",
+   "text": "The user needs a logo for their tiffin service.",
+   "message": 1,
+   "quote": "need a logo for my tiffin service",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "design deliverable",
+   "value": "tiffin service logo",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Logo brief",
+   "text": "The tiffin service is called Dabba Didi.",
+   "message": 1,
+   "quote": "its called Dabba Didi",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "service name",
+   "value": "Dabba Didi",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Logo concept",
+   "text": "Use a stacked tiffin as the logo concept.",
+   "message": 2,
+   "quote": "a stacked tiffin",
+   "agreed_message": 3,
+   "agreed_quote": "the stacked one is so us",
+   "about": "logo concept",
+   "value": "stacked tiffin",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Logo concept",
+   "text": "A smiling face was proposed as a logo concept.",
+   "message": 2,
+   "quote": "a smiling face",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "logo concept",
+   "value": "smiling face",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Logo concept",
+   "text": "Using only the name in a strong typeface was proposed as a logo concept.",
+   "message": 2,
+   "quote": "only the name in a strong typeface",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "logo concept",
+   "value": "type-only logo",
+   "replaces": [],
+   "relies_on": [
+    1,
+    2
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Logo colours",
+   "text": "Which colours should the logo use?",
+   "message": 4,
+   "quote": "Colours?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "logo colours",
+   "value": "undecided",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Logo colours",
+   "text": "Turmeric yellow with maroon was proposed for the logo.",
+   "message": 4,
+   "quote": "Turmeric yellow with maroon",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "logo colours",
+   "value": "turmeric yellow and maroon",
+   "replaces": [],
+   "relies_on": [
+    6
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Logo colours",
+   "text": "Green with cream was proposed for the logo.",
+   "message": 4,
+   "quote": "green with cream",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "logo colours",
+   "value": "green and cream",
+   "replaces": [],
+   "relies_on": [
+    6
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Logo colours",
+   "text": "The user says green reminds everyone of another brand.",
+   "message": 5,
+   "quote": "green reminds everyone of that other brand",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "green association",
+   "value": "another brand",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Logo colours",
+   "text": "The user ruled out green because of its association with another brand.",
+   "message": 5,
+   "quote": "green reminds everyone of that other brand",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "logo colours",
+   "value": "no green",
+   "replaces": [
+    8
+   ],
+   "relies_on": [
+    9
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Logo colours",
+   "text": "Use turmeric yellow and maroon for the logo.",
+   "message": 6,
+   "quote": "Turmeric and maroon, then?",
+   "agreed_message": 7,
+   "agreed_quote": "mm yes",
+   "about": "logo colours",
+   "value": "turmeric yellow and maroon",
+   "replaces": [
+    6,
+    8
+   ],
+   "relies_on": [
+    7,
+    10
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Logo languages",
+   "text": "Should the logo also include the Hindi name?",
+   "message": 8,
+   "quote": "Should the Hindi name appear too?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "hindi inclusion",
+   "value": "undecided",
+   "replaces": [],
+   "relies_on": [
+    1,
+    2
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Customer audience",
+   "text": "The customers are all aunties from the colony.",
+   "message": 9,
+   "quote": "my customers are all aunties from the colony",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "customer audience",
+   "value": "aunties from the colony",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Logo languages",
+   "text": "The user asks for a recommendation on including Hindi given the customer audience.",
+   "message": 9,
+   "quote": "my customers are all aunties from the colony, what do you think",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "hindi inclusion",
+   "value": "recommendation requested",
+   "replaces": [],
+   "relies_on": [
+    12,
+    13
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Logo languages",
+   "text": "Put the Hindi name first in the logo.",
+   "message": 10,
+   "quote": "Then Hindi first",
+   "agreed_message": 11,
+   "agreed_quote": "haha exactly",
+   "about": "hindi inclusion",
+   "value": "Hindi first",
+   "replaces": [
+    12,
+    14
+   ],
+   "relies_on": [
+    2,
+    13
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Logo languages",
+   "text": "Place the English name below the Hindi name.",
+   "message": 10,
+   "quote": "English small below it",
+   "agreed_message": 11,
+   "agreed_quote": "haha exactly",
+   "about": "english placement",
+   "value": "below Hindi",
+   "replaces": [],
+   "relies_on": [
+    15
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Logo languages",
+   "text": "Use small lettering for the English name.",
+   "message": 10,
+   "quote": "English small",
+   "agreed_message": 11,
+   "agreed_quote": "haha exactly",
+   "about": "english lettering",
+   "value": "small",
+   "replaces": [],
+   "relies_on": [
+    16
+   ]
+  }
+ ]
+}

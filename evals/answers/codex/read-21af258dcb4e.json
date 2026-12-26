@@ -1,0 +1,336 @@
+{
+ "claims": [
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Café planning",
+   "text": "The user needs a name for the repair café.",
+   "message": 1,
+   "quote": "I need a name and a plan for a repair café at the community centre.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "café name",
+   "value": "name needed",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Café planning",
+   "text": "The user needs a plan for the repair café.",
+   "message": 1,
+   "quote": "I need a name and a plan for a repair café at the community centre.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "café plan",
+   "value": "plan needed",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Venue",
+   "text": "The repair café will be at the community centre.",
+   "message": 1,
+   "quote": "a repair café at the community centre.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "venue",
+   "value": "community centre",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Café name",
+   "text": "The assistant suggests naming the café Fix It Friday.",
+   "message": 2,
+   "quote": "I suggest calling it Fix It Friday.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "café name",
+   "value": "Fix It Friday",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Schedule",
+   "text": "The café would run on the last Friday of each month.",
+   "message": 2,
+   "quote": "We'll run it on the last Friday of each month.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "event schedule",
+   "value": "last Friday monthly",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Insurance",
+   "text": "Volunteers must register beforehand for insurance purposes.",
+   "message": 2,
+   "quote": "You must register volunteers beforehand for the insurance.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "volunteer registration",
+   "value": "advance registration required",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Insurance",
+   "text": "How do other repair cafés handle insurance?",
+   "message": 3,
+   "quote": "How do other repair cafés deal with insurance?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "insurance practices",
+   "value": "how others insure",
+   "replaces": [],
+   "relies_on": [
+    6
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Insurance",
+   "text": "The assistant says most repair cafés are covered by their venue.",
+   "message": 4,
+   "quote": "Most are covered by the venue.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "insurance practices",
+   "value": "mostly venue coverage",
+   "replaces": [],
+   "relies_on": [
+    7
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Insurance",
+   "text": "The assistant assumes the community centre's policy covers the repair café.",
+   "message": 4,
+   "quote": "I've decided to assume that the centre's policy covers you.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "insurance coverage",
+   "value": "assume centre coverage",
+   "replaces": [],
+   "relies_on": [
+    3,
+    8
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Insurance",
+   "text": "Visitors must sign a short waiver.",
+   "message": 4,
+   "quote": "Visitors must sign a short waiver.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "visitor waiver",
+   "value": "short waiver required",
+   "replaces": [],
+   "relies_on": [
+    7
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Insurance",
+   "text": "The user will ask the community centre about insurance coverage.",
+   "message": 5,
+   "quote": "I'll ask the centre.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "insurance verification",
+   "value": "ask the centre",
+   "replaces": [],
+   "relies_on": [
+    9
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Venue",
+   "text": "The room is the only confirmed part of the plan so far.",
+   "message": 5,
+   "quote": "For now the only sure thing is the room",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "plan confirmation",
+   "value": "only room confirmed",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Venue",
+   "text": "The big hall is available for the repair café.",
+   "message": 5,
+   "quote": "we have the big hall, 2 to 6 pm.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "room",
+   "value": "big hall",
+   "replaces": [],
+   "relies_on": [
+    3
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Venue",
+   "text": "The hall is available from 2 to 6 pm.",
+   "message": 5,
+   "quote": "we have the big hall, 2 to 6 pm.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "room availability",
+   "value": "2 to 6 pm",
+   "replaces": [],
+   "relies_on": [
+    13
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Room layout",
+   "text": "The café would open with eight repair tables.",
+   "message": 6,
+   "quote": "Then we'll open with eight repair tables and a tea corner.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "repair tables",
+   "value": "eight tables",
+   "replaces": [],
+   "relies_on": [
+    13
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Room layout",
+   "text": "The café would include a tea corner.",
+   "message": 6,
+   "quote": "Then we'll open with eight repair tables and a tea corner.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "tea corner",
+   "value": "include tea corner",
+   "replaces": [],
+   "relies_on": [
+    13
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Volunteer message",
+   "text": "The user wants a message written for volunteers.",
+   "message": 7,
+   "quote": "Can you write the message for the volunteers?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "volunteer message",
+   "value": "write volunteer message",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Volunteer message",
+   "text": "The draft invites volunteers to join on the last Friday of the month.",
+   "message": 8,
+   "quote": "Join us on the last Friday of the month.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "event schedule",
+   "value": "last Friday monthly",
+   "replaces": [],
+   "relies_on": [
+    5,
+    17
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Repair activities",
+   "text": "The draft proposes repairing lamps.",
+   "message": 8,
+   "quote": "We will fix lamps, bikes and clothes together.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "repair activities",
+   "value": "lamps",
+   "replaces": [],
+   "relies_on": [
+    17
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Repair activities",
+   "text": "The draft proposes repairing bikes.",
+   "message": 8,
+   "quote": "We will fix lamps, bikes and clothes together.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "repair activities",
+   "value": "bikes",
+   "replaces": [],
+   "relies_on": [
+    17
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Repair activities",
+   "text": "The draft proposes repairing clothes.",
+   "message": 8,
+   "quote": "We will fix lamps, bikes and clothes together.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "repair activities",
+   "value": "clothes",
+   "replaces": [],
+   "relies_on": [
+    17
+   ]
+  }
+ ]
+}

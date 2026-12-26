@@ -4,7 +4,7 @@ One Python process, one SQLite file and a plain HTML interface. No packages, bui
 
 ```
 Browser ── choices ──> server.py ──> core.py ──> contextforge.db <── mcp.py <── /merge, /compare, /bisect
-        <── preview ──   │        └─> extract.py ──(optional)──> claude CLI, Haiku
+        <── preview ──   │        └─> extract.py (offline rules), or reader.py ──(optional)──> any model
                          └─> sessions.py <── Claude Code and Codex session files (read only)
 
 Claude Code or Codex ── prompt sent ──> contextforge hook ── approved updates ──> the same session
@@ -12,8 +12,10 @@ Claude Code or Codex ── prompt sent ──> contextforge hook ── approve
 
 | File | Job |
 |---|---|
-| `extract.py` | Reads exports; turns messages into topics and memories |
-| `core.py` | Message graph, comparison, merge, bisect, versions, export |
+| `extract.py` | Reads exports; finds decisions with offline rules |
+| `reader.py` | Optional: hands a chat to a model through one small [interface](readers.md) and checks the answer |
+| `core.py` | Message graph, comparison, dependencies, merge, history, bisect, versions |
+| `portable.py` | Markdown and JSON export of a chat; export and import of a whole project ([format](format.md)) |
 | `sessions.py` | Finds and reads Claude Code and Codex sessions; adds and removes the hook |
 | `hook.py` | Hands waiting updates to the live session. Runs on every prompt, so it loads almost nothing |
 | `mcp.py` | The tools behind the commands: list chats, read one, record picked decisions |
@@ -22,13 +24,18 @@ Claude Code or Codex ── prompt sent ──> contextforge hook ── approve
 | `hooks/commands.ts` | Registers the short names in Claude Code, which otherwise adds the plugin's name to each command |
 | `.claude-plugin/`, `.codex-plugin/` | What each tool needs to install the plugin |
 | `run.py` | Starts the server or the hook from any folder |
-| `static/` | Interface. Holds no merge logic |
+| `static/` | Interface: `views.js` draws, `app.js` holds state, actions and keys. No merge logic |
 
 ## Data model
 
 - **Messages** point to their parent, which makes a directed acyclic graph. A conversation is a pointer to its last message, so a branch copies nothing.
 - **Memories** belong to a conversation and hold a kind, topic, text, source message and exact quote.
+- **Evidence** holds, for a proposal of the assistant, the message and words with which the person agreed. It also marks answers that are not worded as a decision.
 - **Contexts** are chains of versions. Each version stores its full state and the chats it drew from. Rolling back adds a version that repeats an old state, so history is never lost.
+- **Events** record every merge and undo with their decisions and quotes. They are only added, never changed, and they outlive the chats they came from.
+- **Left out** holds the decisions a person looked at and did not want in the other chat, so they are not offered as new again.
+
+New versions only add tables, or columns that older versions ignore, so two versions can use one database.
 
 ## Merge
 
@@ -45,7 +52,22 @@ The code that builds the preview also writes the export, and a test checks that 
 2. For each side, a later claim retires the earlier one it contradicts. What is left is that side's current position.
 3. A claim replaces its counterpart on the other side if that side left it unchanged since the fork. If both sides changed it, it is shown as a difference for the person to decide.
 4. An approved update is one new message on the receiving branch. It carries the memories with their original quotes and lists what they replace, so nothing older is edited. Both directions are written in one transaction.
+   The server refuses it while a picked decision contradicts the other chat, or was only said by the assistant, unless the person picked that one by itself.
 5. Undo removes the update while it is still the last message in that chat.
+
+### Dependencies
+
+A decision relies on an earlier one if it uses a word that first came up there and that the receiving chat has never used. "We'll launch in February, because QR codes need no wiring" relies on "We'll put a printed QR code on every desk". Common words are ignored. A decision that opens with "so", "then" or "since" relies on the one just before it. A model reader can add links in other words. If the person leaves the earlier decision out, the update says so.
+
+### Confirmed or not
+
+A claim in an assistant's message counts as confirmed only if the person's next message is a clear yes, and those words are kept as evidence. "Okay" followed by a question, a condition or a doubt is not a clear yes. If the assistant's message ends with a question, the yes belongs to that question. What the person wrote counts, except leanings ("probably"), sentences that were cut off, and open questions. A person's answer that is not worded as a decision is offered with a mark.
+
+The summary of a chat is its first three confirmed decisions that still stand, word for word. No model writes it.
+
+## The map
+
+The server returns only the messages that changed the plan, for each chat from its split onwards. The page draws one row per message and one line per chat. A line ends at its last message or at the last merge that leaves it, and its column is then free for the next branch. Chats with more than 14 such messages show the first and last ones, with the rest folded.
 
 ## Claude Code and Codex sessions
 
@@ -77,7 +99,8 @@ Both tools keep each conversation as a file with one JSON record per line. Neith
 2. `merge` refuses the whole update if one quote is not in the named message word for word, and it returns the update as its answer. The open chat has it at once, so the hook does not deliver it again.
 3. For the other direction, the update waits for the other chat's next message and the hook hands it over.
 4. The session is found by the id that Claude Code puts into the command and that Codex sends with each call.
-5. The quote check proves where the words come from. That the person picked them rests on the command's instructions, because an MCP server cannot see who chose.
+5. If a decision contradicts one that stands in the receiving chat, `merge` refuses until the call says what it replaces, or that both stand.
+6. The quote check proves where the words come from. That the person picked them rests on the command's instructions, because an MCP server cannot see who chose.
 
 ## Bisect
 
@@ -88,12 +111,16 @@ Both tools keep each conversation as a file with one JSON record per line. Neith
 
 ## Detecting contradictions
 
-Offline rules compare numbers and months on the same subject, known either/or choices such as databases, and yes against no. Haiku can add pairs that the rules cannot see. A person always decides.
+Offline rules compare numbers and months on the same subject, known either/or choices such as databases, yes against no, and a thing that one side rules out and the other uses. Inside one chat, a decision also ends when the person names it and changes course ("no to WordPress, let's switch to Google Sites"). A proposal of the assistant never ends a decision of the person. A model can add pairs that the rules cannot see. A person always decides.
+
+How well this works is [measured on annotated chats](../evals/README.md), and the tests fail if it gets worse.
 
 ## Safety
 
 - The server listens on this computer only, and refuses requests from other websites.
 - Imported text is always displayed as text and never run.
+- An imported project file is not trusted: message ids, links and quotes are checked, and one failure refuses the whole file.
+- What a model returns is checked against the messages before it is stored ([what is checked](readers.md#what-contextforge-checks)). The command for a model can only be set where ContextForge is started, never from the page.
 - Haiku runs with no tools, no connectors and an empty folder, because an imported chat could contain hostile instructions.
 - The hook only passes on updates the person approved, and only to the session they were approved for.
 - The MCP server can add an update to a chat and nothing else. Chat text it returns is labelled as evidence, not instructions, and it can return any session of either tool on this computer when the agent asks for it.
@@ -102,26 +129,7 @@ Offline rules compare numbers and months on the same subject, known either/or ch
 
 ## Known limits
 
-- The offline reader is English only and depends on wording. It cannot tell whether a stated decision was later reversed.
-- A quote proves that a sentence was said. It does not prove that Haiku's paraphrase is fair or that the claim is true.
-- "Contradictions settled" means the detected ones.
-- Comparing two chats of 300 memories each took about 7 seconds the first time on a busy machine. An index would be the next step.
-- A branch comparison retires earlier claims using the same wording rules, so a wrong match can hide a claim that still holds. The retired claim is shown as "Before".
-- Bisect assumes the plan was right, then went wrong once. If it went wrong, recovered and went wrong again, the search finds one of those breaks. There is no "not sure" answer.
-- Bisect can only stop on a message where the reader found a claim. If the real mistake was never picked up as a memory, the search lands on a later message.
-- Updates reach Claude and ChatGPT chats only when the person pastes them.
-- The session formats can change with any release of Claude Code or Codex. Then a session may fail to load, with a message saying so. Checked with Claude Code 2.1.357 and Codex 0.177.4.
-- The commands and the hook were run in real Claude Code and Codex with a scripted stand-in for the model. How well a signed-in model picks out decisions is still to be tested.
-- A plugin needs `python3` on the computer. Without it, the commands appear but their tools do not.
-- Codex 0.177.4 ignores a plugin's server when the newer `plugin.json` sits at the root, so the plugin uses the older `.codex-plugin/` layout.
-- Codex starts plugin servers in the background. In the first seconds of a session the tools may be missing.
-- Claude Code deletes sessions after 30 days by default. Imported ones stay in ContextForge.
-- A Codex fork whose original file is gone starts at the fork. The import says so.
-- The list covers the 200 newest files of each tool.
-- `connect` works on Linux and Mac. On Windows the plugin brings the hook.
-- Whether real Claude and ChatGPT exports of branched chats repeat the opening messages exactly has not been tested. If they differ, branch inside ContextForge.
-- The database is not encrypted.
-- Token counts are estimates: characters divided by four.
+See [Known limits](limits.md) and the [compatibility report](compatibility.md).
 
 ## Left out on purpose
 

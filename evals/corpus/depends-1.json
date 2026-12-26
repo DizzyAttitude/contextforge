@@ -1,0 +1,43 @@
+{
+  "id": "depends-1",
+  "category": "dependencies in other words",
+  "split": "dev",
+  "fork": 4,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "I'm making an audio guide for a small museum with 30 exhibits."},
+      {"role": "assistant", "text": "Visitors could use their own phones, or borrow a device at the entrance."},
+      {"role": "user", "text": "What would the devices cost?"},
+      {"role": "assistant", "text": "Around 2,500 rupees each, plus charging and cleaning."},
+      {"role": "user", "text": "The text labels stay in Hindi and English."},
+      {"role": "assistant", "text": "Then the audio should exist in both languages too."}
+    ],
+    "side": [
+      {"role": "user", "text": "That's too much. Visitors will use their own phones."},
+      {"role": "assistant", "text": "Then they should reach the audio without an app."},
+      {"role": "user", "text": "Right. The recordings will be plain web pages."},
+      {"role": "assistant", "text": "A short link next to each exhibit is enough."},
+      {"role": "user", "text": "Since nobody has to install anything, we skip the help desk."},
+      {"role": "assistant", "text": "That saves one person per shift."},
+      {"role": "user", "text": "And we'll buy fifty cheap earphones to give away, otherwise the rooms get noisy."},
+      {"role": "assistant", "text": "Fifty pairs should last about a month."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 5, "quote": "The text labels stay in Hindi and English.", "says": "Labels in Hindi and English", "kind": "decision"},
+      {"id": "d2", "chat": "side", "message": 5, "quote": "Visitors will use their own phones.", "says": "Visitors use their own phones", "kind": "decision"},
+      {"id": "d3", "chat": "side", "message": 7, "quote": "The recordings will be plain web pages.", "says": "Recordings are web pages", "kind": "decision"},
+      {"id": "d4", "chat": "side", "message": 9, "quote": "we skip the help desk", "says": "No help desk", "kind": "rejected"},
+      {"id": "d5", "chat": "side", "message": 11, "quote": "we'll buy fifty cheap earphones to give away", "says": "Give away fifty earphones", "kind": "decision"}
+    ],
+    "not_decided": [
+      {"chat": "main", "message": 6, "quote": "Then the audio should exist in both languages too.", "why": "a suggestion without an answer"}
+    ],
+    "either": [],
+    "contradictions": [],
+    "either_contradictions": [],
+    "depends": [["d3", "d2"], ["d4", "d3"], ["d5", "d2"]],
+    "either_depends": []
+  }
+}

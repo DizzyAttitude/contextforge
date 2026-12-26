@@ -1,0 +1,34 @@
+{
+  "id": "implicit-1",
+  "category": "implicit decisions",
+  "split": "dev",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "ok so the podcast. two hosts, 20 min episodes"},
+      {"role": "assistant", "text": "Nice. For recording remotely, Riverside keeps a separate track for each of you. Zoom is simpler but compresses the audio."},
+      {"role": "user", "text": "riverside then. the zoom audio on my last one was awful"},
+      {"role": "assistant", "text": "Good choice. For publishing you could pick Spotify for Podcasters, which is free, or Transistor at about 19 dollars a month."},
+      {"role": "user", "text": "free one obviously"},
+      {"role": "assistant", "text": "And the cover art? I can suggest a flat illustration or a photo of you both."},
+      {"role": "user", "text": "photo feels too linkedin. illustration."},
+      {"role": "assistant", "text": "Which day should new episodes come out?"},
+      {"role": "user", "text": "tuesdays work for both of us"}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 1, "quote": "20 min episodes", "says": "Episodes of 20 minutes, two hosts", "kind": "decision"},
+      {"id": "d2", "chat": "main", "message": 3, "quote": "riverside then.", "says": "Record with Riverside", "kind": "decision"},
+      {"id": "d3", "chat": "main", "message": 5, "quote": "free one obviously", "says": "Publish with Spotify for Podcasters", "kind": "decision", "also": [{"message": 4, "quote": "Spotify for Podcasters, which is free"}]},
+      {"id": "d4", "chat": "main", "message": 7, "quote": "illustration.", "says": "Cover art is an illustration", "kind": "decision", "also": [{"message": 7, "quote": "photo feels too linkedin."}]},
+      {"id": "d5", "chat": "main", "message": 9, "quote": "tuesdays work for both of us", "says": "New episodes on Tuesdays", "kind": "decision"}
+    ],
+    "not_decided": [],
+    "either": [],
+    "contradictions": [],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

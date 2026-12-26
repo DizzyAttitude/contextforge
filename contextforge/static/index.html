@@ -8,19 +8,31 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <h1 class="mark"><span class="a">Context</span><span class="b">Forge</span></h1>
-  <nav aria-label="Views">
-    <button data-view="merge">Merge</button>
-    <button data-view="bisect">Bisect</button>
-    <button data-view="graph">Graph</button>
-    <button data-view="history">History</button>
-  </nav>
-  <button class="line" data-act="open-import">Add a chat</button>
-</header>
-<main id="main" tabindex="-1"></main>
+<aside id="side">
+  <header><h1 class="mark"><span class="a">Context</span><span class="b">Forge</span></h1><button class="text only-small" data-act="menu" aria-expanded="false">Chats</button></header>
+  <div class="tree">
+    <input type="search" id="search" placeholder="Search chats and decisions" aria-label="Search chats and decisions" aria-keyshortcuts="/" autocomplete="off">
+    <div id="tree"></div>
+    <footer><button class="line" data-act="open-import">Add chats</button><button class="text" data-act="open-connect">Connect your tools</button></footer>
+  </div>
+</aside>
+<div id="page">
+  <header class="top">
+    <nav aria-label="Views">
+      <button data-view="map" aria-keyshortcuts="1">Map</button>
+      <button data-view="review" aria-keyshortcuts="2">Review</button>
+      <button data-view="bisect" aria-keyshortcuts="3">Bisect</button>
+      <button data-view="history" aria-keyshortcuts="4">History</button>
+    </nav>
+    <button class="text" data-act="open-keys">Keys</button>
+    <button class="text" data-act="open-handoff">Export</button>
+  </header>
+  <div id="coach" role="status"></div>
+  <main id="main" tabindex="-1"></main>
+</div>
 <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
+<script src="views.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

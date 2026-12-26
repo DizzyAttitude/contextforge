@@ -1,0 +1,35 @@
+{
+  "id": "implicit-3",
+  "category": "implicit decisions",
+  "split": "held-out",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "need a logo for my tiffin service, its called Dabba Didi"},
+      {"role": "assistant", "text": "Three directions: a stacked tiffin, a smiling face, or only the name in a strong typeface."},
+      {"role": "user", "text": "the stacked one is so us"},
+      {"role": "assistant", "text": "Colours? Turmeric yellow with maroon, or green with cream."},
+      {"role": "user", "text": "green reminds everyone of that other brand"},
+      {"role": "assistant", "text": "Turmeric and maroon, then?"},
+      {"role": "user", "text": "mm yes"},
+      {"role": "assistant", "text": "Should the Hindi name appear too?"},
+      {"role": "user", "text": "my customers are all aunties from the colony, what do you think"},
+      {"role": "assistant", "text": "Then Hindi first, and English small below it."},
+      {"role": "user", "text": "haha exactly"}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 3, "quote": "the stacked one is so us", "says": "Logo with a stacked tiffin", "kind": "decision", "also": [{"message": 2, "quote": "a stacked tiffin"}]},
+      {"id": "d2", "chat": "main", "message": 5, "quote": "green reminds everyone of that other brand", "says": "Not green", "kind": "rejected"},
+      {"id": "d3", "chat": "main", "message": 6, "quote": "Turmeric and maroon, then?", "says": "Turmeric and maroon", "kind": "decision", "also": [{"message": 7, "quote": "mm yes"}]},
+      {"id": "d4", "chat": "main", "message": 10, "quote": "Then Hindi first, and English small below it.", "says": "Hindi first, English small", "kind": "decision", "also": [{"message": 11, "quote": "haha exactly"}]}
+    ],
+    "not_decided": [],
+    "either": [],
+    "contradictions": [],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

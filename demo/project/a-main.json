@@ -1,0 +1,59 @@
+{
+ "title": "Seat finder",
+ "source": "Claude Code",
+ "project": "Library seats (demo)",
+ "messages": [
+  {
+   "role": "user",
+   "content": "I want an app that shows students which library seats are free. We'll start with the ground floor of one library."
+  },
+  {
+   "role": "assistant",
+   "content": "A small pilot keeps it honest. Two early choices are how you learn that a seat is taken, and what you can spend."
+  },
+  {
+   "role": "user",
+   "content": "We'll ask students to report free seats by hand. The pilot budget is 20,000 rupees."
+  },
+  {
+   "role": "assistant",
+   "content": "Reports by hand cost nothing, but they go stale. When do you want students to use it?"
+  },
+  {
+   "role": "user",
+   "content": "We'll launch the pilot in March, before the exams. The app must work without an account."
+  },
+  {
+   "role": "assistant",
+   "content": "There are other ways to know that a seat is taken: sensors under the desks, or something students scan. Each one changes the money and the timing, so each deserves its own branch."
+  },
+  {
+   "role": "user",
+   "content": "I moved both ideas to their own branches. I watched the ground floor for a week, and 4 out of 10 reports were wrong within the hour."
+  },
+  {
+   "role": "assistant",
+   "content": "Then a report should expire. A short life beats a wrong answer."
+  },
+  {
+   "role": "user",
+   "content": "We'll keep a seat marked as taken for 20 minutes."
+  },
+  {
+   "role": "assistant",
+   "content": "That keeps the map fresh. It also takes more people reporting."
+  },
+  {
+   "role": "user",
+   "content": "The library gave us less money than we asked for. The pilot budget is 12,000 rupees."
+  },
+  {
+   "role": "assistant",
+   "content": "That rules nothing out yet, but it makes anything with wiring hard."
+  },
+  {
+   "role": "user",
+   "content": "We ruled out push notifications because students mute them."
+  }
+ ]
+}

@@ -1,0 +1,366 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Balcony",
+   "text": "The user is redoing the balcony.",
+   "message": 1,
+   "quote": "I'm redoing the balcony.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "balcony project",
+   "value": "renovation",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Balcony",
+   "text": "The balcony measures 2 by 4 metres.",
+   "message": 1,
+   "quote": "It is 2 by 4 metres",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "balcony dimensions",
+   "value": "2 by 4 metres",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Balcony",
+   "text": "The balcony faces west.",
+   "message": 1,
+   "quote": "faces west.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "balcony orientation",
+   "value": "west",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Balcony",
+   "text": "The west-facing balcony will have hot afternoons.",
+   "message": 2,
+   "quote": "West means hot afternoons.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "afternoon conditions",
+   "value": "hot",
+   "replaces": [],
+   "relies_on": [
+    3
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Plants",
+   "text": "Bougainvillea can tolerate the hot afternoons.",
+   "message": 2,
+   "quote": "Bougainvillea and lemongrass cope with that",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "bougainvillea suitability",
+   "value": "tolerates heat",
+   "replaces": [],
+   "relies_on": [
+    4
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Plants",
+   "text": "Lemongrass can tolerate the hot afternoons.",
+   "message": 2,
+   "quote": "Bougainvillea and lemongrass cope with that",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "lemongrass suitability",
+   "value": "tolerates heat",
+   "replaces": [],
+   "relies_on": [
+    4
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Plants",
+   "text": "Ferns cannot tolerate the hot afternoons.",
+   "message": 2,
+   "quote": "ferns will not.",
+   "agreed_message": 3,
+   "agreed_quote": "Ferns are out, then.",
+   "about": "fern suitability",
+   "value": "cannot tolerate heat",
+   "replaces": [],
+   "relies_on": [
+    4
+   ]
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Plants",
+   "text": "The user ruled out ferns for the balcony.",
+   "message": 3,
+   "quote": "Ferns are out, then.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "ferns",
+   "value": "ruled out",
+   "replaces": [],
+   "relies_on": [
+    7
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Plants",
+   "text": "The user already owns a lemongrass plant.",
+   "message": 3,
+   "quote": "I already have a lemongrass",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "lemongrass ownership",
+   "value": "already owned",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Plants",
+   "text": "The user's lemongrass plant can be moved to the balcony.",
+   "message": 3,
+   "quote": "I already have a lemongrass that can move there.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "lemongrass relocation",
+   "value": "can move there",
+   "replaces": [],
+   "relies_on": [
+    9
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Flooring",
+   "text": "Wooden tiles have a warm appearance.",
+   "message": 4,
+   "quote": "wooden tiles look warm",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "wooden tile appearance",
+   "value": "warm",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Flooring",
+   "text": "Wooden tiles need oiling twice a year.",
+   "message": 4,
+   "quote": "wooden tiles look warm but need oiling twice a year.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "wooden tile maintenance",
+   "value": "oil twice yearly",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Flooring",
+   "text": "Grass mats are cheap.",
+   "message": 4,
+   "quote": "Grass mats are cheap",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "grass mat cost",
+   "value": "cheap",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Flooring",
+   "text": "Grass mats fade.",
+   "message": 4,
+   "quote": "Grass mats are cheap and fade.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "grass mat durability",
+   "value": "fade",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Flooring",
+   "text": "The user will not oil anything.",
+   "message": 5,
+   "quote": "I'm never going to oil anything.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "floor maintenance",
+   "value": "no oiling",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Flooring",
+   "text": "The user implicitly ruled out wooden tiles because they require oiling.",
+   "message": 5,
+   "quote": "I'm never going to oil anything.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "wooden tiles",
+   "value": "ruled out",
+   "replaces": [],
+   "relies_on": [
+    12,
+    15
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Flooring",
+   "text": "The user chose composite tiles for the balcony floor.",
+   "message": 6,
+   "quote": "Then composite tiles would fit.",
+   "agreed_message": 7,
+   "agreed_quote": "Perfect, that's the floor sorted.",
+   "about": "flooring choice",
+   "value": "composite tiles",
+   "replaces": [],
+   "relies_on": [
+    15
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Flooring",
+   "text": "Composite tiles look like wood.",
+   "message": 6,
+   "quote": "They look like wood",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "composite tile appearance",
+   "value": "wood-like",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Flooring",
+   "text": "Composite tiles only need water for maintenance.",
+   "message": 6,
+   "quote": "only need water.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "composite tile maintenance",
+   "value": "water only",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Seating",
+   "text": "The user is leaning towards a hanging chair.",
+   "message": 7,
+   "quote": "For seating I keep coming back to the hanging chair.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "seating choice",
+   "value": "hanging chair",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Seating",
+   "text": "The ceiling must be checked for its ability to support about 150 kg for the hanging chair.",
+   "message": 8,
+   "quote": "Check that the ceiling can carry about 150 kg.",
+   "agreed_message": 9,
+   "agreed_quote": "It can, the landlord confirmed.",
+   "about": "ceiling load check",
+   "value": "about 150 kg",
+   "replaces": [],
+   "relies_on": [
+    20
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Seating",
+   "text": "The landlord confirmed that the ceiling can support about 150 kg.",
+   "message": 9,
+   "quote": "It can, the landlord confirmed.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "ceiling capacity",
+   "value": "150 kg confirmed",
+   "replaces": [],
+   "relies_on": [
+    21
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Seating",
+   "text": "The user chose the hanging chair.",
+   "message": 9,
+   "quote": "Ordering the chair tonight.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "seating choice",
+   "value": "hanging chair",
+   "replaces": [],
+   "relies_on": [
+    20,
+    22
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Seating",
+   "text": "The user plans to order the hanging chair tonight.",
+   "message": 9,
+   "quote": "Ordering the chair tonight.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "chair order timing",
+   "value": "tonight",
+   "replaces": [],
+   "relies_on": [
+    23
+   ]
+  }
+ ]
+}

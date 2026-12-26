@@ -1,0 +1,38 @@
+{
+  "id": "readings-3",
+  "category": "several valid readings",
+  "split": "held-out",
+  "fork": 4,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "Let's fix the rules for our study group."},
+      {"role": "assistant", "text": "Start with how often you meet."},
+      {"role": "user", "text": "We meet twice a week."},
+      {"role": "assistant", "text": "Which days suit everyone?"},
+      {"role": "user", "text": "Mondays are for maths."},
+      {"role": "assistant", "text": "And the other day?"},
+      {"role": "user", "text": "Phones off during the session."}
+    ],
+    "side": [
+      {"role": "user", "text": "We meet on Monday and Thursday evenings."},
+      {"role": "assistant", "text": "Do you want fixed breaks?"},
+      {"role": "user", "text": "We use the timer app on our phones."},
+      {"role": "assistant", "text": "Fifty minutes of work and ten of rest is common."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 3, "quote": "We meet twice a week.", "says": "Meet twice a week", "kind": "decision"},
+      {"id": "d2", "chat": "main", "message": 5, "quote": "Mondays are for maths.", "says": "Maths on Mondays", "kind": "decision"},
+      {"id": "d3", "chat": "main", "message": 7, "quote": "Phones off during the session.", "says": "Phones off", "kind": "constraint"},
+      {"id": "d4", "chat": "side", "message": 5, "quote": "We meet on Monday and Thursday evenings.", "says": "Monday and Thursday evenings", "kind": "decision"},
+      {"id": "d5", "chat": "side", "message": 7, "quote": "We use the timer app on our phones.", "says": "Timer app on the phones", "kind": "decision"}
+    ],
+    "not_decided": [],
+    "either": [],
+    "contradictions": [],
+    "either_contradictions": [["d3", "d5"]],
+    "depends": [],
+    "either_depends": []
+  }
+}

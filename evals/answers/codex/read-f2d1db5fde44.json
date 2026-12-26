@@ -1,0 +1,184 @@
+{
+ "claims": [
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Booking system",
+   "text": "The user wants a booking system for their badminton court.",
+   "message": 1,
+   "quote": "I want a booking system for our badminton court.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "booking system",
+   "value": "badminton court",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Court pricing",
+   "text": "Court bookings will cost 200 rupees per hour.",
+   "message": 2,
+   "quote": "I'd charge 200 rupees per hour",
+   "agreed_message": 3,
+   "agreed_quote": "Okay.",
+   "about": "hourly rate",
+   "value": "200 rupees",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Double bookings",
+   "text": "The system will automatically block double bookings.",
+   "message": 2,
+   "quote": "we'll block double bookings automatically.",
+   "agreed_message": 3,
+   "agreed_quote": "Okay.",
+   "about": "double bookings",
+   "value": "automatically blocked",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Membership",
+   "text": "What would a court membership look like?",
+   "message": 3,
+   "quote": "What would a membership look like?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "membership",
+   "value": "undecided",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Membership pricing",
+   "text": "A membership must cost less than ten visits.",
+   "message": 4,
+   "quote": "A membership must cost less than ten visits",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "membership price limit",
+   "value": "under ten visits",
+   "replaces": [],
+   "relies_on": [
+    4
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Membership pricing",
+   "text": "Membership would cost 1,500 rupees per month.",
+   "message": 4,
+   "quote": "we'll set it at 1,500 rupees a month.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "monthly membership fee",
+   "value": "1,500 rupees",
+   "replaces": [],
+   "relies_on": [
+    2,
+    5
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Membership",
+   "text": "The user will ask the members about the membership proposal.",
+   "message": 5,
+   "quote": "let me ask the members",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "membership consultation",
+   "value": "ask the members",
+   "replaces": [],
+   "relies_on": [
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Booking window",
+   "text": "Bookings would open seven days in advance.",
+   "message": 6,
+   "quote": "We'll open bookings seven days ahead.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "booking window",
+   "value": "seven days",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Booking window",
+   "text": "Bookings will open five days in advance.",
+   "message": 7,
+   "quote": "Yes, but five days, not seven.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "booking window",
+   "value": "five days",
+   "replaces": [
+    8
+   ],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Booking window",
+   "text": "The user rejected opening bookings seven days in advance.",
+   "message": 7,
+   "quote": "not seven.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "booking window",
+   "value": "seven days",
+   "replaces": [
+    8
+   ],
+   "relies_on": [
+    8
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Booking reminders",
+   "text": "The system will send a reminder one hour before each booking.",
+   "message": 8,
+   "quote": "We'll send a reminder one hour before each booking.",
+   "agreed_message": 9,
+   "agreed_quote": "Yes please, do that.",
+   "about": "booking reminder",
+   "value": "one hour before",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  }
+ ]
+}

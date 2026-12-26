@@ -1,0 +1,38 @@
+{
+  "id": "contradictory-2",
+  "category": "contradictory requirements",
+  "split": "dev",
+  "fork": 4,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "We want to deliver lunch boxes to offices. Four of us, one kitchen, two scooters."},
+      {"role": "assistant", "text": "Start with one area, so that a scooter can serve several offices in one trip."},
+      {"role": "user", "text": "We start in Sector 5 with ten offices."},
+      {"role": "assistant", "text": "Good. The next questions are the daily timing and the packaging."},
+      {"role": "user", "text": "Every box has to leave the kitchen before 11:30."},
+      {"role": "assistant", "text": "That leaves time for traffic. And the packaging?"},
+      {"role": "user", "text": "Packaging must be plastic free, no exceptions."}
+    ],
+    "side": [
+      {"role": "user", "text": "I talked to the offices. They decide late, so we accept orders until 11:45 on the same day."},
+      {"role": "assistant", "text": "Then the kitchen has to cook to a forecast. What will the food travel in?"},
+      {"role": "user", "text": "We'll use the sealed plastic trays, nothing else keeps the curry in."},
+      {"role": "assistant", "text": "They stack well on a scooter too."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 3, "quote": "We start in Sector 5 with ten offices.", "says": "Start with ten offices in Sector 5", "kind": "decision"},
+      {"id": "d2", "chat": "main", "message": 5, "quote": "Every box has to leave the kitchen before 11:30.", "says": "Boxes leave before 11:30", "kind": "constraint"},
+      {"id": "d3", "chat": "main", "message": 7, "quote": "Packaging must be plastic free, no exceptions.", "says": "No plastic packaging", "kind": "constraint"},
+      {"id": "d4", "chat": "side", "message": 5, "quote": "we accept orders until 11:45", "says": "Same-day orders until 11:45", "kind": "decision"},
+      {"id": "d5", "chat": "side", "message": 7, "quote": "We'll use the sealed plastic trays", "says": "Sealed plastic trays", "kind": "decision"}
+    ],
+    "not_decided": [],
+    "either": [],
+    "contradictions": [["d2", "d4"], ["d3", "d5"]],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

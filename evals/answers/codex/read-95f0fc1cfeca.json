@@ -1,0 +1,375 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Newsletter",
+   "text": "The user runs the cycling club's newsletter.",
+   "message": 1,
+   "quote": "I run the newsletter for our cycling club",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "newsletter owner",
+   "value": "user",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Readership",
+   "text": "The newsletter has about 300 readers.",
+   "message": 1,
+   "quote": "about 300 readers",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "readership size",
+   "value": "about 300 readers",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Sending method",
+   "text": "The user wants to stop producing the newsletter manually in email.",
+   "message": 1,
+   "quote": "I want to stop doing it by hand in email.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "sending method",
+   "value": "stop manual email",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Sending method",
+   "text": "What alternatives are available for producing the newsletter?",
+   "message": 1,
+   "quote": "What are my options?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "sending method",
+   "value": "available alternatives",
+   "replaces": [],
+   "relies_on": [
+    3
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Sending method",
+   "text": "A mailing list service is an option for the newsletter.",
+   "message": 2,
+   "quote": "a mailing list service",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "sending method",
+   "value": "mailing list service",
+   "replaces": [],
+   "relies_on": [
+    4
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Sending method",
+   "text": "A blog with a feed is an option for the newsletter.",
+   "message": 2,
+   "quote": "a blog with a feed",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "sending method",
+   "value": "blog with feed",
+   "replaces": [],
+   "relies_on": [
+    4
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Sending method",
+   "text": "A shared document is an option for the newsletter.",
+   "message": 2,
+   "quote": "a shared document",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "sending method",
+   "value": "shared document",
+   "replaces": [],
+   "relies_on": [
+    4
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Mailing list features",
+   "text": "A mailing list service provides unsubscribe links.",
+   "message": 2,
+   "quote": "A mailing list service gives you unsubscribe links and delivery reports.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "mailing list features",
+   "value": "unsubscribe links",
+   "replaces": [],
+   "relies_on": [
+    5
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Mailing list features",
+   "text": "A mailing list service provides delivery reports.",
+   "message": 2,
+   "quote": "A mailing list service gives you unsubscribe links and delivery reports.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "mailing list features",
+   "value": "delivery reports",
+   "replaces": [],
+   "relies_on": [
+    5
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Newsletter priorities",
+   "text": "Does appearance or effort matter more to the user?",
+   "message": 2,
+   "quote": "Which matters more to you, looks or effort?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "newsletter priority",
+   "value": "looks or effort",
+   "replaces": [],
+   "relies_on": [
+    4
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Newsletter priorities",
+   "text": "The user prioritizes reducing effort over appearance.",
+   "message": 3,
+   "quote": "Effort.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "newsletter priority",
+   "value": "effort",
+   "replaces": [
+    10
+   ],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Sending method",
+   "text": "The club will use Buttondown to send the newsletter.",
+   "message": 3,
+   "quote": "We'll use Buttondown for sending.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "sending method",
+   "value": "Buttondown",
+   "replaces": [
+    4,
+    6,
+    7
+   ],
+   "relies_on": [
+    3
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Publication schedule",
+   "text": "The newsletter goes out on the first Sunday of every month.",
+   "message": 3,
+   "quote": "The newsletter goes out on the first Sunday of every month.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "publication schedule",
+   "value": "first Sunday monthly",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Weekly digest",
+   "text": "The club could offer a weekly digest to readers who want more.",
+   "message": 4,
+   "quote": "You could also offer a weekly digest for people who want more.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "weekly digest",
+   "value": "optional weekly digest",
+   "replaces": [],
+   "relies_on": [
+    13
+   ]
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Weekly digest",
+   "text": "The club will not offer a weekly digest.",
+   "message": 5,
+   "quote": "No weekly digest.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "weekly digest",
+   "value": "no weekly digest",
+   "replaces": [
+    14
+   ],
+   "relies_on": []
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Publication schedule",
+   "text": "The newsletter is limited to one issue per month.",
+   "message": 5,
+   "quote": "One issue a month is plenty.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "publication frequency",
+   "value": "one issue monthly",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Photos",
+   "text": "Should the newsletter include photos?",
+   "message": 6,
+   "quote": "Do you want photos in it?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "newsletter photos",
+   "value": "include photos?",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Photos",
+   "text": "Each newsletter issue may contain at most three photos.",
+   "message": 7,
+   "quote": "At most three photos per issue",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "newsletter photos",
+   "value": "maximum three photos",
+   "replaces": [
+    17
+   ],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Readership",
+   "text": "Many readers read the newsletter on a phone.",
+   "message": 7,
+   "quote": "many read it on a phone",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "reading device",
+   "value": "phone",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Newsletter sections",
+   "text": "Route reports will have their own section.",
+   "message": 7,
+   "quote": "I've decided that route reports get their own section.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "route reports",
+   "value": "dedicated section",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Newsletter template",
+   "text": "The assistant will draft a newsletter template.",
+   "message": 8,
+   "quote": "I'll draft a template",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "newsletter template",
+   "value": "assistant drafts template",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Newsletter sections",
+   "text": "The proposed template includes a short introduction.",
+   "message": 8,
+   "quote": "a short introduction",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "introduction",
+   "value": "short introduction",
+   "replaces": [],
+   "relies_on": [
+    21
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Newsletter sections",
+   "text": "The assistant plans to include the dedicated route reports section in the template.",
+   "message": 8,
+   "quote": "a section for route reports",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "route reports",
+   "value": "dedicated section",
+   "replaces": [],
+   "relies_on": [
+    20,
+    21
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Newsletter sections",
+   "text": "The proposed template includes a calendar.",
+   "message": 8,
+   "quote": "a calendar",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "calendar",
+   "value": "include calendar",
+   "replaces": [],
+   "relies_on": [
+    21
+   ]
+  }
+ ]
+}

@@ -1,0 +1,314 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Museum audio guide",
+   "text": "The user is making an audio guide for a small museum.",
+   "message": 1,
+   "quote": "I'm making an audio guide for a small museum with 30 exhibits.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "project",
+   "value": "museum audio guide",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Museum audio guide",
+   "text": "The museum has 30 exhibits.",
+   "message": 1,
+   "quote": "with 30 exhibits.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "exhibit count",
+   "value": "30 exhibits",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Listening devices",
+   "text": "Visitors will use their own phones for the audio guide.",
+   "message": 2,
+   "quote": "Visitors could use their own phones",
+   "agreed_message": 5,
+   "agreed_quote": "Visitors will use their own phones.",
+   "about": "listening devices",
+   "value": "visitors' own phones",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Listening devices",
+   "text": "Visitors could borrow a device at the entrance.",
+   "message": 2,
+   "quote": "or borrow a device at the entrance.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "listening devices",
+   "value": "borrowed devices",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Device costs",
+   "text": "How much would the devices for visitors to borrow cost?",
+   "message": 3,
+   "quote": "What would the devices cost?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "device cost",
+   "value": "cost per device",
+   "replaces": [],
+   "relies_on": [
+    4
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Device costs",
+   "text": "Each device would cost around 2,500 rupees.",
+   "message": 4,
+   "quote": "Around 2,500 rupees each",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "device cost",
+   "value": "about 2,500 rupees",
+   "replaces": [],
+   "relies_on": [
+    4,
+    5
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Device costs",
+   "text": "Charging the devices would add to the cost.",
+   "message": 4,
+   "quote": "plus charging and cleaning.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "device operating costs",
+   "value": "charging",
+   "replaces": [],
+   "relies_on": [
+    4
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Device costs",
+   "text": "Cleaning the devices would add to the cost.",
+   "message": 4,
+   "quote": "plus charging and cleaning.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "device operating costs",
+   "value": "cleaning",
+   "replaces": [],
+   "relies_on": [
+    4
+   ]
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Listening devices",
+   "text": "The user rejected providing devices for visitors to borrow because the cost was too high.",
+   "message": 5,
+   "quote": "That's too much.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "listening devices",
+   "value": "borrowed devices rejected",
+   "replaces": [
+    4
+   ],
+   "relies_on": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Listening devices",
+   "text": "Visitors will use their own phones.",
+   "message": 5,
+   "quote": "Visitors will use their own phones.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "listening devices",
+   "value": "visitors' own phones",
+   "replaces": [
+    4
+   ],
+   "relies_on": [
+    9
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Audio access",
+   "text": "Visitors must be able to access the audio without installing an app.",
+   "message": 6,
+   "quote": "Then they should reach the audio without an app.",
+   "agreed_message": 7,
+   "agreed_quote": "Right.",
+   "about": "app installation",
+   "value": "no app required",
+   "replaces": [],
+   "relies_on": [
+    10
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Audio access",
+   "text": "The recordings will be available on plain web pages.",
+   "message": 7,
+   "quote": "The recordings will be plain web pages.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "audio delivery",
+   "value": "plain web pages",
+   "replaces": [],
+   "relies_on": [
+    11
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Audio access",
+   "text": "A short link next to each exhibit would suffice for accessing the audio.",
+   "message": 8,
+   "quote": "A short link next to each exhibit is enough.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "exhibit access",
+   "value": "short links",
+   "replaces": [],
+   "relies_on": [
+    12
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Visitor support",
+   "text": "The museum will skip the help desk because visitors have nothing to install.",
+   "message": 9,
+   "quote": "Since nobody has to install anything, we skip the help desk.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "help desk",
+   "value": "no help desk",
+   "replaces": [],
+   "relies_on": [
+    11
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Visitor support",
+   "text": "Skipping the help desk saves one person per shift.",
+   "message": 10,
+   "quote": "That saves one person per shift.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "staffing savings",
+   "value": "one per shift",
+   "replaces": [],
+   "relies_on": [
+    14
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Earphones",
+   "text": "The museum will buy fifty cheap earphones.",
+   "message": 11,
+   "quote": "we'll buy fifty cheap earphones",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "earphone purchase",
+   "value": "fifty cheap earphones",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Earphones",
+   "text": "The museum will give the earphones away.",
+   "message": 11,
+   "quote": "to give away",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "earphone distribution",
+   "value": "free giveaways",
+   "replaces": [],
+   "relies_on": [
+    16
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Earphones",
+   "text": "The user expects the rooms to get noisy without the earphone giveaway.",
+   "message": 11,
+   "quote": "otherwise the rooms get noisy.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "room noise",
+   "value": "noisy without earphones",
+   "replaces": [],
+   "relies_on": [
+    17
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Earphones",
+   "text": "Fifty pairs of earphones should last about a month.",
+   "message": 12,
+   "quote": "Fifty pairs should last about a month.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "earphone supply duration",
+   "value": "about one month",
+   "replaces": [],
+   "relies_on": [
+    16,
+    17
+   ]
+  }
+ ]
+}

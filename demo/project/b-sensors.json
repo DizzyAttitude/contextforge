@@ -1,0 +1,59 @@
+{
+ "title": "Desk sensors",
+ "source": "Claude Code",
+ "project": "Library seats (demo)",
+ "messages": [
+  {
+   "role": "user",
+   "content": "I want an app that shows students which library seats are free. We'll start with the ground floor of one library."
+  },
+  {
+   "role": "assistant",
+   "content": "A small pilot keeps it honest. Two early choices are how you learn that a seat is taken, and what you can spend."
+  },
+  {
+   "role": "user",
+   "content": "We'll ask students to report free seats by hand. The pilot budget is 20,000 rupees."
+  },
+  {
+   "role": "assistant",
+   "content": "Reports by hand cost nothing, but they go stale. When do you want students to use it?"
+  },
+  {
+   "role": "user",
+   "content": "We'll launch the pilot in March, before the exams. The app must work without an account."
+  },
+  {
+   "role": "assistant",
+   "content": "There are other ways to know that a seat is taken: sensors under the desks, or something students scan. Each one changes the money and the timing, so each deserves its own branch."
+  },
+  {
+   "role": "user",
+   "content": "This branch tries hardware. A vendor told us one desk sensor costs 900 rupees."
+  },
+  {
+   "role": "assistant",
+   "content": "Then the number of desks sets the price. Start with one room."
+  },
+  {
+   "role": "user",
+   "content": "We'll fit a sensor under 40 desks. The pilot budget is 45,000 rupees."
+  },
+  {
+   "role": "assistant",
+   "content": "Fitting them takes time, and the library will want a say."
+  },
+  {
+   "role": "user",
+   "content": "Right. We'll launch the pilot in August, because the library only allows wiring in the summer break."
+  },
+  {
+   "role": "assistant",
+   "content": "People may ask what the hardware records about them."
+  },
+  {
+   "role": "user",
+   "content": "Each sensor must store only free or taken, never who sits there."
+  }
+ ]
+}

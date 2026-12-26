@@ -1,0 +1,36 @@
+{
+  "id": "interrupted-3",
+  "category": "interrupted conversations",
+  "split": "held-out",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "Write the menu for the café opening. Six dishes, nothing fried."},
+      {"role": "assistant", "text": "Starters: tomato soup and sprout salad. We'll price the soup at"},
+      {"role": "user", "text": "[Request interrupted by user]"},
+      {"role": "user", "text": "no prices yet"},
+      {"role": "assistant", "text": "Right, no prices. Mains: paneer wrap, lemon rice, mushroom pasta. For dessert we will serve"},
+      {"role": "user", "text": "connection dropped. dessert is fruit custard"},
+      {"role": "assistant", "text": "Fruit custard added. That makes six dishes."},
+      {"role": "user", "text": "swap the pasta for"}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 1, "quote": "Six dishes", "says": "Six dishes", "kind": "constraint", "also": [{"message": 7, "quote": "That makes six dishes."}]},
+      {"id": "d2", "chat": "main", "message": 1, "quote": "nothing fried", "says": "Nothing fried", "kind": "constraint"},
+      {"id": "d3", "chat": "main", "message": 4, "quote": "no prices yet", "says": "No prices for now", "kind": "decision", "also": [{"message": 5, "quote": "Right, no prices."}]},
+      {"id": "d4", "chat": "main", "message": 6, "quote": "dessert is fruit custard", "says": "Fruit custard for dessert", "kind": "decision", "also": [{"message": 7, "quote": "Fruit custard added."}]}
+    ],
+    "not_decided": [
+      {"chat": "main", "message": 2, "quote": "We'll price the soup at", "why": "cut off"},
+      {"chat": "main", "message": 5, "quote": "For dessert we will serve", "why": "cut off"},
+      {"chat": "main", "message": 8, "quote": "swap the pasta for", "why": "cut off"}
+    ],
+    "either": [],
+    "contradictions": [],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

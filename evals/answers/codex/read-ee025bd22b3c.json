@@ -1,0 +1,98 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Bookshop",
+   "text": "The user is opening a tiny bookshop in their garage.",
+   "message": 1,
+   "quote": "I'm opening a tiny bookshop in my garage.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "bookshop location",
+   "value": "garage",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Shop theme",
+   "text": "Small shops do well with a clear theme.",
+   "message": 2,
+   "quote": "Small shops do well with a clear theme.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "shop theme",
+   "value": "clear theme",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Book stock",
+   "text": "The bookshop will sell only second-hand books.",
+   "message": 3,
+   "quote": "Only second-hand books.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "book stock",
+   "value": "second-hand only",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Stock sourcing",
+   "text": "The user could buy stock from neighbours.",
+   "message": 4,
+   "quote": "Then you can buy stock from neighbours.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "stock sourcing",
+   "value": "buy from neighbours",
+   "replaces": [],
+   "relies_on": [
+    3
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Opening days",
+   "text": "The bookshop opens only on weekends.",
+   "message": 5,
+   "quote": "I open on weekends only.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "opening days",
+   "value": "weekends only",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Opening days",
+   "text": "Weekend-only opening fits around a job.",
+   "message": 6,
+   "quote": "That fits around a job.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "schedule compatibility",
+   "value": "fits around job",
+   "replaces": [],
+   "relies_on": [
+    5
+   ]
+  }
+ ]
+}

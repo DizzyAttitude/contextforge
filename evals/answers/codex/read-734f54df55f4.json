@@ -1,0 +1,144 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Intern laptops",
+   "text": "The laptop rule covers six interns.",
+   "message": 1,
+   "quote": "our six interns",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "intern count",
+   "value": "six",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Intern laptops",
+   "text": "The interns will bring their own laptops.",
+   "message": 2,
+   "quote": "They bring their own",
+   "agreed_message": 3,
+   "agreed_quote": "Good, done.",
+   "about": "laptop provision",
+   "value": "bring their own",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Intern laptops",
+   "text": "Each intern will receive 1,000 rupees a month for using their own laptop.",
+   "message": 2,
+   "quote": "we'll pay them 1,000 rupees a month for it.",
+   "agreed_message": 3,
+   "agreed_quote": "Good, done.",
+   "about": "laptop allowance",
+   "value": "1,000 rupees monthly",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Disk encryption",
+   "text": "All interns' laptops must have disk encryption.",
+   "message": 4,
+   "quote": "We'll require disk encryption on all of them.",
+   "agreed_message": 7,
+   "agreed_quote": "Then yes.",
+   "about": "disk encryption",
+   "value": "required on all",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Disk encryption",
+   "text": "Setting up disk encryption takes ten minutes on most laptops.",
+   "message": 6,
+   "quote": "It takes ten minutes on most laptops.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "encryption setup time",
+   "value": "usually ten minutes",
+   "replaces": [],
+   "relies_on": [
+    4
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Laptop monitoring",
+   "text": "Monitoring software would be installed on the interns' laptops.",
+   "message": 8,
+   "quote": "We'll also install monitoring software.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "laptop monitoring",
+   "value": "install monitoring software",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Laptop monitoring",
+   "text": "The user rejected installing monitoring software on the interns' laptops.",
+   "message": 9,
+   "quote": "No way.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "laptop monitoring",
+   "value": "no monitoring",
+   "replaces": [
+    6
+   ],
+   "relies_on": [
+    6
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "File handover",
+   "text": "The interns would be asked to hand in their files at the end.",
+   "message": 10,
+   "quote": "We'll ask them to hand in their files at the end.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "file handover",
+   "value": "at the end",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "File handover",
+   "text": "Does the legal team agree with asking interns to hand in their files at the end?",
+   "message": 11,
+   "quote": "not sure legal agrees",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "legal agreement",
+   "value": "uncertain",
+   "replaces": [],
+   "relies_on": [
+    8
+   ]
+  }
+ ]
+}

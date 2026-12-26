@@ -1,0 +1,167 @@
+{
+ "claims": [
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Hackathon budget",
+   "text": "Set up a budget sheet for the hackathon.",
+   "message": 1,
+   "quote": "Set up the budget sheet for our hackathon.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "budget sheet",
+   "value": "hackathon",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Hackathon budget",
+   "text": "The total hackathon budget is 60,000 rupees.",
+   "message": 1,
+   "quote": "The total is 60,000 rupees.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "total budget",
+   "value": "60,000 rupees",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Budget categories",
+   "text": "Split the budget into venue, food and prizes.",
+   "message": 2,
+   "quote": "I'll split it into venue, food and prizes.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "budget categories",
+   "value": "venue food prizes",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Prize budget",
+   "text": "Prize spending must be at most 20,000 rupees.",
+   "message": 2,
+   "quote": "Prizes must be at most 20,000 rupees",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "prize budget",
+   "value": "maximum 20,000 rupees",
+   "replaces": [],
+   "relies_on": [
+    3
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Prize budget",
+   "text": "The hackathon prizes are sponsored.",
+   "message": 4,
+   "quote": "prizes are sponsored",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "prize sponsorship",
+   "value": "sponsored",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Prize budget",
+   "text": "Allocate zero rupees to prizes.",
+   "message": 4,
+   "quote": "zero for prizes.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "prize budget",
+   "value": "0 rupees",
+   "replaces": [
+    4
+   ],
+   "relies_on": [
+    5
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Food budget",
+   "text": "Allocate 35,000 rupees to food.",
+   "message": 4,
+   "quote": "food gets 35,000.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "food budget",
+   "value": "35,000 rupees",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Remaining budget",
+   "text": "The remaining budget is 25,000 rupees.",
+   "message": 7,
+   "quote": "We stopped at the remaining 25,000 rupees.",
+   "agreed_message": 8,
+   "agreed_quote": "venue.",
+   "about": "remaining budget",
+   "value": "25,000 rupees",
+   "replaces": [],
+   "relies_on": [
+    2,
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Remaining budget",
+   "text": "Should the remaining 25,000 rupees go to the venue or to travel support?",
+   "message": 7,
+   "quote": "Should they go to the venue or to travel support?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "remaining allocation",
+   "value": "venue or travel support",
+   "replaces": [],
+   "relies_on": [
+    8
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Remaining budget",
+   "text": "Allocate the remaining 25,000 rupees to the venue.",
+   "message": 8,
+   "quote": "venue.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "remaining allocation",
+   "value": "venue",
+   "replaces": [
+    9
+   ],
+   "relies_on": [
+    8,
+    9
+   ]
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+{
+ "claims": [
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Fridge location",
+   "text": "The community fridge will be outside the temple.",
+   "message": 1,
+   "quote": "We're setting up a community fridge outside the temple.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "fridge location",
+   "value": "outside the temple",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Fridge setup",
+   "text": "The community fridge needs a power point.",
+   "message": 2,
+   "quote": "You need a power point, a roof and somebody who cleans it.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "power supply",
+   "value": "power point",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Fridge setup",
+   "text": "The community fridge needs a roof.",
+   "message": 2,
+   "quote": "You need a power point, a roof and somebody who cleans it.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "fridge shelter",
+   "value": "roof",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Fridge maintenance",
+   "text": "Someone needs to clean the community fridge.",
+   "message": 2,
+   "quote": "You need a power point, a roof and somebody who cleans it.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "fridge cleaning",
+   "value": "someone to clean",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Food access",
+   "text": "Anyone can take food from the community fridge.",
+   "message": 3,
+   "quote": "Anyone can take food, no questions asked.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "food eligibility",
+   "value": "anyone",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Food access",
+   "text": "People taking food will not be asked questions.",
+   "message": 3,
+   "quote": "no questions asked.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "access questions",
+   "value": "no questions asked",
+   "replaces": [],
+   "relies_on": [
+    5
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Food access",
+   "text": "Allowing anyone to take food without questions keeps the barrier to access low.",
+   "message": 4,
+   "quote": "That keeps the barrier low.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "access barrier",
+   "value": "low",
+   "replaces": [],
+   "relies_on": [
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Opening hours",
+   "text": "The community fridge stays open day and night.",
+   "message": 5,
+   "quote": "The fridge stays open day and night.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "opening hours",
+   "value": "day and night",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Fridge setup",
+   "text": "The community fridge needs a light because it stays open at night.",
+   "message": 6,
+   "quote": "Then it needs a light.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "fridge lighting",
+   "value": "light required",
+   "replaces": [],
+   "relies_on": [
+    8
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Food requirements",
+   "text": "Only packed food is allowed in the community fridge.",
+   "message": 7,
+   "quote": "Only packed food with a date on it.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "food packaging",
+   "value": "packed food only",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Food requirements",
+   "text": "Food in the community fridge must have a date on it.",
+   "message": 7,
+   "quote": "Only packed food with a date on it.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "food dating",
+   "value": "date required",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  }
+ ]
+}

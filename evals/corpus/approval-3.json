@@ -1,0 +1,34 @@
+{
+  "id": "approval-3",
+  "category": "ambiguous approval",
+  "split": "held-out",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "I want to improve how we welcome new volunteer teachers."},
+      {"role": "assistant", "text": "We'll pair every new teacher with an experienced one for four weeks."},
+      {"role": "user", "text": "Love it."},
+      {"role": "assistant", "text": "We'll also require a weekly written report."},
+      {"role": "user", "text": "ok but who reads those"},
+      {"role": "assistant", "text": "The coordinator must read them, which takes about two hours a week."},
+      {"role": "user", "text": "I guess"},
+      {"role": "assistant", "text": "Let's end the four weeks with a short talk instead of a test."},
+      {"role": "user", "text": "Yes yes, a talk. No test."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 2, "quote": "We'll pair every new teacher with an experienced one for four weeks.", "says": "Pair new teachers for four weeks", "kind": "decision", "also": [{"message": 3, "quote": "Love it."}]},
+      {"id": "d2", "chat": "main", "message": 9, "quote": "Yes yes, a talk. No test.", "says": "End with a talk, not a test", "kind": "decision", "also": [{"message": 8, "quote": "Let's end the four weeks with a short talk instead of a test."}]}
+    ],
+    "not_decided": [
+      {"chat": "main", "message": 4, "quote": "We'll also require a weekly written report.", "why": "the person doubts it"},
+      {"chat": "main", "message": 6, "quote": "The coordinator must read them", "why": "“I guess” is not agreement"}
+    ],
+    "either": [],
+    "contradictions": [],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

@@ -1,0 +1,210 @@
+{
+ "claims": [
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Walk plan",
+   "text": "The user is planning a night walk to see fireflies.",
+   "message": 1,
+   "quote": "I'm planning a night walk to see the fireflies near the lake.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "walk purpose",
+   "value": "firefly night walk",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Walk plan",
+   "text": "The walk will take place near the lake.",
+   "message": 1,
+   "quote": "near the lake.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "walk location",
+   "value": "near the lake",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Walk timing",
+   "text": "The best weeks to see fireflies are just before the monsoon.",
+   "message": 2,
+   "quote": "The best weeks are just before the monsoon.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "best weeks",
+   "value": "just before monsoon",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Group size",
+   "text": "Each group will have twelve people.",
+   "message": 3,
+   "quote": "Groups of twelve.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "group size",
+   "value": "twelve people",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Guides",
+   "text": "Each group should have two guides for safety.",
+   "message": 4,
+   "quote": "Two guides per group would be safe.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "guides per group",
+   "value": "two guides",
+   "replaces": [],
+   "relies_on": [
+    4
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Lighting",
+   "text": "No torches are allowed on the walk.",
+   "message": 5,
+   "quote": "No torches at all",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "torch use",
+   "value": "none allowed",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Lighting",
+   "text": "Light scares fireflies away.",
+   "message": 5,
+   "quote": "light scares them off.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "light effect",
+   "value": "scares fireflies away",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Trail safety",
+   "text": "Without torches, people cannot see where they step.",
+   "message": 6,
+   "quote": "Then people cannot see where they step.",
+   "agreed_message": 7,
+   "agreed_quote": "So we lay a white rope along the trail.",
+   "about": "footing visibility",
+   "value": "cannot see footing",
+   "replaces": [],
+   "relies_on": [
+    6
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Trail safety",
+   "text": "A white rope will be laid along the trail.",
+   "message": 7,
+   "quote": "So we lay a white rope along the trail.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "trail rope",
+   "value": "white rope along trail",
+   "replaces": [],
+   "relies_on": [
+    8
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Trail safety",
+   "text": "Walkers can hold on to the rope.",
+   "message": 8,
+   "quote": "Everyone can hold on to it.",
+   "agreed_message": 9,
+   "agreed_quote": "Kids under eight stay home, holding on in the dark is too hard for them.",
+   "about": "rope use",
+   "value": "hold on",
+   "replaces": [],
+   "relies_on": [
+    9
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Age limit",
+   "text": "Children under eight cannot join the walk.",
+   "message": 9,
+   "quote": "Kids under eight stay home",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "minimum age",
+   "value": "eight years",
+   "replaces": [],
+   "relies_on": [
+    10
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Age limit",
+   "text": "Holding on to the rope in the dark is too hard for children under eight.",
+   "message": 9,
+   "quote": "Kids under eight stay home, holding on in the dark is too hard for them.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "children holding rope",
+   "value": "too hard under eight",
+   "replaces": [],
+   "relies_on": [
+    10
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Invitation",
+   "text": "The assistant will include the age limit in the invitation.",
+   "message": 10,
+   "quote": "I will put that in the invitation.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "invitation content",
+   "value": "age limit",
+   "replaces": [],
+   "relies_on": [
+    11
+   ]
+  }
+ ]
+}

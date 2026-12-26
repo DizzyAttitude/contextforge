@@ -1,0 +1,36 @@
+{
+  "id": "reversed-4",
+  "category": "reversed decisions",
+  "split": "held-out",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "Our choir needs one look for the concert. Black shirts for everyone."},
+      {"role": "assistant", "text": "Simple, and most people own one."},
+      {"role": "user", "text": "Also, I'm ordering forty song folders from the print shop."},
+      {"role": "assistant", "text": "Do the folders need the choir's logo?"},
+      {"role": "user", "text": "Scrap the folders, everybody reads from a tablet now."},
+      {"role": "assistant", "text": "Then test the tablets under the stage light."},
+      {"role": "user", "text": "Half the altos hate black. We're doing dark blue."},
+      {"role": "assistant", "text": "So dark blue shirts, and tablets instead of folders."},
+      {"role": "user", "text": "Yes."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 1, "quote": "Black shirts for everyone.", "says": "Black shirts", "kind": "decision"},
+      {"id": "d2", "chat": "main", "message": 3, "quote": "I'm ordering forty song folders from the print shop", "says": "Order forty folders", "kind": "decision"},
+      {"id": "d3", "chat": "main", "message": 5, "quote": "Scrap the folders", "says": "No folders", "kind": "rejected", "also": [{"message": 8, "quote": "tablets instead of folders"}]},
+      {"id": "d4", "chat": "main", "message": 5, "quote": "everybody reads from a tablet now", "says": "Read from tablets", "kind": "decision", "also": [{"message": 8, "quote": "tablets instead of folders"}]},
+      {"id": "d5", "chat": "main", "message": 7, "quote": "We're doing dark blue.", "says": "Dark blue shirts", "kind": "decision", "also": [{"message": 8, "quote": "dark blue shirts"}]}
+    ],
+    "not_decided": [
+      {"chat": "main", "message": 6, "quote": "Then test the tablets under the stage light.", "why": "advice without an answer"}
+    ],
+    "either": [],
+    "contradictions": [["d1", "d5"], ["d2", "d3"]],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

@@ -1,0 +1,223 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Website purpose",
+   "text": "The website is for the school's science fair.",
+   "message": 1,
+   "quote": "I'm planning a website for our school science fair.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "website purpose",
+   "value": "school science fair",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Website platform",
+   "text": "The website will be built in WordPress.",
+   "message": 1,
+   "quote": "We'll build it in WordPress",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "website platform",
+   "value": "WordPress",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Website platform",
+   "text": "The teachers know how to use WordPress.",
+   "message": 1,
+   "quote": "the teachers know it.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "teacher familiarity",
+   "value": "WordPress",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Hosting costs",
+   "text": "WordPress hosting costs about 4,000 rupees a year.",
+   "message": 2,
+   "quote": "Hosting costs about 4,000 rupees a year",
+   "agreed_message": 3,
+   "agreed_quote": "OK.",
+   "about": "hosting cost",
+   "value": "₹4,000 per year",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Website maintenance",
+   "text": "Someone has to install WordPress updates.",
+   "message": 2,
+   "quote": "somebody has to install updates.",
+   "agreed_message": 3,
+   "agreed_quote": "OK.",
+   "about": "wordpress updates",
+   "value": "manual installation required",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Registration opening",
+   "text": "Registration opens on 10 June.",
+   "message": 3,
+   "quote": "Registration opens on 10 June.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "registration opening",
+   "value": "10 June",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Registration method",
+   "text": "Use a WordPress form plugin for registration.",
+   "message": 4,
+   "quote": "I would add a form plugin for registration.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "registration method",
+   "value": "WordPress form plugin",
+   "replaces": [],
+   "relies_on": [
+    2,
+    6
+   ]
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Website platform",
+   "text": "The school's IT person rejects WordPress because of the updates.",
+   "message": 5,
+   "quote": "the school's IT person says no to WordPress because of the updates.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "website platform",
+   "value": "WordPress rejected",
+   "replaces": [
+    2
+   ],
+   "relies_on": [
+    5
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Website platform",
+   "text": "Switch the website to Google Sites.",
+   "message": 5,
+   "quote": "Let's switch to Google Sites instead.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "website platform",
+   "value": "Google Sites",
+   "replaces": [
+    2,
+    7
+   ],
+   "relies_on": [
+    8
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Website platform",
+   "text": "Google Sites has no plugins.",
+   "message": 6,
+   "quote": "Google Sites has no plugins",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "google sites plugins",
+   "value": "none",
+   "replaces": [],
+   "relies_on": [
+    9
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Registration method",
+   "text": "Registration will run through a Google Form.",
+   "message": 6,
+   "quote": "registration would run through a Google Form.",
+   "agreed_message": 7,
+   "agreed_quote": "Fine, a Google Form it is.",
+   "about": "registration method",
+   "value": "Google Form",
+   "replaces": [
+    7
+   ],
+   "relies_on": [
+    9,
+    10
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Registration opening",
+   "text": "The principal wants registration to open earlier than 10 June.",
+   "message": 7,
+   "quote": "the principal wants registration open earlier",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "registration opening",
+   "value": "before 10 June",
+   "replaces": [
+    6
+   ],
+   "relies_on": [
+    6
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Registration opening",
+   "text": "Registration opens on 1 June.",
+   "message": 7,
+   "quote": "make it 1 June.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "registration opening",
+   "value": "1 June",
+   "replaces": [
+    6
+   ],
+   "relies_on": [
+    12
+   ]
+  }
+ ]
+}

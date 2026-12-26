@@ -1,0 +1,37 @@
+{
+  "id": "implicit-2",
+  "category": "implicit decisions",
+  "split": "dev",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "I'm redoing the balcony. It is 2 by 4 metres and faces west."},
+      {"role": "assistant", "text": "West means hot afternoons. Bougainvillea and lemongrass cope with that, ferns will not."},
+      {"role": "user", "text": "Ferns are out, then. I already have a lemongrass that can move there."},
+      {"role": "assistant", "text": "For the floor, wooden tiles look warm but need oiling twice a year. Grass mats are cheap and fade."},
+      {"role": "user", "text": "I'm never going to oil anything."},
+      {"role": "assistant", "text": "Then composite tiles would fit. They look like wood and only need water."},
+      {"role": "user", "text": "Perfect, that's the floor sorted. For seating I keep coming back to the hanging chair."},
+      {"role": "assistant", "text": "Check that the ceiling can carry about 150 kg."},
+      {"role": "user", "text": "It can, the landlord confirmed. Ordering the chair tonight."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 3, "quote": "Ferns are out, then.", "says": "No ferns", "kind": "rejected"},
+      {"id": "d2", "chat": "main", "message": 5, "quote": "I'm never going to oil anything.", "says": "Nothing that needs oiling", "kind": "constraint"},
+      {"id": "d3", "chat": "main", "message": 6, "quote": "Then composite tiles would fit.", "says": "Composite tiles on the floor", "kind": "decision", "also": [{"message": 7, "quote": "Perfect, that's the floor sorted."}]},
+      {"id": "d4", "chat": "main", "message": 9, "quote": "Ordering the chair tonight.", "says": "Hanging chair for seating", "kind": "decision"}
+    ],
+    "not_decided": [
+      {"chat": "main", "message": 7, "quote": "I keep coming back to the hanging chair", "why": "a leaning, settled only two messages later"}
+    ],
+    "either": [
+      {"chat": "main", "message": 3, "quote": "I already have a lemongrass that can move there.", "why": "a plan or only a remark"}
+    ],
+    "contradictions": [],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

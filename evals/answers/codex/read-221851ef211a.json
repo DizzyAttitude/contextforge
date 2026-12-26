@@ -1,0 +1,251 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Race goal",
+   "text": "The user is training for a half marathon in January.",
+   "message": 1,
+   "quote": "I'm training for a half marathon in January.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "race goal",
+   "value": "January half marathon",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Weekly runs",
+   "text": "The user plans to run four times a week.",
+   "message": 1,
+   "quote": "Four runs a week.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "weekly runs",
+   "value": "four",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Run types",
+   "text": "The weekly plan includes one long run.",
+   "message": 2,
+   "quote": "Keep one long run",
+   "agreed_message": 3,
+   "agreed_quote": "The long run is on Saturday.",
+   "about": "long runs",
+   "value": "one",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Run types",
+   "text": "The weekly plan includes one tempo run.",
+   "message": 2,
+   "quote": "one tempo run",
+   "agreed_message": 7,
+   "agreed_quote": "No, I'd rather lose one of the easy ones.",
+   "about": "tempo runs",
+   "value": "one",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Run types",
+   "text": "The assistant proposes two easy runs a week.",
+   "message": 2,
+   "quote": "two easy ones.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "easy runs",
+   "value": "two",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Long run schedule",
+   "text": "The long run is on Saturday.",
+   "message": 3,
+   "quote": "The long run is on Saturday.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "long run day",
+   "value": "Saturday",
+   "replaces": [],
+   "relies_on": [
+    3
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Rest day",
+   "text": "The assistant proposes Friday as a rest day.",
+   "message": 4,
+   "quote": "Then Friday should be a rest day.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "rest day",
+   "value": "Friday",
+   "replaces": [],
+   "relies_on": [
+    6
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Shin assessment",
+   "text": "The user's physiotherapist examined their shin.",
+   "message": 5,
+   "quote": "My physio looked at my shin.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "shin assessment",
+   "value": "examined by physio",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Weekly runs",
+   "text": "The physiotherapist recommends three runs a week.",
+   "message": 5,
+   "quote": "He says three runs",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "weekly runs",
+   "value": "three",
+   "replaces": [],
+   "relies_on": [
+    8
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Weekly runs",
+   "text": "The user adopts a three-run week.",
+   "message": 5,
+   "quote": "so three it is.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "weekly runs",
+   "value": "three",
+   "replaces": [
+    2
+   ],
+   "relies_on": [
+    9
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Run types",
+   "text": "The assistant proposes dropping the tempo run.",
+   "message": 6,
+   "quote": "Then I would drop the tempo run.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "tempo runs",
+   "value": "zero",
+   "replaces": [
+    4
+   ],
+   "relies_on": [
+    4,
+    10
+   ]
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Run types",
+   "text": "The user rejects dropping the tempo run.",
+   "message": 7,
+   "quote": "No, I'd rather lose one of the easy ones.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "tempo runs",
+   "value": "keep tempo run",
+   "replaces": [
+    11
+   ],
+   "relies_on": [
+    11
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Run types",
+   "text": "The user chooses to drop one of the two easy runs.",
+   "message": 7,
+   "quote": "I'd rather lose one of the easy ones.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "easy runs",
+   "value": "one",
+   "replaces": [
+    5
+   ],
+   "relies_on": [
+    5,
+    10
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Family schedule",
+   "text": "The user's sister moved her classes.",
+   "message": 7,
+   "quote": "my sister moved her classes",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "sister's classes",
+   "value": "rescheduled",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Long run schedule",
+   "text": "The user moves the long run to Sunday.",
+   "message": 7,
+   "quote": "so the long run goes to Sunday.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "long run day",
+   "value": "Sunday",
+   "replaces": [
+    6
+   ],
+   "relies_on": [
+    3,
+    14
+   ]
+  }
+ ]
+}

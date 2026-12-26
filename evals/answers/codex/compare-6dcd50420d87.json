@@ -1,0 +1,44 @@
+{
+ "pairs": [
+  {
+   "a": 1,
+   "b": 1,
+   "relation": "same",
+   "reason": "Both describe planning the photo app release.",
+   "a_value": "photo app release",
+   "b_value": "photo app release"
+  },
+  {
+   "a": 2,
+   "b": 2,
+   "relation": "same",
+   "reason": "Both ask when the app should be released.",
+   "a_value": "release date",
+   "b_value": "release date"
+  },
+  {
+   "a": 3,
+   "b": 3,
+   "relation": "same",
+   "reason": "Both specify next Friday as the release date.",
+   "a_value": "next Friday",
+   "b_value": "next Friday"
+  },
+  {
+   "a": 4,
+   "b": 4,
+   "relation": "same",
+   "reason": "Both require a small release.",
+   "a_value": "kept small",
+   "b_value": "kept small"
+  },
+  {
+   "a": 5,
+   "b": 5,
+   "relation": "same",
+   "reason": "Both ask whether small means fewer users or fewer features.",
+   "a_value": "users or features",
+   "b_value": "users or features"
+  }
+ ]
+}

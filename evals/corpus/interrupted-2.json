@@ -1,0 +1,37 @@
+{
+  "id": "interrupted-2",
+  "category": "interrupted conversations",
+  "split": "dev",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "Plan a five day trip to Meghalaya for four of us in October. We'll rent a car, no buses."},
+      {"role": "assistant", "text": "Day 1: Guwahati to Shillong. Day 2: Cherrapunji. Day 3: the root bridges, which need about"},
+      {"role": "user", "text": "Continue"},
+      {"role": "assistant", "text": "3,000 steps each way. You must stay overnight in Nongriat. Day 4: Dawki. Day 5: back to Guwahati."},
+      {"role": "user", "text": "my knee won't do that many steps. skip the root bridges and put mawlynnong there"},
+      {"role": "assistant", "text": "Done. Day 3 is now Mawlynnong. We'll book"},
+      {"role": "user", "text": "[Request interrupted by user for tool use]"},
+      {"role": "user", "text": "don't book anything! I only want the plan"}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 1, "quote": "We'll rent a car, no buses.", "says": "Rental car, no buses", "kind": "decision"},
+      {"id": "d2", "chat": "main", "message": 5, "quote": "skip the root bridges", "says": "Skip the root bridges", "kind": "rejected"},
+      {"id": "d3", "chat": "main", "message": 5, "quote": "put mawlynnong there", "says": "Mawlynnong on day 3", "kind": "decision", "also": [{"message": 6, "quote": "Day 3 is now Mawlynnong."}]},
+      {"id": "d4", "chat": "main", "message": 8, "quote": "don't book anything!", "says": "Plan only, book nothing", "kind": "constraint", "also": [{"message": 8, "quote": "I only want the plan"}]}
+    ],
+    "not_decided": [
+      {"chat": "main", "message": 4, "quote": "You must stay overnight in Nongriat.", "why": "the assistant's words, then overruled"},
+      {"chat": "main", "message": 6, "quote": "We'll book", "why": "cut off"}
+    ],
+    "either": [
+      {"chat": "main", "message": 1, "quote": "Plan a five day trip to Meghalaya for four of us in October.", "why": "the request itself"}
+    ],
+    "contradictions": [],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

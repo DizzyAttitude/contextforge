@@ -1,0 +1,20 @@
+{
+ "pairs": [
+  {
+   "a": 2,
+   "b": 1,
+   "relation": "same",
+   "reason": "Both state that the study group meets twice a week.",
+   "a_value": "twice a week",
+   "b_value": "twice a week"
+  },
+  {
+   "a": 6,
+   "b": 5,
+   "relation": "contradicts",
+   "reason": "The group cannot use phone timers while phones are switched off.",
+   "a_value": "phones switched off",
+   "b_value": "use phone timers"
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Bookshop",
+   "text": "The owner is opening a tiny bookshop in their garage.",
+   "message": 1,
+   "quote": "I'm opening a tiny bookshop in my garage.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "bookshop",
+   "value": "tiny garage bookshop",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Shop theme",
+   "text": "Small shops do well with a clear theme.",
+   "message": 2,
+   "quote": "Small shops do well with a clear theme.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "shop theme",
+   "value": "clear theme",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Stock",
+   "text": "The bookshop will sell only second-hand books.",
+   "message": 3,
+   "quote": "Only second-hand books.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "book condition",
+   "value": "second-hand only",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Stock",
+   "text": "The owner could buy stock from neighbours.",
+   "message": 4,
+   "quote": "Then you can buy stock from neighbours.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "stock sourcing",
+   "value": "buy from neighbours",
+   "replaces": [],
+   "relies_on": [
+    3
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Staffing",
+   "text": "The owner will not hire anyone.",
+   "message": 5,
+   "quote": "I won't hire anyone",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "staffing",
+   "value": "no hires",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Staffing",
+   "text": "Nobody will watch the till.",
+   "message": 5,
+   "quote": "nobody watches the till.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "till supervision",
+   "value": "unattended",
+   "replaces": [],
+   "relies_on": [
+    5
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Payment",
+   "text": "How will customers pay with nobody watching the till?",
+   "message": 6,
+   "quote": "How do people pay, then?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "payment method",
+   "value": "undecided",
+   "replaces": [],
+   "relies_on": [
+    6
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Payment",
+   "text": "Customers will pay by scanning a code at the door.",
+   "message": 7,
+   "quote": "Customers pay by scanning a code at the door.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "payment method",
+   "value": "scan code at door",
+   "replaces": [
+    7
+   ],
+   "relies_on": [
+    6
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Payment",
+   "text": "Some customers will forget to pay.",
+   "message": 8,
+   "quote": "Some will forget to.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "missed payments",
+   "value": "some will forget",
+   "replaces": [],
+   "relies_on": [
+    8
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Pricing",
+   "text": "Nothing in the physical shop will cost more than 200 rupees.",
+   "message": 9,
+   "quote": "Nothing in the shop costs over 200 rupees",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "shop price ceiling",
+   "value": "200 rupees",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Stock losses",
+   "text": "The owner considers the loss of one shop copy tolerable.",
+   "message": 9,
+   "quote": "one missing copy doesn't hurt.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "loss tolerance",
+   "value": "one missing copy",
+   "replaces": [],
+   "relies_on": [
+    9,
+    10
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Rare first editions",
+   "text": "How will the owner handle rare first editions?",
+   "message": 10,
+   "quote": "And rare first editions?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "rare first editions",
+   "value": "undecided",
+   "replaces": [],
+   "relies_on": [
+    10,
+    11
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Rare first editions",
+   "text": "The owner will sell rare first editions online.",
+   "message": 11,
+   "quote": "Those go online",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "rare first editions",
+   "value": "sell online",
+   "replaces": [
+    12
+   ],
+   "relies_on": [
+    6
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Rare first editions",
+   "text": "The owner considers rare first editions too valuable to leave lying around.",
+   "message": 11,
+   "quote": "they are too valuable to leave lying around.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "first edition value",
+   "value": "too valuable unattended",
+   "replaces": [],
+   "relies_on": [
+    6,
+    12
+   ]
+  }
+ ]
+}

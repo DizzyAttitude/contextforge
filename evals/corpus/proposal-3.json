@@ -1,0 +1,32 @@
+{
+  "id": "proposal-3",
+  "category": "unconfirmed proposals",
+  "split": "held-out",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "What should I plant as a hedge? I have a dog."},
+      {"role": "assistant", "text": "Avoid oleander, it is poisonous. We'll plant hibiscus along the fence, and you have to water it daily for the first month."},
+      {"role": "user", "text": "How tall does hibiscus get?"},
+      {"role": "assistant", "text": "Up to three metres. Let's keep it trimmed to one and a half."},
+      {"role": "user", "text": "And does it need full sun?"},
+      {"role": "assistant", "text": "Yes, about six hours. I'm going with a spacing of 60 cm, so you need 14 plants."},
+      {"role": "user", "text": "Thanks, I'll think about it over the weekend."}
+    ]
+  },
+  "expected": {
+    "decisions": [],
+    "not_decided": [
+      {"chat": "main", "message": 2, "quote": "Avoid oleander", "why": "advice"},
+      {"chat": "main", "message": 2, "quote": "We'll plant hibiscus along the fence, and you have to water it daily for the first month.", "why": "nobody agreed"},
+      {"chat": "main", "message": 4, "quote": "Let's keep it trimmed to one and a half.", "why": "nobody agreed"},
+      {"chat": "main", "message": 6, "quote": "I'm going with a spacing of 60 cm, so you need 14 plants.", "why": "nobody agreed"},
+      {"chat": "main", "message": 7, "quote": "I'll think about it over the weekend", "why": "open"}
+    ],
+    "either": [],
+    "contradictions": [],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

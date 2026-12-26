@@ -1,0 +1,116 @@
+{
+ "pairs": [
+  {
+   "a": 1,
+   "b": 1,
+   "relation": "same",
+   "reason": "Both describe delivering lunch boxes to offices.",
+   "a_value": "office lunch deliveries",
+   "b_value": "office lunch deliveries"
+  },
+  {
+   "a": 2,
+   "b": 2,
+   "relation": "same",
+   "reason": "Both give the same team size.",
+   "a_value": "four people",
+   "b_value": "four people"
+  },
+  {
+   "a": 3,
+   "b": 3,
+   "relation": "same",
+   "reason": "Both specify one kitchen.",
+   "a_value": "one kitchen",
+   "b_value": "one kitchen"
+  },
+  {
+   "a": 4,
+   "b": 4,
+   "relation": "same",
+   "reason": "Both specify two scooters.",
+   "a_value": "two scooters",
+   "b_value": "two scooters"
+  },
+  {
+   "a": 5,
+   "b": 5,
+   "relation": "same",
+   "reason": "Both limit initial deliveries to one area.",
+   "a_value": "one area",
+   "b_value": "one area"
+  },
+  {
+   "a": 7,
+   "b": 7,
+   "relation": "same",
+   "reason": "Both identify Sector 5 as the starting location.",
+   "a_value": "Sector 5",
+   "b_value": "Sector 5"
+  },
+  {
+   "a": 8,
+   "b": 8,
+   "relation": "same",
+   "reason": "Both specify ten offices at launch.",
+   "a_value": "ten offices",
+   "b_value": "ten offices"
+  },
+  {
+   "a": 9,
+   "b": 9,
+   "relation": "same",
+   "reason": "Both ask about the daily delivery schedule.",
+   "a_value": "daily delivery timing",
+   "b_value": "daily timing"
+  },
+  {
+   "a": 10,
+   "b": 10,
+   "relation": "same",
+   "reason": "Both ask which packaging to use.",
+   "a_value": "lunch box packaging",
+   "b_value": "packaging choice"
+  },
+  {
+   "a": 10,
+   "b": 15,
+   "relation": "same",
+   "reason": "Both ask what will contain the food during delivery.",
+   "a_value": "lunch box packaging",
+   "b_value": "food container"
+  },
+  {
+   "a": 13,
+   "b": 10,
+   "relation": "same",
+   "reason": "Both ask which packaging to use.",
+   "a_value": "lunch box packaging",
+   "b_value": "packaging choice"
+  },
+  {
+   "a": 13,
+   "b": 15,
+   "relation": "same",
+   "reason": "Both ask what will contain the food during delivery.",
+   "a_value": "lunch box packaging",
+   "b_value": "food container"
+  },
+  {
+   "a": 14,
+   "b": 16,
+   "relation": "contradicts",
+   "reason": "Sealed plastic trays violate the absolute ban on plastic packaging.",
+   "a_value": "plastic free",
+   "b_value": "sealed plastic trays"
+  },
+  {
+   "a": 14,
+   "b": 18,
+   "relation": "contradicts",
+   "reason": "Ruling out every alternative to plastic trays leaves no permitted plastic-free option.",
+   "a_value": "plastic free",
+   "b_value": "no alternative packaging"
+  }
+ ]
+}

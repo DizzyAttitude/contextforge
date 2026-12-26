@@ -150,11 +150,11 @@ class Branches(unittest.TestCase):
     def ids(self, side, *words):
         return [m["id"] for m in self.diff()["sides"][side] if any(w in m["text"] for w in words)]
 
-    def diff(self, picks=(), keep=()):
-        return core.branches(self.db, self.main, self.a, picks, keep)
+    def diff(self, picks=(), keep=(), settled=()):
+        return core.branches(self.db, self.main, self.a, picks, keep, settled)
 
-    def bring(self, picks, keep=()):
-        return core.bring(self.db, self.main, self.a, picks, keep, self.diff(picks, keep)["hash"])
+    def bring(self, picks, keep=(), settled=()):
+        return core.bring(self.db, self.main, self.a, picks, keep, self.diff(picks, keep)["hash"], settled)
 
     def holds(self, cid):
         return " ".join(m["text"] for m in core.memories(self.db, cid))
@@ -181,7 +181,11 @@ class Branches(unittest.TestCase):
         self.assertTrue(all(m["held"] for m in self.diff()["sides"][0] if "budget" in m["text"]))
 
     def test_choosing_a_side_replaces_the_other(self):
-        self.bring(self.ids(1, "40,000"))
+        p = self.ids(1, "40,000")
+        self.assertEqual(self.diff(p)["open"], [{"id": p[0], "why": "clash"}])
+        with self.assertRaises(core.Conflict):  # a contradiction never goes through on a tick alone
+            self.bring(p)
+        self.bring(p, settled=p)
         self.assertNotIn("49 rupees", self.holds(self.main))
         self.assertEqual(self.diff()["clashes"], [])
 
@@ -303,19 +307,12 @@ class Import(unittest.TestCase):
 
     def test_handoff_document_uses_headings(self):
         c = extract.parse_import("notes.md", "# Handoff\n## Storage\n- We decided to keep one file per user.\n")[0]
-        _, mems = extract.read_rules([dict(m, id="m") for m in c["messages"]])
+        mems = extract.read_rules([dict(m, id="m") for m in c["messages"]])
         self.assertEqual((c["source"], mems[0]["topic"], mems[0]["kind"]), ("Document", "Storage", "decision"))
 
     def test_lowercase_typing_is_still_split(self):
-        _, mems = extract.read_rules([{"id": "m", "role": "user", "text": "we'll use mysql as the database. ok?"}])
+        mems = extract.read_rules([{"id": "m", "role": "user", "text": "we'll use mysql as the database. ok?"}])
         self.assertEqual([m["quote"] for m in mems], ["we'll use mysql as the database."])
-
-    def test_haiku_memory_without_real_quote_is_dropped(self):
-        mem = lambda q: {"kind": "fact", "text": "x", "message": 1, "quote": q, "about": "", "value": ""}
-        reply = {"summary": "s", "topics": [{"title": "T", "memories": [mem("budget is  six"), mem("budget is seven")]}]}
-        with mock.patch.object(extract, "_haiku", return_value=reply):
-            _, mems, dropped = extract.read_haiku([{"id": "m", "role": "user", "text": "The budget is six."}])
-        self.assertEqual((len(mems), mems[0]["quote"], dropped), (1, "budget is six", 1))
 
 
 class Http(unittest.TestCase):

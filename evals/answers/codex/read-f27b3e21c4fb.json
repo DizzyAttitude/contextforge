@@ -1,0 +1,260 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Library",
+   "text": "The hostel runs a small board game library.",
+   "message": 1,
+   "quote": "We run a small library of board games at the hostel.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "library",
+   "value": "hostel board games",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Lending rules",
+   "text": "The lending rules must be clear.",
+   "message": 1,
+   "quote": "I want clear rules for lending.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "lending rules",
+   "value": "clear rules",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Loan duration",
+   "text": "Typical lending rules cover the length of a loan.",
+   "message": 2,
+   "quote": "Typical rules cover the length of a loan, a deposit and damage.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "loan duration",
+   "value": "typically covered",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Deposit",
+   "text": "Typical lending rules cover a deposit.",
+   "message": 2,
+   "quote": "Typical rules cover the length of a loan, a deposit and damage.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "deposit",
+   "value": "typically covered",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Damage",
+   "text": "Typical lending rules cover damage.",
+   "message": 2,
+   "quote": "Typical rules cover the length of a loan, a deposit and damage.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "damage",
+   "value": "typically covered",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Loan duration",
+   "text": "A game loan lasts four days.",
+   "message": 3,
+   "quote": "A loan lasts four days.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "loan duration",
+   "value": "four days",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Deposit",
+   "text": "The hostel takes a deposit of 100 rupees for every game.",
+   "message": 3,
+   "quote": "We take a deposit of 100 rupees for every game.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "deposit",
+   "value": "₹100 per game",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Missing pieces",
+   "text": "What happens when a game piece goes missing?",
+   "message": 4,
+   "quote": "What about missing pieces?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "missing pieces",
+   "value": "responsibility undecided",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Missing pieces",
+   "text": "Whoever loses a game piece pays for it.",
+   "message": 5,
+   "quote": "Whoever loses a piece pays for it.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "missing pieces",
+   "value": "person responsible pays",
+   "replaces": [
+    8
+   ],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Late fees",
+   "text": "The hostel will not charge late fees.",
+   "message": 5,
+   "quote": "I decided against late fees, they only cause arguments.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "late fees",
+   "value": "no late fees",
+   "replaces": [],
+   "relies_on": [
+    6
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Late fees",
+   "text": "The user says late fees only cause arguments.",
+   "message": 5,
+   "quote": "I decided against late fees, they only cause arguments.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "late fees",
+   "value": "cause arguments",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Loan tracking",
+   "text": "Who keeps track of the loans?",
+   "message": 6,
+   "quote": "Who keeps track of the loans?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "loan tracker",
+   "value": "undecided",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Loan tracking",
+   "text": "Meera keeps track of the loans.",
+   "message": 7,
+   "quote": "Meera keeps the list in a notebook.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "loan tracker",
+   "value": "Meera",
+   "replaces": [
+    12
+   ],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Loan tracking",
+   "text": "The loan list is kept in a notebook.",
+   "message": 7,
+   "quote": "Meera keeps the list in a notebook.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "tracking method",
+   "value": "notebook",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Loan tracking",
+   "text": "The hostel will not build an app to track loans.",
+   "message": 7,
+   "quote": "We are not going to build an app for this.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "tracking method",
+   "value": "no app",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Lending notice",
+   "text": "The assistant offered to turn the lending rules into a one-page notice.",
+   "message": 8,
+   "quote": "I can turn this into a one-page notice.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "notice format",
+   "value": "one-page notice",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "claims": [
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Study group rules",
+   "text": "The group will establish its study rules.",
+   "message": 1,
+   "quote": "Let's fix the rules for our study group.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "study group rules",
+   "value": "establish rules",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Meeting schedule",
+   "text": "The study group meets twice a week.",
+   "message": 3,
+   "quote": "We meet twice a week.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "meeting frequency",
+   "value": "twice a week",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Meeting schedule",
+   "text": "The study group meets on Mondays.",
+   "message": 5,
+   "quote": "Mondays are for maths.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "meeting days",
+   "value": "Mondays",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Study subjects",
+   "text": "Monday sessions are for maths.",
+   "message": 5,
+   "quote": "Mondays are for maths.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "monday subject",
+   "value": "maths",
+   "replaces": [],
+   "relies_on": [
+    3
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Meeting schedule",
+   "text": "Which day will be the second weekly meeting?",
+   "message": 6,
+   "quote": "And the other day?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "meeting days",
+   "value": "second day undecided",
+   "replaces": [],
+   "relies_on": [
+    2,
+    3
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Phone use",
+   "text": "Phones must be switched off during study sessions.",
+   "message": 7,
+   "quote": "Phones off during the session.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "phone use",
+   "value": "off during sessions",
+   "replaces": [],
+   "relies_on": []
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Release planning",
+   "text": "The team is planning the release of its photo app.",
+   "message": 1,
+   "quote": "We are planning the release of our photo app.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "release",
+   "value": "photo app",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Release date",
+   "text": "When should the photo app be released?",
+   "message": 2,
+   "quote": "When should it go out?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "release date",
+   "value": "when",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Release date",
+   "text": "The photo app should be released next Friday.",
+   "message": 3,
+   "quote": "Next Friday",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "release date",
+   "value": "next Friday",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Release scope",
+   "text": "The release must be kept small.",
+   "message": 3,
+   "quote": "keep it small.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "release scope",
+   "value": "small",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Release scope",
+   "text": "Does a small release mean few users or few features?",
+   "message": 4,
+   "quote": "Small as in few users, or as in few features?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "release scope",
+   "value": "users or features",
+   "replaces": [],
+   "relies_on": [
+    4
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Release audience",
+   "text": "Invite 50 testers to the release.",
+   "message": 5,
+   "quote": "Invite 50 testers.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "release audience",
+   "value": "50 testers",
+   "replaces": [],
+   "relies_on": [
+    4
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Release features",
+   "text": "What features should the release include?",
+   "message": 6,
+   "quote": "And features?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "release features",
+   "value": "which features",
+   "replaces": [],
+   "relies_on": [
+    4,
+    5
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Release features",
+   "text": "Sharing is deferred until version two.",
+   "message": 7,
+   "quote": "Sharing waits until version two.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "sharing",
+   "value": "version two",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  }
+ ]
+}
