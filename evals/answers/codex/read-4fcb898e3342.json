@@ -1,0 +1,162 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Production",
+   "text": "The production is a play.",
+   "message": 1,
+   "quote": "We are staging a play in the college courtyard in November.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "production type",
+   "value": "play",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Venue",
+   "text": "The play will be staged in the college courtyard.",
+   "message": 1,
+   "quote": "We are staging a play in the college courtyard in November.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "venue",
+   "value": "college courtyard",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Schedule",
+   "text": "The play will be staged in November.",
+   "message": 1,
+   "quote": "We are staging a play in the college courtyard in November.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "performance month",
+   "value": "November",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Sound",
+   "text": "Sound needs particular planning for the outdoor performance.",
+   "message": 2,
+   "quote": "Outdoors, sound and light need the most planning.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "sound planning",
+   "value": "high priority",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Lighting",
+   "text": "Lighting needs particular planning for the outdoor performance.",
+   "message": 2,
+   "quote": "Outdoors, sound and light need the most planning.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "lighting planning",
+   "value": "high priority",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Schedule",
+   "text": "The performance starts at 7 in the evening.",
+   "message": 3,
+   "quote": "We perform at 7 in the evening.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "performance time",
+   "value": "7 pm",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Lighting",
+   "text": "It will be dark by the performance time.",
+   "message": 4,
+   "quote": "It will be dark by then",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "natural light",
+   "value": "dark",
+   "replaces": [],
+   "relies_on": [
+    3,
+    6
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Lighting",
+   "text": "The performance needs stage lights.",
+   "message": 4,
+   "quote": "so you need stage lights.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "stage lights",
+   "value": "required",
+   "replaces": [],
+   "relies_on": [
+    2,
+    7
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Stage orientation",
+   "text": "The stage faces the library wall.",
+   "message": 5,
+   "quote": "The stage faces the library wall.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "stage orientation",
+   "value": "faces library wall",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Sound",
+   "text": "The library wall will help reflect sound.",
+   "message": 6,
+   "quote": "The wall will help to reflect the sound.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "sound reflection",
+   "value": "helped by wall",
+   "replaces": [],
+   "relies_on": [
+    9
+   ]
+  }
+ ]
+}

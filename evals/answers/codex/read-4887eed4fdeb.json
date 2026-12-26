@@ -1,0 +1,147 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Volunteer welcome",
+   "text": "The user wants to improve how new volunteer teachers are welcomed.",
+   "message": 1,
+   "quote": "I want to improve how we welcome new volunteer teachers.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "volunteer welcome",
+   "value": "improve onboarding",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Teacher pairing",
+   "text": "Every new teacher will be paired with an experienced teacher.",
+   "message": 2,
+   "quote": "We'll pair every new teacher with an experienced one for four weeks.",
+   "agreed_message": 3,
+   "agreed_quote": "Love it.",
+   "about": "teacher pairing",
+   "value": "experienced teacher",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Teacher pairing",
+   "text": "The teacher pairing will last four weeks.",
+   "message": 2,
+   "quote": "for four weeks.",
+   "agreed_message": 3,
+   "agreed_quote": "Love it.",
+   "about": "pairing duration",
+   "value": "four weeks",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Weekly reports",
+   "text": "A written report would be required every week.",
+   "message": 4,
+   "quote": "We'll also require a weekly written report.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "weekly reports",
+   "value": "required written report",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Weekly reports",
+   "text": "Who will read the weekly written reports?",
+   "message": 5,
+   "quote": "ok but who reads those",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "report reader",
+   "value": "undecided",
+   "replaces": [],
+   "relies_on": [
+    4
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Weekly reports",
+   "text": "The coordinator would be required to read the weekly reports.",
+   "message": 6,
+   "quote": "The coordinator must read them",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "report reader",
+   "value": "coordinator",
+   "replaces": [],
+   "relies_on": [
+    4,
+    5
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Weekly reports",
+   "text": "Reading the reports would take the coordinator about two hours a week.",
+   "message": 6,
+   "quote": "which takes about two hours a week.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "report reading time",
+   "value": "about two hours",
+   "replaces": [],
+   "relies_on": [
+    6
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "End of pairing",
+   "text": "The four-week pairing will end with a short talk.",
+   "message": 8,
+   "quote": "Let's end the four weeks with a short talk instead of a test.",
+   "agreed_message": 9,
+   "agreed_quote": "Yes yes, a talk.",
+   "about": "closing activity",
+   "value": "short talk",
+   "replaces": [],
+   "relies_on": [
+    3
+   ]
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "End of pairing",
+   "text": "A test at the end of the four-week pairing was rejected.",
+   "message": 8,
+   "quote": "instead of a test.",
+   "agreed_message": 9,
+   "agreed_quote": "No test.",
+   "about": "closing activity",
+   "value": "test",
+   "replaces": [],
+   "relies_on": [
+    3
+   ]
+  }
+ ]
+}

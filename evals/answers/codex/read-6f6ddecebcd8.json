@@ -1,0 +1,291 @@
+{
+ "claims": [
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Podcast format",
+   "text": "The podcast will have two hosts.",
+   "message": 1,
+   "quote": "two hosts",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "host count",
+   "value": "two",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Podcast format",
+   "text": "Each podcast episode will last 20 minutes.",
+   "message": 1,
+   "quote": "20 min episodes",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "episode length",
+   "value": "20 minutes",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Recording platform",
+   "text": "Riverside records a separate track for each host.",
+   "message": 2,
+   "quote": "Riverside keeps a separate track for each of you.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "riverside audio",
+   "value": "separate tracks",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Recording platform",
+   "text": "Zoom is simpler to use than Riverside.",
+   "message": 2,
+   "quote": "Zoom is simpler",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "zoom usability",
+   "value": "simpler",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Recording platform",
+   "text": "Zoom compresses the audio.",
+   "message": 2,
+   "quote": "compresses the audio.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "zoom audio",
+   "value": "compressed",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Recording platform",
+   "text": "The podcast will be recorded using Riverside.",
+   "message": 3,
+   "quote": "riverside then.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "recording platform",
+   "value": "Riverside",
+   "replaces": [],
+   "relies_on": [
+    3
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Recording platform",
+   "text": "The user found the Zoom audio on their previous recording awful.",
+   "message": 3,
+   "quote": "the zoom audio on my last one was awful",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "previous zoom audio",
+   "value": "awful",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Recording platform",
+   "text": "The user rejected Zoom for recording the podcast.",
+   "message": 3,
+   "quote": "riverside then. the zoom audio on my last one was awful",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "recording platform",
+   "value": "Zoom",
+   "replaces": [],
+   "relies_on": [
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Publishing platform",
+   "text": "The podcast will be published using Spotify for Podcasters.",
+   "message": 4,
+   "quote": "For publishing you could pick Spotify for Podcasters, which is free",
+   "agreed_message": 5,
+   "agreed_quote": "free one obviously",
+   "about": "publishing platform",
+   "value": "Spotify for Podcasters",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Publishing platform",
+   "text": "Spotify for Podcasters is free.",
+   "message": 4,
+   "quote": "Spotify for Podcasters, which is free",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "spotify cost",
+   "value": "free",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Publishing platform",
+   "text": "Transistor was proposed as a publishing platform.",
+   "message": 4,
+   "quote": "or Transistor at about 19 dollars a month.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "publishing platform",
+   "value": "Transistor",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Publishing platform",
+   "text": "Transistor costs about 19 dollars a month.",
+   "message": 4,
+   "quote": "Transistor at about 19 dollars a month.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "transistor cost",
+   "value": "about $19 monthly",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Publishing platform",
+   "text": "The user rejected Transistor in favor of the free publishing option.",
+   "message": 5,
+   "quote": "free one obviously",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "publishing platform",
+   "value": "Transistor",
+   "replaces": [
+    11
+   ],
+   "relies_on": [
+    9,
+    10,
+    12
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Cover art",
+   "text": "The podcast cover will use an illustration.",
+   "message": 6,
+   "quote": "I can suggest a flat illustration",
+   "agreed_message": 7,
+   "agreed_quote": "illustration.",
+   "about": "cover art",
+   "value": "illustration",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Cover art",
+   "text": "A flat style was suggested for the cover illustration.",
+   "message": 6,
+   "quote": "a flat illustration",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "illustration style",
+   "value": "flat",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Cover art",
+   "text": "A photo of both hosts was suggested for the podcast cover.",
+   "message": 6,
+   "quote": "a photo of you both.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "cover art",
+   "value": "photo of hosts",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Cover art",
+   "text": "The user rejected a photo for the cover because it felt too much like LinkedIn.",
+   "message": 7,
+   "quote": "photo feels too linkedin.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "cover art",
+   "value": "photo of hosts",
+   "replaces": [
+    16
+   ],
+   "relies_on": [
+    16
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Release schedule",
+   "text": "New podcast episodes will come out on Tuesdays.",
+   "message": 9,
+   "quote": "tuesdays work for both of us",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "release day",
+   "value": "Tuesday",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Release schedule",
+   "text": "Tuesdays work for both hosts.",
+   "message": 9,
+   "quote": "tuesdays work for both of us",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "host availability",
+   "value": "Tuesdays",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Flatmates",
+   "text": "Four people share the flat.",
+   "message": 1,
+   "quote": "Four people.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "flatmates",
+   "value": "four people",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Quiet hours",
+   "text": "The flat must be quiet after 11 p.m.",
+   "message": 1,
+   "quote": "Quiet after 11 at night.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "quiet hours",
+   "value": "after 11 p.m.",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Guests",
+   "text": "Guests are allowed in the flat.",
+   "message": 3,
+   "quote": "Guests are fine.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "guests",
+   "value": "allowed",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Guests",
+   "text": "Are overnight guests allowed, or are guests limited to visits?",
+   "message": 4,
+   "quote": "Overnight guests too, or only visits?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "overnight guests",
+   "value": "undecided",
+   "replaces": [],
+   "relies_on": [
+    3
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Guests",
+   "text": "Nobody needs permission to have guests.",
+   "message": 5,
+   "quote": "Nobody needs permission for guests.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "guest permission",
+   "value": "not required",
+   "replaces": [],
+   "relies_on": [
+    3
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Kitchen cleaning",
+   "text": "Whoever cooks is exempt from kitchen cleaning.",
+   "message": 7,
+   "quote": "Whoever cooks doesn't clean.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "cook cleaning duty",
+   "value": "exempt",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Kitchen cleaning",
+   "text": "The flatmates who did not cook can take turns cleaning the kitchen.",
+   "message": 8,
+   "quote": "The others can take turns.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "kitchen cleaning rotation",
+   "value": "non-cooks take turns",
+   "replaces": [],
+   "relies_on": [
+    6
+   ]
+  }
+ ]
+}

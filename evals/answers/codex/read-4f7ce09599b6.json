@@ -1,0 +1,308 @@
+{
+ "claims": [
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Business model",
+   "text": "The team wants to deliver lunch boxes to offices.",
+   "message": 1,
+   "quote": "We want to deliver lunch boxes to offices.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "business model",
+   "value": "office lunch delivery",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Resources",
+   "text": "The team has four people.",
+   "message": 1,
+   "quote": "Four of us",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "team size",
+   "value": "four people",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Resources",
+   "text": "The team has one kitchen.",
+   "message": 1,
+   "quote": "one kitchen",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "kitchen count",
+   "value": "one kitchen",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Resources",
+   "text": "The team has two scooters.",
+   "message": 1,
+   "quote": "two scooters",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "scooter count",
+   "value": "two scooters",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Launch area",
+   "text": "The team will initially serve one area.",
+   "message": 2,
+   "quote": "Start with one area",
+   "agreed_message": 3,
+   "agreed_quote": "We start in Sector 5 with ten offices.",
+   "about": "launch area",
+   "value": "one area",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Delivery routes",
+   "text": "A scooter should serve several offices in one trip.",
+   "message": 2,
+   "quote": "so that a scooter can serve several offices in one trip.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "delivery routes",
+   "value": "multiple offices per trip",
+   "replaces": [],
+   "relies_on": [
+    1,
+    4,
+    5
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Launch area",
+   "text": "The team will start in Sector 5.",
+   "message": 3,
+   "quote": "We start in Sector 5 with ten offices.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "launch area",
+   "value": "Sector 5",
+   "replaces": [],
+   "relies_on": [
+    5
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Launch customers",
+   "text": "The team will start with ten offices.",
+   "message": 3,
+   "quote": "We start in Sector 5 with ten offices.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "initial office count",
+   "value": "ten offices",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Daily timing",
+   "text": "What will the daily timing be?",
+   "message": 4,
+   "quote": "The next questions are the daily timing and the packaging.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "daily timing",
+   "value": "undecided",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Packaging",
+   "text": "What packaging will the team use?",
+   "message": 4,
+   "quote": "The next questions are the daily timing and the packaging.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "packaging",
+   "value": "undecided",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Customer ordering",
+   "text": "The user spoke to the offices.",
+   "message": 5,
+   "quote": "I talked to the offices.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "office consultation",
+   "value": "offices consulted",
+   "replaces": [],
+   "relies_on": [
+    8
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Customer ordering",
+   "text": "The offices decide on their orders late.",
+   "message": 5,
+   "quote": "They decide late",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "customer ordering time",
+   "value": "late",
+   "replaces": [],
+   "relies_on": [
+    11
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Daily timing",
+   "text": "The team accepts orders until 11:45 on the day of delivery.",
+   "message": 5,
+   "quote": "we accept orders until 11:45 on the same day.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "order cutoff",
+   "value": "11:45 same day",
+   "replaces": [],
+   "relies_on": [
+    12
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Kitchen planning",
+   "text": "The kitchen must cook based on a forecast.",
+   "message": 6,
+   "quote": "Then the kitchen has to cook to a forecast.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "cooking plan",
+   "value": "forecast based",
+   "replaces": [],
+   "relies_on": [
+    3,
+    13
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Packaging",
+   "text": "What container will the food travel in?",
+   "message": 6,
+   "quote": "What will the food travel in?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "packaging",
+   "value": "undecided",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Packaging",
+   "text": "The team will use sealed plastic trays.",
+   "message": 7,
+   "quote": "We'll use the sealed plastic trays",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "packaging",
+   "value": "sealed plastic trays",
+   "replaces": [
+    10,
+    15
+   ],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Packaging",
+   "text": "The packaging must keep the curry from leaking.",
+   "message": 7,
+   "quote": "nothing else keeps the curry in.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "curry containment",
+   "value": "prevent leaks",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Packaging",
+   "text": "The user rules out all other packaging because it does not keep the curry in.",
+   "message": 7,
+   "quote": "nothing else keeps the curry in.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "packaging alternatives",
+   "value": "all others rejected",
+   "replaces": [],
+   "relies_on": [
+    16,
+    17
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Packaging",
+   "text": "Sealed plastic trays stack well on a scooter.",
+   "message": 8,
+   "quote": "They stack well on a scooter too.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "tray stacking",
+   "value": "stacks well",
+   "replaces": [],
+   "relies_on": [
+    4,
+    16
+   ]
+  }
+ ]
+}

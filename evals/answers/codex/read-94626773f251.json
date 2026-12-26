@@ -1,0 +1,271 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Thesis topic",
+   "text": "The thesis is about street food vendors.",
+   "message": 1,
+   "quote": "My thesis is on street food vendors.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "thesis topic",
+   "value": "street food vendors",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Research method",
+   "text": "Should the thesis use interviews or a survey?",
+   "message": 1,
+   "quote": "Should I do interviews or a survey?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "research method",
+   "value": "interviews or survey",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Research method",
+   "text": "The thesis will use interviews.",
+   "message": 2,
+   "quote": "Interviews.",
+   "agreed_message": 7,
+   "agreed_quote": "My supervisor wants interviews too, so interviews.",
+   "about": "research method",
+   "value": "interviews",
+   "replaces": [
+    2
+   ],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Interview count",
+   "text": "The assistant proposed conducting 15 interviews.",
+   "message": 2,
+   "quote": "We'll go with 15 semi-structured interviews",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "interview count",
+   "value": "15",
+   "replaces": [],
+   "relies_on": [
+    3
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Interview format",
+   "text": "The assistant proposed semi-structured interviews.",
+   "message": 2,
+   "quote": "15 semi-structured interviews",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "interview format",
+   "value": "semi-structured",
+   "replaces": [],
+   "relies_on": [
+    3
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Interview recording",
+   "text": "The assistant said the interviews need to be recorded.",
+   "message": 2,
+   "quote": "you need to record them.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "interview recording",
+   "value": "record interviews",
+   "replaces": [],
+   "relies_on": [
+    3
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Interview count",
+   "text": "The user considers 15 interviews a lot for one semester.",
+   "message": 3,
+   "quote": "15 is a lot for one semester.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "interview workload",
+   "value": "15 is a lot",
+   "replaces": [],
+   "relies_on": [
+    4
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Interview count",
+   "text": "The assistant proposed reducing the interview count to 10.",
+   "message": 4,
+   "quote": "Then let's keep it at 10",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "interview count",
+   "value": "10",
+   "replaces": [
+    4
+   ],
+   "relies_on": [
+    3,
+    7
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Sampling method",
+   "text": "The assistant proposed snowball sampling.",
+   "message": 4,
+   "quote": "we'll use snowball sampling.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "sampling method",
+   "value": "snowball sampling",
+   "replaces": [],
+   "relies_on": [
+    3
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Supervisor consultation",
+   "text": "The user wants to consult their supervisor before proceeding.",
+   "message": 5,
+   "quote": "Let me talk to my supervisor first.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "supervisor consultation",
+   "value": "consult supervisor first",
+   "replaces": [],
+   "relies_on": [
+    8,
+    9
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Interview guide",
+   "text": "The assistant proposed writing the interview guide while the user consults their supervisor.",
+   "message": 6,
+   "quote": "Meanwhile I will write the guide for 10 participants.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "guide preparation",
+   "value": "write guide meanwhile",
+   "replaces": [],
+   "relies_on": [
+    3,
+    10
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Interview guide",
+   "text": "The assistant proposed writing the guide for 10 participants.",
+   "message": 6,
+   "quote": "I will write the guide for 10 participants.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "guide participant count",
+   "value": "10",
+   "replaces": [],
+   "relies_on": [
+    8,
+    11
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Research method",
+   "text": "The supervisor also wants interviews.",
+   "message": 7,
+   "quote": "My supervisor wants interviews too",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "supervisor preference",
+   "value": "interviews",
+   "replaces": [],
+   "relies_on": [
+    10
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Research method",
+   "text": "The user chose interviews for the thesis.",
+   "message": 7,
+   "quote": "My supervisor wants interviews too, so interviews.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "research method",
+   "value": "interviews",
+   "replaces": [],
+   "relies_on": [
+    13
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Interview count",
+   "text": "The number of interviews remains undecided.",
+   "message": 7,
+   "quote": "The number is still open.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "interview count",
+   "value": "undecided",
+   "replaces": [
+    8
+   ],
+   "relies_on": [
+    14
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Interview guide",
+   "text": "The assistant proposed leaving the participant count out of the guide for now.",
+   "message": 8,
+   "quote": "I will leave the number out of the guide for now.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "guide participant count",
+   "value": "omit for now",
+   "replaces": [
+    12
+   ],
+   "relies_on": [
+    11,
+    15
+   ]
+  }
+ ]
+}

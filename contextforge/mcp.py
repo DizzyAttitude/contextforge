@@ -147,6 +147,8 @@ def answer(db, req):
 
 def serve(db_path):
     db = core.connect(db_path)
+    with db:
+        core.upgrade(db)
     for line in sys.stdin:
         try:
             req = json.loads(line)

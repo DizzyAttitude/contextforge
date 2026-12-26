@@ -1,0 +1,60 @@
+{
+ "pairs": [
+  {
+   "a": 1,
+   "b": 1,
+   "relation": "same",
+   "reason": "Both describe an audio guide for a small museum.",
+   "a_value": "small museum audio guide",
+   "b_value": "small museum audio guide"
+  },
+  {
+   "a": 2,
+   "b": 2,
+   "relation": "same",
+   "reason": "Both give the same exhibit count.",
+   "a_value": "30 exhibits",
+   "b_value": "30 exhibits"
+  },
+  {
+   "a": 4,
+   "b": 4,
+   "relation": "same",
+   "reason": "Both suggest borrowing a device at the entrance.",
+   "a_value": "borrow at entrance",
+   "b_value": "borrow at entrance"
+  },
+  {
+   "a": 5,
+   "b": 5,
+   "relation": "same",
+   "reason": "Both ask how much loan devices would cost.",
+   "a_value": "loan device cost",
+   "b_value": "loan device cost"
+  },
+  {
+   "a": 6,
+   "b": 6,
+   "relation": "same",
+   "reason": "Both estimate the same cost per loan device.",
+   "a_value": "around 2,500 rupees",
+   "b_value": "around 2,500 rupees"
+  },
+  {
+   "a": 7,
+   "b": 7,
+   "relation": "same",
+   "reason": "Both say charging devices would cost extra.",
+   "a_value": "charging costs extra",
+   "b_value": "charging costs extra"
+  },
+  {
+   "a": 8,
+   "b": 8,
+   "relation": "same",
+   "reason": "Both say cleaning devices would cost extra.",
+   "a_value": "cleaning costs extra",
+   "b_value": "cleaning costs extra"
+  }
+ ]
+}

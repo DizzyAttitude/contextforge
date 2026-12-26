@@ -1,0 +1,261 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Wedding",
+   "text": "The food is for the user's sister's wedding.",
+   "message": 1,
+   "quote": "Help me plan the food for my sister's wedding.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "event",
+   "value": "sister's wedding",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Guest count",
+   "text": "There are 120 guests.",
+   "message": 1,
+   "quote": "120 guests",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "guest count",
+   "value": "120 guests",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Dietary preferences",
+   "text": "Most guests are vegetarian.",
+   "message": 1,
+   "quote": "mostly vegetarian",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "guest diet",
+   "value": "mostly vegetarian",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Service style",
+   "text": "The wedding food will be served as a buffet.",
+   "message": 2,
+   "quote": "A buffet suits that size",
+   "agreed_message": 3,
+   "agreed_quote": "Let's go with a buffet.",
+   "about": "service style",
+   "value": "buffet",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Service style",
+   "text": "A buffet usually costs less per guest than plated service.",
+   "message": 2,
+   "quote": "it usually costs less per head than plated service.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "buffet cost",
+   "value": "usually less than plated",
+   "replaces": [],
+   "relies_on": [
+    4
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Food budget",
+   "text": "Is there a fixed food budget?",
+   "message": 2,
+   "quote": "Do you have a fixed budget?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "food budget",
+   "value": "fixed budget unclear",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Food budget",
+   "text": "The food budget is fixed at 90,000 rupees.",
+   "message": 3,
+   "quote": "The budget is 90,000 rupees for food and that is fixed.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "food budget",
+   "value": "90,000 rupees fixed",
+   "replaces": [
+    6
+   ],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Food budget",
+   "text": "The food budget works out to 750 rupees per guest.",
+   "message": 4,
+   "quote": "With 120 guests that gives 750 rupees each.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "per guest budget",
+   "value": "750 rupees",
+   "replaces": [],
+   "relies_on": [
+    2,
+    7
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Live counters",
+   "text": "Should the wedding have live counters?",
+   "message": 4,
+   "quote": "Should there be live counters?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "live counters",
+   "value": "undecided",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Live counters",
+   "text": "There will be one live dosa counter.",
+   "message": 5,
+   "quote": "Yes, one live dosa counter.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "live counters",
+   "value": "one live dosa counter",
+   "replaces": [
+    9
+   ],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Alcohol",
+   "text": "No alcohol will be served.",
+   "message": 5,
+   "quote": "No alcohol",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "alcohol service",
+   "value": "no alcohol",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Alcohol",
+   "text": "The wedding hall prohibits alcohol.",
+   "message": 5,
+   "quote": "No alcohol, the hall does not allow it.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "hall alcohol policy",
+   "value": "alcohol prohibited",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Dessert",
+   "text": "What should be done about dessert?",
+   "message": 6,
+   "quote": "What about dessert?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "dessert arrangements",
+   "value": "undecided",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Dessert",
+   "text": "The user's aunt is making the sweets.",
+   "message": 7,
+   "quote": "My aunt is making the sweets",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "dessert provider",
+   "value": "user's aunt",
+   "replaces": [
+    13
+   ],
+   "relies_on": []
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Dessert",
+   "text": "Dessert will not be ordered.",
+   "message": 7,
+   "quote": "so we don't order dessert.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "dessert order",
+   "value": "no dessert order",
+   "replaces": [],
+   "relies_on": [
+    14
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Final headcount",
+   "text": "The caterer must receive the final headcount on 3 May.",
+   "message": 7,
+   "quote": "The final headcount goes to the caterer on 3 May.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "final headcount",
+   "value": "3 May",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Catering quote",
+   "text": "The assistant will ask the caterer for a quote excluding dessert.",
+   "message": 8,
+   "quote": "Then I will ask the caterer for a quote without dessert.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "catering quote",
+   "value": "request without dessert",
+   "replaces": [],
+   "relies_on": [
+    15
+   ]
+  }
+ ]
+}

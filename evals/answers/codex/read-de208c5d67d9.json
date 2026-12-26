@@ -1,0 +1,98 @@
+{
+ "claims": [
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Walk plan",
+   "text": "The user is planning a night walk to see fireflies near the lake.",
+   "message": 1,
+   "quote": "I'm planning a night walk to see the fireflies near the lake.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "walk purpose",
+   "value": "see fireflies",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Walk timing",
+   "text": "The best weeks to see the fireflies are just before the monsoon.",
+   "message": 2,
+   "quote": "The best weeks are just before the monsoon.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "best weeks",
+   "value": "before the monsoon",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Group size",
+   "text": "Each group will have twelve people.",
+   "message": 3,
+   "quote": "Groups of twelve.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "group size",
+   "value": "twelve people",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Guides",
+   "text": "Two guides per group are proposed for safety.",
+   "message": 4,
+   "quote": "Two guides per group would be safe.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "guides per group",
+   "value": "two guides",
+   "replaces": [],
+   "relies_on": [
+    3
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Meeting point",
+   "text": "The meeting point is the bus stop.",
+   "message": 5,
+   "quote": "The meeting point is the bus stop.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "meeting point",
+   "value": "bus stop",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Meeting point",
+   "text": "The bus stop is easy to find.",
+   "message": 6,
+   "quote": "That is easy to find.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "meeting point accessibility",
+   "value": "easy to find",
+   "replaces": [],
+   "relies_on": [
+    5
+   ]
+  }
+ ]
+}

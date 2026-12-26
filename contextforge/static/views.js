@@ -6,7 +6,8 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 const plural = (n, one, many = one + "s") => `${n.toLocaleString("en")} ${n === 1 ? one : many}`;
 const short = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s);
 const KIND = { decision: "Decision", constraint: "Limit", fact: "Fact", rejected: "Ruled out", question: "Open question" };
-const UNSURE = { ai: "The AI said this and you never confirmed it", question: "Still an open question" };
+const UNSURE = { ai: "The AI said this and you never confirmed it", question: "Still an open question", implied: "You said this, but did not word it as a decision" };
+const LEAN = /^(so|then|since|because|therefore|otherwise|that means|which means|in that case)$/i;
 const INK = ["a", "b"];
 const icon = (d) => `<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"/></svg>`;
 const ICON = { left: icon("M16 10H4M9 4.5 3.5 10 9 15.5"), right: icon("M4 10h12M11 4.5l5.5 5.5-5.5 5.5"), both: icon("M4 7h12M4 13h12"), out: icon("M5 5l10 10M15 5L5 15") };
@@ -136,7 +137,7 @@ function reviewView() {
     ${part("Decided differently", live.filter((r) => r.clash))}${only(1)}${only(0)}
     ${both.length ? `<details class="part"><summary>In both chats (${both.length})</summary><ul>${both.map((m) => `<li class="same">${esc(m.text)}</li>`).join("")}</ul></details>` : ""}
     ${out.length ? `<details class="part" data-fold="out" ${S.unfolded.has("out") ? "open" : ""}><summary>Left out (${out.length})</summary>${list(out)}</details>` : ""}
-    <p class="aside">${S.data.haiku ? `<button class="text" data-act="ask-cross">Look for more differences with Haiku</button>` : ""}<button class="text" data-act="apart">Collect into a separate context instead</button></p>
+    <p class="aside">${S.data.reader ? `<button class="text" data-act="ask-cross">Look for more differences with ${esc(S.data.reader.name)}</button>` : ""}<button class="text" data-act="apart">Collect into a separate context instead</button></p>
     ${dockView(live)}</section>`;
   S.animate = false;
   return html;
@@ -174,8 +175,8 @@ function cell(m, side, value, r) {
   const missing = S.picks.has(m.id) && m.relies.filter((x) => !S.picks.has(x.id));
   return `${value ? `<strong>${loses ? `<s>${esc(value)}</s>` : esc(value)}</strong>` : ""}<p class="claim">${esc(m.text)}</p>
     <p class="meta"><button class="text" data-act="peek" data-row-key="${esc(r.key)}" data-mem="${m.id}" aria-expanded="${S.opened === r.key}">Message ${m.seq}</button>${m.via ? `, brought from ${esc(m.via)}` : `, ${KIND[m.kind].toLowerCase()}`}${r.clash && r.clash.before ? "" : m.was.map((w) => `. Was: <s>${esc(w)}</s>`).join("")}</p>
-    ${m.unsure ? `<p class="flag">${UNSURE[m.unsure]}</p>` : ""}
-    ${m.relies.length ? `<p class="${missing.length ? "flag" : "meta"}" title="“${esc((missing[0] ?? m.relies[0]).word)}” first comes up there" ${missing.length ? `data-tour="relies"` : ""}>Relies on “${esc(short((missing[0] ?? m.relies[0]).text, 80))}”${missing.length ? ` <button class="text" data-act="bring-too" data-mem="${m.id}">Bring ${missing.length > 1 ? `these ${missing.length}` : "it"} too</button>` : ""}</p>` : ""}`;
+    ${m.unsure ? `<p class="flag">${UNSURE[m.unsure]}</p>` : m.agreed ? `<p class="meta">The AI proposed this. You agreed in message ${m.agreed.seq}: “${esc(short(m.agreed.quote, 80))}”</p>` : ""}
+    ${m.relies.length ? `<p class="${missing.length ? "flag" : "meta"}" title="${((w) => !w ? "The model linked these two" : LEAN.test(w) ? `This one opens with “${esc(w)}”, right after that decision` : `“${esc(w)}” first comes up there`)((missing[0] ?? m.relies[0]).word)}" ${missing.length ? `data-tour="relies"` : ""}>Relies on “${esc(short((missing[0] ?? m.relies[0]).text, 80))}”${missing.length ? ` <button class="text" data-act="bring-too" data-mem="${m.id}">Bring ${missing.length > 1 ? `these ${missing.length}` : "it"} too</button>` : ""}</p>` : ""}`;
 }
 
 // The receiving side of a decision: what stands there now, and what it becomes.
@@ -204,13 +205,13 @@ function chatColumn(side) {
   return `<section class="chat ${ink}" aria-label="${side ? "Right" : "Left"} chat"><div class="who ${ink}"><div class="name" title="${esc(c.title)}"><h2>${esc(c.title)}</h2><select data-side="${side}" data-k="side${side}" aria-label="${side ? "Right" : "Left"} chat">${options(c.id, S.pair[1 - side])}</select></div></div>
     <p class="summary">${esc(c.summary)}</p>
     <div class="tools"><button class="text" data-act="read" data-id="${c.id}">Read the chat</button>${c.session ? `<button class="text" data-act="refresh">Check for new messages</button>` : ""}
-      ${S.data.haiku ? `<button class="text" data-act="ask-haiku" data-id="${c.id}">${c.reader === "haiku" ? "Read again with Haiku" : "Summarise with Haiku"}</button>` : ""}</div>
+      ${S.data.reader ? `<button class="text" data-act="ask-model" data-id="${c.id}">${c.reader === S.data.reader.id ? "Read again" : "Read"} with ${esc(S.data.reader.name)}</button>` : ""}</div>
     ${[...topics].map(([t, ms]) => {
       const free = ms.filter((m) => !inside.has(m.id)), on = free.filter((m) => S.picks.has(m.id)).length;
       return `<div class="topic"><label><input type="checkbox" data-topic="${esc(t)}" data-side="${side}" data-k="${side}t${esc(t)}" ${free.length && on === free.length ? "checked" : ""} ${on && on < free.length ? "data-mixed" : ""} ${free.length ? "" : "disabled"}><span>${esc(t)}</span><span class="quiet">${on} of ${ms.length}</span></label>
         <ul>${ms.map((m) => `<li class="mem"><input type="checkbox" id="${side}${m.id}" data-mem="${m.id}" data-k="${side}m${m.id}" ${S.picks.has(m.id) || inside.has(m.id) ? "checked" : ""} ${inside.has(m.id) ? "disabled" : ""}>
-          <div><label for="${side}${m.id}">${esc(m.text)}</label><p class="meta">${KIND[m.kind]}, <button class="text" data-act="source" data-id="${m.conversation_id}" data-msg="${m.message_id}" data-quote="${esc(m.quote)}">message ${m.seq}</button>${note(m)}</p>${m.unsure === "ai" ? `<p class="flag">${UNSURE.ai}</p>` : ""}</div></li>`).join("")}</ul></div>`;
-    }).join("") || `<p class="quiet">No decisions found.${S.data.haiku ? " Haiku may find some the offline reader missed." : ""}</p>`}
+          <div><label for="${side}${m.id}">${esc(m.text)}</label><p class="meta">${KIND[m.kind]}, <button class="text" data-act="source" data-id="${m.conversation_id}" data-msg="${m.message_id}" data-quote="${esc(m.quote)}">message ${m.seq}</button>${note(m)}</p>${UNSURE[m.unsure] && m.unsure !== "question" ? `<p class="flag">${UNSURE[m.unsure]}</p>` : ""}</div></li>`).join("")}</ul></div>`;
+    }).join("") || `<p class="quiet">No decisions found.${S.data.reader ? ` ${esc(S.data.reader.name)} may find some the offline reader missed.` : ""}</p>`}
   </section>`;
 }
 
@@ -241,7 +242,7 @@ function collectView() {
   const html = `<div class="bench">${chatColumn(0)}
     <section class="sheet" aria-label="Merged context"><header><h2>${esc(context().title)}</h2></header>
       ${!pending && !rest.length && !p.conflicts.length ? `<p class="lede">${related() ? "Tick decisions from either branch to collect them in a context of their own." : "These chats do not share a beginning, so what you tick is collected here."} Nothing is saved until you approve it.</p>
-        ${S.data.haiku && pair().length === 2 ? `<p><button class="text" data-act="ask-cross">Look for more contradictions with Haiku</button></p>` : ""}` : ""}
+        ${S.data.reader && pair().length === 2 ? `<p><button class="text" data-act="ask-cross">Look for more contradictions with ${esc(S.data.reader.name)}</button></p>` : ""}` : ""}
       ${p.conflicts.length ? `<div class="block"><h3>${p.open.length ? plural(p.open.length, "contradiction") + " to settle" : "Contradictions settled"}</h3>${p.circular ? `<p>These choices go round in a circle. Change one of them.</p>` : ""}<ul>${p.conflicts.map(clashView).join("")}</ul></div>` : ""}
       ${sure.length ? `<div class="block"><h3>Going in</h3><ul>${sure.map(itemView).join("")}</ul></div>` : ""}
       ${p.removed.length ? `<div class="block"><h3>Coming out</h3><ul>${p.removed.map((t) => `<li class="item"><s>${esc(t)}</s></li>`).join("")}</ul></div>` : ""}

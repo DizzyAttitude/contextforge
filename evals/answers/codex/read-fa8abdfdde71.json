@@ -1,0 +1,94 @@
+{
+ "claims": [
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Meeting schedule",
+   "text": "The study group meets twice a week.",
+   "message": 3,
+   "quote": "We meet twice a week.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "meeting frequency",
+   "value": "twice a week",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Meeting schedule",
+   "text": "The study group meets on Mondays and Thursdays.",
+   "message": 5,
+   "quote": "We meet on Monday and Thursday evenings.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "meeting days",
+   "value": "Monday and Thursday",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Meeting schedule",
+   "text": "The study group meets in the evenings.",
+   "message": 5,
+   "quote": "We meet on Monday and Thursday evenings.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "meeting time",
+   "value": "evenings",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Study breaks",
+   "text": "Should the study group have fixed breaks?",
+   "message": 6,
+   "quote": "Do you want fixed breaks?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "fixed breaks",
+   "value": "undecided",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Study breaks",
+   "text": "The study group uses the timer app on their phones.",
+   "message": 7,
+   "quote": "We use the timer app on our phones.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "timer method",
+   "value": "phone timer app",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Study breaks",
+   "text": "A common study cycle consists of fifty minutes of work and ten minutes of rest.",
+   "message": 8,
+   "quote": "Fifty minutes of work and ten of rest is common.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "study cycle",
+   "value": "50/10 minutes",
+   "replaces": [],
+   "relies_on": [
+    4
+   ]
+  }
+ ]
+}

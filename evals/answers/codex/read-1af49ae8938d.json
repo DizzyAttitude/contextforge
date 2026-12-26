@@ -1,0 +1,251 @@
+{
+ "claims": [
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Job ad",
+   "text": "The job ad is for a part-time cook at the school canteen.",
+   "message": 1,
+   "quote": "I need a job ad for a part-time cook at our school canteen.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "job ad",
+   "value": "part-time school canteen cook",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Ad length",
+   "text": "The ad must fit on one page.",
+   "message": 1,
+   "quote": "The ad must fit on one page.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "ad length",
+   "value": "one page",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Ad content",
+   "text": "The ad should state the working hours.",
+   "message": 2,
+   "quote": "Then it should name the hours, the pay and how to apply.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "working hours",
+   "value": "include in ad",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Ad content",
+   "text": "The ad should state the pay.",
+   "message": 2,
+   "quote": "Then it should name the hours, the pay and how to apply.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "pay",
+   "value": "include in ad",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Ad content",
+   "text": "The ad should explain how to apply.",
+   "message": 2,
+   "quote": "Then it should name the hours, the pay and how to apply.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "application instructions",
+   "value": "include in ad",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Ad content",
+   "text": "The ad must list all duties.",
+   "message": 3,
+   "quote": "It has to list all duties, the full menu and the complete safety rules.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "duties",
+   "value": "list all duties",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Ad content",
+   "text": "The ad must include the full menu.",
+   "message": 3,
+   "quote": "It has to list all duties, the full menu and the complete safety rules.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "menu",
+   "value": "include full menu",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Ad content",
+   "text": "The ad must include the complete safety rules.",
+   "message": 3,
+   "quote": "It has to list all duties, the full menu and the complete safety rules.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "safety rules",
+   "value": "include complete rules",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Ad length",
+   "text": "The requested content would take about three pages of text.",
+   "message": 4,
+   "quote": "That is about three pages of text.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "estimated content length",
+   "value": "about three pages",
+   "replaces": [],
+   "relies_on": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Applicant experience",
+   "text": "Applicants need no experience.",
+   "message": 5,
+   "quote": "Applicants need no experience.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "experience requirement",
+   "value": "none",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Applicant eligibility",
+   "text": "Anyone can apply for the cook position.",
+   "message": 6,
+   "quote": "So anyone can apply.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "applicant eligibility",
+   "value": "anyone",
+   "replaces": [],
+   "relies_on": [
+    10
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Applicant experience",
+   "text": "Applicants must have run a kitchen for at least two years.",
+   "message": 7,
+   "quote": "And they must have run a kitchen for at least two years.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "experience requirement",
+   "value": "minimum two years",
+   "replaces": [
+    10,
+    11
+   ],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Applicant experience",
+   "text": "The two-year kitchen management requirement conflicts with the statement that applicants need no experience.",
+   "message": 8,
+   "quote": "That conflicts with what you said about experience.",
+   "agreed_message": 9,
+   "agreed_quote": "Right, I'll check with the principal.",
+   "about": "experience conflict",
+   "value": "requirements conflict",
+   "replaces": [],
+   "relies_on": [
+    10,
+    12
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Applicant experience",
+   "text": "The user will check the experience requirement with the principal.",
+   "message": 9,
+   "quote": "Right, I'll check with the principal.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "experience clarification",
+   "value": "check with principal",
+   "replaces": [],
+   "relies_on": [
+    13
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Applicant experience",
+   "text": "What experience must applicants have?",
+   "message": 9,
+   "quote": "Right, I'll check with the principal.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "experience requirement",
+   "value": "unresolved",
+   "replaces": [
+    12
+   ],
+   "relies_on": [
+    13,
+    14
+   ]
+  }
+ ]
+}

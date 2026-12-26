@@ -1,0 +1,184 @@
+{
+ "claims": [
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Menu purpose",
+   "text": "The menu is for the café opening.",
+   "message": 1,
+   "quote": "Write the menu for the café opening.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "menu purpose",
+   "value": "café opening",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Menu size",
+   "text": "The menu must contain six dishes.",
+   "message": 1,
+   "quote": "Six dishes",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "dish count",
+   "value": "six dishes",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Food preparation",
+   "text": "No fried dishes are allowed.",
+   "message": 1,
+   "quote": "nothing fried.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "fried dishes",
+   "value": "none",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Starters",
+   "text": "Tomato soup is proposed as a starter.",
+   "message": 2,
+   "quote": "Starters: tomato soup and sprout salad.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "starters",
+   "value": "tomato soup",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Starters",
+   "text": "Sprout salad is proposed as a starter.",
+   "message": 2,
+   "quote": "Starters: tomato soup and sprout salad.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "starters",
+   "value": "sprout salad",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Menu pricing",
+   "text": "Prices must be omitted for now.",
+   "message": 4,
+   "quote": "no prices yet",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "menu prices",
+   "value": "omit for now",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Main courses",
+   "text": "Paneer wrap is proposed as a main course.",
+   "message": 5,
+   "quote": "Mains: paneer wrap, lemon rice, mushroom pasta.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "main courses",
+   "value": "paneer wrap",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Main courses",
+   "text": "Lemon rice is proposed as a main course.",
+   "message": 5,
+   "quote": "Mains: paneer wrap, lemon rice, mushroom pasta.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "main courses",
+   "value": "lemon rice",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Main courses",
+   "text": "Mushroom pasta is proposed as a main course.",
+   "message": 5,
+   "quote": "Mains: paneer wrap, lemon rice, mushroom pasta.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "main courses",
+   "value": "mushroom pasta",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Dessert",
+   "text": "The dessert is fruit custard.",
+   "message": 6,
+   "quote": "dessert is fruit custard",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "dessert",
+   "value": "fruit custard",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Menu size",
+   "text": "The proposed menu contains six dishes including fruit custard.",
+   "message": 7,
+   "quote": "Fruit custard added. That makes six dishes.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "dish count",
+   "value": "six dishes",
+   "replaces": [],
+   "relies_on": [
+    2,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10
+   ]
+  }
+ ]
+}

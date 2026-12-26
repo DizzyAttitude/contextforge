@@ -307,19 +307,12 @@ class Import(unittest.TestCase):
 
     def test_handoff_document_uses_headings(self):
         c = extract.parse_import("notes.md", "# Handoff\n## Storage\n- We decided to keep one file per user.\n")[0]
-        _, mems = extract.read_rules([dict(m, id="m") for m in c["messages"]])
+        mems = extract.read_rules([dict(m, id="m") for m in c["messages"]])
         self.assertEqual((c["source"], mems[0]["topic"], mems[0]["kind"]), ("Document", "Storage", "decision"))
 
     def test_lowercase_typing_is_still_split(self):
-        _, mems = extract.read_rules([{"id": "m", "role": "user", "text": "we'll use mysql as the database. ok?"}])
+        mems = extract.read_rules([{"id": "m", "role": "user", "text": "we'll use mysql as the database. ok?"}])
         self.assertEqual([m["quote"] for m in mems], ["we'll use mysql as the database."])
-
-    def test_haiku_memory_without_real_quote_is_dropped(self):
-        mem = lambda q: {"kind": "fact", "text": "x", "message": 1, "quote": q, "about": "", "value": ""}
-        reply = {"summary": "s", "topics": [{"title": "T", "memories": [mem("budget is  six"), mem("budget is seven")]}]}
-        with mock.patch.object(extract, "_haiku", return_value=reply):
-            _, mems, dropped = extract.read_haiku([{"id": "m", "role": "user", "text": "The budget is six."}])
-        self.assertEqual((len(mems), mems[0]["quote"], dropped), (1, "budget is six", 1))
 
 
 class Http(unittest.TestCase):

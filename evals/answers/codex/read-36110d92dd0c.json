@@ -1,0 +1,324 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Residents' meeting",
+   "text": "The user is drafting the agenda for Saturday's residents' meeting.",
+   "message": 1,
+   "quote": "I'm drafting the agenda for Saturday's residents' meeting.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "meeting day",
+   "value": "Saturday",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Meeting duration",
+   "text": "The residents' meeting has a 90-minute time limit.",
+   "message": 1,
+   "quote": "We have 90 minutes.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "meeting duration",
+   "value": "90 minutes",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Agenda items",
+   "text": "Include parking on the meeting agenda.",
+   "message": 2,
+   "quote": "I suggest parking, water supply, elections and other matters.",
+   "agreed_message": 5,
+   "agreed_quote": "Give it thirty.",
+   "about": "parking inclusion",
+   "value": "include",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Agenda items",
+   "text": "Include water supply on the meeting agenda.",
+   "message": 2,
+   "quote": "I suggest parking, water supply, elections and other matters.",
+   "agreed_message": 7,
+   "agreed_quote": "Works.",
+   "about": "water supply inclusion",
+   "value": "include",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Agenda items",
+   "text": "Include elections on the meeting agenda.",
+   "message": 2,
+   "quote": "I suggest parking, water supply, elections and other matters.",
+   "agreed_message": 3,
+   "agreed_quote": "Elections first or nobody stays for them.",
+   "about": "elections inclusion",
+   "value": "include",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Agenda items",
+   "text": "Include other matters on the meeting agenda.",
+   "message": 2,
+   "quote": "I suggest parking, water supply, elections and other matters.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "other matters inclusion",
+   "value": "include",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Agenda order",
+   "text": "Discuss parking, water supply, elections and other matters in that order.",
+   "message": 2,
+   "quote": "I suggest parking, water supply, elections and other matters.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "agenda order",
+   "value": "parking water elections others",
+   "replaces": [],
+   "relies_on": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Agenda order",
+   "text": "Hold elections first at the residents' meeting.",
+   "message": 3,
+   "quote": "Elections first or nobody stays for them.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "agenda order",
+   "value": "elections first",
+   "replaces": [
+    7
+   ],
+   "relies_on": [
+    5
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Election attendance",
+   "text": "The user expects nobody to stay for elections if they are held later.",
+   "message": 3,
+   "quote": "Elections first or nobody stays for them.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "election attendance",
+   "value": "nobody stays otherwise",
+   "replaces": [],
+   "relies_on": [
+    5
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Agenda order",
+   "text": "Discuss elections first, parking second and water supply third.",
+   "message": 4,
+   "quote": "Then elections, parking, water.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "agenda order",
+   "value": "elections parking water",
+   "replaces": [],
+   "relies_on": [
+    3,
+    4,
+    8
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Parking duration",
+   "text": "Allocate 15 minutes to parking.",
+   "message": 4,
+   "quote": "Fifteen minutes for parking?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "parking duration",
+   "value": "15 minutes",
+   "replaces": [],
+   "relies_on": [
+    2,
+    3
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Parking discussion",
+   "text": "Parking discussions always become heated.",
+   "message": 5,
+   "quote": "Parking always explodes.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "parking discussion",
+   "value": "always heated",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Parking duration",
+   "text": "Allocate 30 minutes to parking.",
+   "message": 5,
+   "quote": "Give it thirty.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "parking duration",
+   "value": "30 minutes",
+   "replaces": [
+    11
+   ],
+   "relies_on": [
+    2,
+    3,
+    12
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Water supply duration",
+   "text": "Allocate the remaining 25 minutes to water supply.",
+   "message": 6,
+   "quote": "That leaves 25 minutes for water.",
+   "agreed_message": 7,
+   "agreed_quote": "Works.",
+   "about": "water supply duration",
+   "value": "25 minutes",
+   "replaces": [],
+   "relies_on": [
+    2,
+    4,
+    13
+   ]
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Agenda items",
+   "text": "Exclude other matters from the meeting agenda.",
+   "message": 7,
+   "quote": "And skip other matters, people can write to me.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "other matters inclusion",
+   "value": "exclude",
+   "replaces": [
+    6
+   ],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Other matters",
+   "text": "Residents can write to the user about other matters.",
+   "message": 7,
+   "quote": "people can write to me.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "other matters handling",
+   "value": "write to user",
+   "replaces": [],
+   "relies_on": [
+    15
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Tea timing",
+   "text": "Plan tea during the meeting.",
+   "message": 8,
+   "quote": "Shall I plan tea during the meeting?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "tea timing",
+   "value": "during meeting",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Tea timing",
+   "text": "Have tea after the meeting.",
+   "message": 9,
+   "quote": "After, not during.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "tea timing",
+   "value": "after meeting",
+   "replaces": [
+    17
+   ],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Tea timing",
+   "text": "Do not have tea during the meeting.",
+   "message": 9,
+   "quote": "After, not during.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "tea timing",
+   "value": "not during meeting",
+   "replaces": [
+    17
+   ],
+   "relies_on": [
+    1
+   ]
+  }
+ ]
+}

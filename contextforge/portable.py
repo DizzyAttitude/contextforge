@@ -7,6 +7,7 @@ from . import core, extract
 
 FORMAT = "contextforge/2"
 ID = re.compile(r"[A-Za-z0-9_-]{1,64}\Z")
+UNSURE = {"ai": " (suggested by the assistant, not confirmed)", "implied": " (an answer, not worded as a decision)"}
 ROLES = ("user", "assistant", "document", "update")
 
 
@@ -23,7 +24,7 @@ def handoff(db, conversation_id, fmt):
     if fmt == "json":
         return _dump(db, [c], messages=False)
     source = lambda m: core._source(m)
-    state = [{"text": m["text"] + {"question": "", "ai": " (suggested by the assistant, not confirmed)", "": ""}[m["unsure"]], "kind": m["kind"], "topic": m["topic"],
+    state = [{"text": m["text"] + UNSURE.get(m["unsure"], ""), "kind": m["kind"], "topic": m["topic"],
               "sources": [source(m)], "set_aside": [{"text": w["text"], "sources": [source(w)]} for w in core._chain(m)], "stands_with": []} for m in _standing(db, conversation_id)]
     return core.render(c["title"], state, fmt)
 
@@ -44,7 +45,7 @@ def _dump(db, convs, messages):
         chats.append(chat)
         for m in _standing(db, c["id"]):
             decisions.append({"id": m["id"], "chat": c["id"], "text": m["text"], "kind": m["kind"], "topic": m["topic"], "confirmed": not m["unsure"],
-                              "brought_from": m["via"] or None, "source": _ref(m), "replaced": [{"text": w["text"], "source": _ref(w)} for w in core._chain(m)]})
+                              "brought_from": m["via"] or None, "source": _ref(m), "agreed": m.get("agreed"), "replaced": [{"text": w["text"], "source": _ref(w)} for w in core._chain(m)]})
     merges = [{"kind": e["kind"], "from": e["from_title"], "into": e["into_title"], "when": _when(e["created"]), "undone": bool(e.get("undone")),
                "decisions": [{"text": i["memory"]["text"], "source": _ref(i["memory"]), "replaced": [r["text"] for r in i["replaces"]]} for i in e["items"]]}
               for e in core.history(db) if {e["from_id"], e["into_id"]} & ids]
@@ -121,7 +122,7 @@ def _load_update(db, cid, m, ids, bad):
             it["could_replace"] = [_memory(x, ids) for x in it["could_replace"]]
             it["replaces"] = [_memory(x, ids) for x in it["replaces"]]
             it["memory"] = _memory(it["memory"], ids)
-            for x in (it["memory"], *it["replaces"]):
+            for x in (it["memory"], *it["replaces"], *(m["agreed"] for m in (it["memory"], *it["replaces"]) if "agreed" in m)):
                 src = db.execute("SELECT text FROM messages WHERE id=?", (x["message_id"],)).fetchone()
                 if src and x["quote"] not in src["text"]:
                     raise bad(f"a quote is not in the message it names: “{x['quote'][:80]}”.")
@@ -140,4 +141,9 @@ def _memory(x, ids):
     if not (ID.match(out["id"]) and ID.match(out["message_id"]) and ID.match(out["conversation_id"]) and out["kind"] in extract.KINDS and isinstance(x["seq"], int)):
         raise KeyError
     by = x.get("by") if x.get("by") in ROLES else ""
+    yes = x.get("agreed")
+    if yes is not None:
+        if not (isinstance(yes["seq"], int) and ID.match(yes["message_id"])):
+            raise KeyError
+        out["agreed"] = {"seq": yes["seq"], "message_id": yes["message_id"], "quote": extract.clean(yes["quote"])}
     return out | {"conversation_id": ids.get(out["conversation_id"], out["conversation_id"]), "seq": x["seq"], "by": by}

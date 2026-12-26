@@ -1,0 +1,240 @@
+{
+ "claims": [
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Hedge choice",
+   "text": "What should the user plant as a hedge?",
+   "message": 1,
+   "quote": "What should I plant as a hedge?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "hedge plant",
+   "value": "undecided",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Pet safety",
+   "text": "The user has a dog.",
+   "message": 1,
+   "quote": "I have a dog.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "dog ownership",
+   "value": "has a dog",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "rejected",
+   "status": "proposed",
+   "topic": "Hedge choice",
+   "text": "The assistant recommends avoiding oleander as a hedge.",
+   "message": 2,
+   "quote": "Avoid oleander, it is poisonous.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "hedge plant",
+   "value": "avoid oleander",
+   "replaces": [],
+   "relies_on": [
+    1,
+    2
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Pet safety",
+   "text": "Oleander is poisonous.",
+   "message": 2,
+   "quote": "it is poisonous.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "oleander toxicity",
+   "value": "poisonous",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Hedge choice",
+   "text": "The assistant proposes planting hibiscus as the hedge.",
+   "message": 2,
+   "quote": "We'll plant hibiscus along the fence",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "hedge plant",
+   "value": "hibiscus",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Hedge location",
+   "text": "The assistant proposes planting the hibiscus along the fence.",
+   "message": 2,
+   "quote": "We'll plant hibiscus along the fence",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "hedge location",
+   "value": "along the fence",
+   "replaces": [],
+   "relies_on": [
+    5
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Hibiscus watering",
+   "text": "The hibiscus must be watered daily for the first month.",
+   "message": 2,
+   "quote": "you have to water it daily for the first month.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "hibiscus watering",
+   "value": "daily for first month",
+   "replaces": [],
+   "relies_on": [
+    5
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Hibiscus height",
+   "text": "How tall does hibiscus get?",
+   "message": 3,
+   "quote": "How tall does hibiscus get?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "hibiscus mature height",
+   "value": "unknown",
+   "replaces": [],
+   "relies_on": [
+    5
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Hibiscus height",
+   "text": "Hibiscus can grow up to three metres tall.",
+   "message": 4,
+   "quote": "Up to three metres.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "hibiscus mature height",
+   "value": "up to three metres",
+   "replaces": [],
+   "relies_on": [
+    8
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Hibiscus height",
+   "text": "The assistant proposes trimming the hedge to one and a half metres.",
+   "message": 4,
+   "quote": "Let's keep it trimmed to one and a half.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "trimmed hedge height",
+   "value": "1.5 metres",
+   "replaces": [],
+   "relies_on": [
+    5,
+    9
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Hibiscus sunlight",
+   "text": "Does hibiscus need full sun?",
+   "message": 5,
+   "quote": "And does it need full sun?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "hibiscus sunlight",
+   "value": "full sun?",
+   "replaces": [],
+   "relies_on": [
+    5
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Hibiscus sunlight",
+   "text": "Hibiscus needs about six hours of full sun.",
+   "message": 6,
+   "quote": "Yes, about six hours.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "hibiscus sunlight",
+   "value": "about six hours",
+   "replaces": [],
+   "relies_on": [
+    11
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Hedge spacing",
+   "text": "The assistant proposes spacing the hibiscus plants 60 cm apart.",
+   "message": 6,
+   "quote": "I'm going with a spacing of 60 cm",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "plant spacing",
+   "value": "60 cm",
+   "replaces": [],
+   "relies_on": [
+    5
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Hedge quantity",
+   "text": "The proposed spacing requires 14 plants.",
+   "message": 6,
+   "quote": "so you need 14 plants.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "plant quantity",
+   "value": "14 plants",
+   "replaces": [],
+   "relies_on": [
+    13
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Hedge choice",
+   "text": "The user will think about the hedge proposal over the weekend.",
+   "message": 7,
+   "quote": "I'll think about it over the weekend.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "hedge consideration",
+   "value": "over the weekend",
+   "replaces": [],
+   "relies_on": [
+    5
+   ]
+  }
+ ]
+}

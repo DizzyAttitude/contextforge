@@ -1,0 +1,162 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Museum audio guide",
+   "text": "The user is making an audio guide for a small museum.",
+   "message": 1,
+   "quote": "I'm making an audio guide for a small museum with 30 exhibits.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "project",
+   "value": "museum audio guide",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Museum audio guide",
+   "text": "The museum has 30 exhibits.",
+   "message": 1,
+   "quote": "a small museum with 30 exhibits.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "exhibit count",
+   "value": "30 exhibits",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Listening devices",
+   "text": "Visitors could use their own phones for the audio guide.",
+   "message": 2,
+   "quote": "Visitors could use their own phones",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "listening devices",
+   "value": "personal phones",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Listening devices",
+   "text": "Visitors could borrow a device at the museum entrance.",
+   "message": 2,
+   "quote": "borrow a device at the entrance.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "listening devices",
+   "value": "loan devices",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Device costs",
+   "text": "How much would the loan devices cost?",
+   "message": 3,
+   "quote": "What would the devices cost?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "device cost",
+   "value": "unknown",
+   "replaces": [],
+   "relies_on": [
+    4
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Device costs",
+   "text": "Each loan device would cost around 2,500 rupees.",
+   "message": 4,
+   "quote": "Around 2,500 rupees each",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "device cost",
+   "value": "around 2,500 rupees",
+   "replaces": [],
+   "relies_on": [
+    4,
+    5
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Device costs",
+   "text": "Charging the loan devices would cost extra.",
+   "message": 4,
+   "quote": "plus charging and cleaning.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "charging cost",
+   "value": "extra",
+   "replaces": [],
+   "relies_on": [
+    4,
+    6
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Device costs",
+   "text": "Cleaning the loan devices would cost extra.",
+   "message": 4,
+   "quote": "plus charging and cleaning.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "cleaning cost",
+   "value": "extra",
+   "replaces": [],
+   "relies_on": [
+    4,
+    6
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Languages",
+   "text": "The text labels must remain in Hindi and English.",
+   "message": 5,
+   "quote": "The text labels stay in Hindi and English.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "label languages",
+   "value": "Hindi and English",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Languages",
+   "text": "The audio guide should be available in Hindi and English.",
+   "message": 6,
+   "quote": "Then the audio should exist in both languages too.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "audio languages",
+   "value": "Hindi and English",
+   "replaces": [],
+   "relies_on": [
+    1,
+    9
+   ]
+  }
+ ]
+}

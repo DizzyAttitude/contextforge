@@ -1,0 +1,184 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Release planning",
+   "text": "The team is planning the release of its photo app.",
+   "message": 1,
+   "quote": "We are planning the release of our photo app.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "release planning",
+   "value": "photo app",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Release date",
+   "text": "When should the photo app be released?",
+   "message": 2,
+   "quote": "When should it go out?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "release date",
+   "value": "undecided",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Release date",
+   "text": "The photo app will be released next Friday.",
+   "message": 3,
+   "quote": "Next Friday",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "release date",
+   "value": "next Friday",
+   "replaces": [
+    2
+   ],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Release size",
+   "text": "The release must be kept small.",
+   "message": 3,
+   "quote": "keep it small.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "release size",
+   "value": "small",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Release size",
+   "text": "Does a small release mean few users or few features?",
+   "message": 4,
+   "quote": "Small as in few users, or as in few features?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "release size",
+   "value": "users or features",
+   "replaces": [],
+   "relies_on": [
+    4
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Release size",
+   "text": "Small refers to the download size.",
+   "message": 5,
+   "quote": "Small means the download",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "release size",
+   "value": "download size",
+   "replaces": [
+    5
+   ],
+   "relies_on": [
+    4
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Release size",
+   "text": "The app download must be under 40 MB.",
+   "message": 5,
+   "quote": "under 40 MB.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "download size",
+   "value": "under 40 MB",
+   "replaces": [],
+   "relies_on": [
+    6
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Filter loading",
+   "text": "The filters must load later to meet the download size limit.",
+   "message": 6,
+   "quote": "Then the filters have to load later.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "filter loading",
+   "value": "load later",
+   "replaces": [],
+   "relies_on": [
+    7
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Initial access",
+   "text": "Who gets the first version of the photo app?",
+   "message": 6,
+   "quote": "Who gets the first version?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "initial access",
+   "value": "undecided",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Initial access",
+   "text": "Everyone on the waiting list gets access to the first version.",
+   "message": 7,
+   "quote": "Everyone on the waiting list gets in.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "initial access",
+   "value": "everyone on waiting list",
+   "replaces": [
+    9
+   ],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Release communication",
+   "text": "The assistant will prepare a message for everyone on the waiting list.",
+   "message": 8,
+   "quote": "I will prepare the message for them.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "message preparation",
+   "value": "assistant",
+   "replaces": [],
+   "relies_on": [
+    10
+   ]
+  }
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Book format",
+   "text": "The user is writing a short story collection.",
+   "message": 1,
+   "quote": "I'm writing a short story collection.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "book format",
+   "value": "short story collection",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Story count",
+   "text": "The collection will contain twelve stories.",
+   "message": 1,
+   "quote": "Twelve stories",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "story count",
+   "value": "twelve",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Point of view",
+   "text": "All stories will be written in first person.",
+   "message": 1,
+   "quote": "all in first person.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "point of view",
+   "value": "all first person",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Narrative tone",
+   "text": "First person gives the collection a consistent intimate tone.",
+   "message": 2,
+   "quote": "First person gives the book one intimate tone.",
+   "agreed_message": 3,
+   "agreed_quote": "True.",
+   "about": "narrative tone",
+   "value": "consistent intimate tone",
+   "replaces": [],
+   "relies_on": [
+    3
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Narrator voices",
+   "text": "The first-person narrators risk blending together.",
+   "message": 2,
+   "quote": "The risk is that the narrators blur into each other.",
+   "agreed_message": 3,
+   "agreed_quote": "True.",
+   "about": "narrator voices",
+   "value": "risk of blending",
+   "replaces": [],
+   "relies_on": [
+    3
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Reader fatigue",
+   "text": "The user finds first person tiring over twelve stories.",
+   "message": 3,
+   "quote": "Actually, first person gets tiring over twelve stories.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "reader fatigue",
+   "value": "tiring over twelve",
+   "replaces": [],
+   "relies_on": [
+    2,
+    3
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Point of view",
+   "text": "Half the stories will be written in third person.",
+   "message": 3,
+   "quote": "I'll write half of them in third person.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "point of view",
+   "value": "half third person",
+   "replaces": [
+    3
+   ],
+   "relies_on": [
+    6
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Reader fatigue",
+   "text": "Writing half the stories in third person would give readers a rest.",
+   "message": 4,
+   "quote": "That would give readers a rest.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "reader fatigue",
+   "value": "rest for readers",
+   "replaces": [],
+   "relies_on": [
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Story order",
+   "text": "The collection could alternate between first-person and third-person stories.",
+   "message": 4,
+   "quote": "You could alternate.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "story order",
+   "value": "alternate perspectives",
+   "replaces": [],
+   "relies_on": [
+    7
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Third-person trial",
+   "text": "The user tried writing two stories in third person.",
+   "message": 5,
+   "quote": "I tried two in third person",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "third-person trial",
+   "value": "two stories",
+   "replaces": [],
+   "relies_on": [
+    7
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Third-person trial",
+   "text": "The user felt both third-person stories fell flat.",
+   "message": 5,
+   "quote": "I tried two in third person and they fell flat.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "third-person trial",
+   "value": "both fell flat",
+   "replaces": [],
+   "relies_on": [
+    10
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Point of view",
+   "text": "The user will return to first person for every story.",
+   "message": 5,
+   "quote": "Back to first person for everything.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "point of view",
+   "value": "all first person",
+   "replaces": [
+    7,
+    9
+   ],
+   "relies_on": [
+    11
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Narrator voices",
+   "text": "Each narrator must have a clearly distinct voice.",
+   "message": 6,
+   "quote": "Then each narrator needs a clearly different voice.",
+   "agreed_message": 7,
+   "agreed_quote": "Agreed.",
+   "about": "narrator voices",
+   "value": "clearly distinct voices",
+   "replaces": [],
+   "relies_on": [
+    5,
+    12
+   ]
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Story count",
+   "text": "The user considers twelve stories too many.",
+   "message": 7,
+   "quote": "And twelve is too many",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "story count",
+   "value": "twelve too many",
+   "replaces": [
+    2
+   ],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Story count",
+   "text": "The user will reduce the collection to nine stories.",
+   "message": 7,
+   "quote": "I'm cutting it to nine.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "story count",
+   "value": "nine",
+   "replaces": [
+    2
+   ],
+   "relies_on": [
+    14
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Narrator voices",
+   "text": "The assistant offers to help outline the narrators' voices.",
+   "message": 8,
+   "quote": "I can help you outline the voices.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "voice outlining",
+   "value": "assistant help",
+   "replaces": [],
+   "relies_on": [
+    13
+   ]
+  }
+ ]
+}

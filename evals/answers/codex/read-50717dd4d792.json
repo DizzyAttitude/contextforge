@@ -1,0 +1,196 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Leaflet translation",
+   "text": "The clinic leaflet is being translated into Tamil.",
+   "message": 1,
+   "quote": "We are translating our clinic leaflet into Tamil.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "translation language",
+   "value": "Tamil",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Translation staffing",
+   "text": "A professional translator would translate the medical parts of the leaflet.",
+   "message": 2,
+   "quote": "We'll use a professional translator for the medical parts",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "medical translation",
+   "value": "professional translator",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Translation staffing",
+   "text": "Volunteers would translate the rest of the leaflet.",
+   "message": 2,
+   "quote": "volunteers for the rest.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "nonmedical translation",
+   "value": "volunteers",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Translation staffing",
+   "text": "The proposed translation staffing arrangement depends on the available budget.",
+   "message": 3,
+   "quote": "Sure, if the budget allows it.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "translation budget",
+   "value": "subject to budget",
+   "replaces": [],
+   "relies_on": [
+    2,
+    3
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Leaflet printing",
+   "text": "The clinic will print 500 copies of the leaflet.",
+   "message": 4,
+   "quote": "We'll print 500 copies",
+   "agreed_message": 5,
+   "agreed_quote": "Yes to 500.",
+   "about": "print quantity",
+   "value": "500 copies",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Leaflet printing",
+   "text": "The leaflet would be printed on recycled paper.",
+   "message": 4,
+   "quote": "on recycled paper.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "paper type",
+   "value": "recycled paper",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Leaflet printing",
+   "text": "The user has no preference about the paper used for the leaflet.",
+   "message": 5,
+   "quote": "The paper I don't care about.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "paper type",
+   "value": "no preference",
+   "replaces": [],
+   "relies_on": [
+    6
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Dosage table",
+   "text": "The dosage table would be omitted from the leaflet.",
+   "message": 6,
+   "quote": "We'll leave out the dosage table",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "dosage table inclusion",
+   "value": "omit",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Dosage table",
+   "text": "The dosage table changes too often.",
+   "message": 6,
+   "quote": "because it changes too often.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "dosage table changes",
+   "value": "too frequent",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Dosage table",
+   "text": "The doctors repeatedly ask for the dosage table.",
+   "message": 7,
+   "quote": "that's the part the doctors keep asking for.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "dosage table demand",
+   "value": "doctors repeatedly request",
+   "replaces": [],
+   "relies_on": [
+    8
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Dosage table",
+   "text": "The dosage table will be kept in the leaflet.",
+   "message": 8,
+   "quote": "Then we'll keep it",
+   "agreed_message": 9,
+   "agreed_quote": "👍",
+   "about": "dosage table inclusion",
+   "value": "keep",
+   "replaces": [
+    8
+   ],
+   "relies_on": [
+    10
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Dosage table",
+   "text": "A date will be added next to the dosage table.",
+   "message": 8,
+   "quote": "add a date next to it.",
+   "agreed_message": 9,
+   "agreed_quote": "👍",
+   "about": "dosage table date",
+   "value": "add adjacent date",
+   "replaces": [],
+   "relies_on": [
+    9,
+    11
+   ]
+  }
+ ]
+}

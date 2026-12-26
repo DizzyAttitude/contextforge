@@ -1,0 +1,200 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Project scope",
+   "text": "The user needs a specification for a visitor sign-in tablet at their clinic.",
+   "message": 1,
+   "quote": "I need a spec for a visitor sign-in tablet at our clinic.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "project scope",
+   "value": "clinic sign-in tablet",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Visitor input",
+   "text": "Visitors must never have to type anything.",
+   "message": 1,
+   "quote": "Visitors must never have to type anything.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "visitor typing",
+   "value": "never required",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Visitor input",
+   "text": "Visitors could sign in by scanning a badge.",
+   "message": 2,
+   "quote": "Then a badge scan or a tap on a name in a list would work.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "sign-in method",
+   "value": "badge scan",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Visitor input",
+   "text": "Visitors could sign in by tapping a name in a list.",
+   "message": 2,
+   "quote": "Then a badge scan or a tap on a name in a list would work.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "sign-in method",
+   "value": "tap listed name",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Phone number collection",
+   "text": "Every visitor must enter their phone number so the clinic can call them back.",
+   "message": 3,
+   "quote": "Every visitor must enter their phone number so that we can call them back.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "phone number entry",
+   "value": "every visitor",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Phone number collection",
+   "text": "The requirement for visitors to enter their phone numbers conflicts with the requirement that they never have to type.",
+   "message": 4,
+   "quote": "Those two pull against each other.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "input requirements",
+   "value": "potential conflict",
+   "replaces": [],
+   "relies_on": [
+    2,
+    5
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Phone number collection",
+   "text": "A phone number normally has to be typed.",
+   "message": 4,
+   "quote": "A phone number normally has to be typed.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "phone number input",
+   "value": "normally typed",
+   "replaces": [],
+   "relies_on": [
+    5
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Phone number collection",
+   "text": "The receptionist could enter the visitor's phone number.",
+   "message": 4,
+   "quote": "Could the receptionist enter it?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "phone number entry",
+   "value": "receptionist",
+   "replaces": [],
+   "relies_on": [
+    2,
+    5,
+    7
+   ]
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Phone number collection",
+   "text": "How can the clinic collect every visitor's phone number without requiring visitors to type?",
+   "message": 5,
+   "quote": "Good point, I'm not sure yet how to solve that.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "input requirements",
+   "value": "resolution undecided",
+   "replaces": [],
+   "relies_on": [
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Connectivity and synchronization",
+   "text": "The sign-in tablet must work offline.",
+   "message": 5,
+   "quote": "Also, it must work offline,",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "offline operation",
+   "value": "required",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Connectivity and synchronization",
+   "text": "The visitor list must appear on the reception computer within one minute.",
+   "message": 5,
+   "quote": "the list must show up on the reception computer within a minute.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "reception list delay",
+   "value": "within one minute",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Connectivity and synchronization",
+   "text": "The tablet and reception computer could share a local network to meet both the offline and one-minute list requirements.",
+   "message": 6,
+   "quote": "Both can hold if the tablet and the computer share a local network.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "network arrangement",
+   "value": "shared local network",
+   "replaces": [],
+   "relies_on": [
+    10,
+    11
+   ]
+  }
+ ]
+}

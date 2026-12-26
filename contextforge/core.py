@@ -14,7 +14,7 @@ import sqlite3
 import time
 import uuid
 
-from . import extract
+from . import extract, reader as model
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS messages(id TEXT PRIMARY KEY, parent_id TEXT, role TEXT NOT NULL, text TEXT NOT NULL);
@@ -27,6 +27,8 @@ CREATE TABLE IF NOT EXISTS contexts(id TEXT PRIMARY KEY, title TEXT NOT NULL, he
 CREATE TABLE IF NOT EXISTS commits(id TEXT PRIMARY KEY, context_id TEXT NOT NULL, parent_id TEXT, kind TEXT NOT NULL, label TEXT NOT NULL,
   sources TEXT NOT NULL, state TEXT NOT NULL, created REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS updates(message_id TEXT PRIMARY KEY, from_conversation TEXT NOT NULL, from_title TEXT NOT NULL, from_message TEXT NOT NULL, items TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS evidence(conversation_id TEXT NOT NULL, memory_id TEXT NOT NULL, mark TEXT NOT NULL, message_id TEXT, quote TEXT, PRIMARY KEY(conversation_id, memory_id));
+CREATE TABLE IF NOT EXISTS leans(a TEXT NOT NULL, b TEXT NOT NULL, PRIMARY KEY(a, b));
 CREATE TABLE IF NOT EXISTS events(id TEXT PRIMARY KEY, created REAL NOT NULL, kind TEXT NOT NULL, from_id TEXT NOT NULL, from_title TEXT NOT NULL,
   into_id TEXT NOT NULL, into_title TEXT NOT NULL, items TEXT NOT NULL, message_id TEXT);
 CREATE TABLE IF NOT EXISTS left_out(memory_id TEXT NOT NULL, into_id TEXT NOT NULL, from_id TEXT NOT NULL, item TEXT NOT NULL, created REAL NOT NULL,
@@ -175,7 +177,8 @@ def add_message(db, conversation_id, role, text):
 def delete_conversation(db, conversation_id):
     gone = {m["id"] for m in path(db, conversation_id)}
     db.execute("DELETE FROM conversations WHERE id=?", (conversation_id,))
-    db.execute("DELETE FROM memories WHERE conversation_id=?", (conversation_id,))
+    for table in ("memories", "evidence"):
+        db.execute(f"DELETE FROM {table} WHERE conversation_id=?", (conversation_id,))
     db.execute("DELETE FROM left_out WHERE ? IN (from_id, into_id)", (conversation_id,))
     for r in db.execute("SELECT id FROM conversations").fetchall():
         gone -= {m["id"] for m in path(db, r["id"])}  # shared history stays with the other branch
@@ -199,27 +202,42 @@ def read(db, conversation_id, reader="rules"):
         for n in notes:  # an update that was pasted into the live chat is not a new decision
             m["text"] = m["text"].replace(n, "")
     msgs = [m for m in msgs if m["role"] != "update"]
-    if reader == "haiku":
-        summary, mems, dropped = extract.read_haiku(msgs)
+    if reader == "rules":
+        mems = extract.read_rules(msgs, agent=bool(_get(db, "conversations", conversation_id)["session"]))
     else:
-        summary, mems = extract.read_rules(msgs, agent=bool(_get(db, "conversations", conversation_id)["session"]))
-    db.execute("DELETE FROM memories WHERE conversation_id=?", (conversation_id,))
+        mems, dropped = model.read(msgs)
+    for table in ("memories", "evidence"):
+        db.execute(f"DELETE FROM {table} WHERE conversation_id=?", (conversation_id,))
     for i, m in enumerate(mems):
-        mid = hashlib.sha256(json.dumps([m["message_id"], m["quote"], m["text"]]).encode()).hexdigest()[:12]
+        m["id"] = hashlib.sha256(json.dumps([m["message_id"], m["quote"], m["text"]]).encode()).hexdigest()[:12]
         db.execute("INSERT OR IGNORE INTO memories VALUES(?,?,?,?,?,?,?,?,?,?)",
-                   (conversation_id, mid, i, m["topic"], m["kind"], m["text"], m["message_id"], m["quote"], m["about"], m["value"]))
-    db.execute("UPDATE conversations SET summary=?, reader=? WHERE id=?", (summary, reader, conversation_id))
+                   (conversation_id, m["id"], i, m["topic"], m["kind"], m["text"], m["message_id"], m["quote"], m["about"], m["value"]))
+        yes = m.get("agreed") or {}
+        if yes or m.get("implied"):
+            db.execute("INSERT OR IGNORE INTO evidence VALUES(?,?,?,?,?)", (conversation_id, m["id"], "agreed" if yes else "implied", yes.get("message_id"), yes.get("quote")))
+    for m in mems:  # what a model said about how the claims of this chat hang together
+        for old in m.get("replaces", ()):
+            db.execute("INSERT OR REPLACE INTO links VALUES(?,?,?,?,?,?)", (old["id"], m["id"], "contradicts", "A later decision in the same chat.", old["value"], m["value"]))
+        for base in m.get("relies_on", ()):
+            db.execute("INSERT OR IGNORE INTO leans VALUES(?,?)", (m["id"], base["id"]))
+    db.execute("UPDATE conversations SET reader=? WHERE id=?", ("rules-2" if reader == "rules" else model.current()["id"], conversation_id))
+    db.execute("UPDATE conversations SET summary=? WHERE id=?", (_summary(db, conversation_id), conversation_id))
     return dropped
 
 
-YES = re.compile(r"\W*(yes|yep|yeah|ok|okay|agreed?|right|sure|sounds good|good idea|perfect|exactly|do (it|that)|go ahead|let's do)\b", re.I)
+def upgrade(db):
+    """Read chats again that an older version of the offline reader went through. That one stored "rules", this one "rules-2"."""
+    for r in db.execute("SELECT id FROM conversations WHERE reader='rules'").fetchall():
+        read(db, r["id"])
 
 
-def _unsure(m, said, reply):
-    """Why a claim is not a decision the person made: "question", "ai" or nothing."""
-    if m["kind"] == "question":
-        return "question"
-    return "ai" if said["role"] == "assistant" and not (reply and reply["role"] == "user" and YES.match(reply["text"])) else ""
+def _summary(db, conversation_id):
+    """The first decisions that still stand, in the words of the chat. It never states a proposal or a decision that was dropped later."""
+    held = []
+    for _, _, held in _replay(db, conversation_id):
+        pass
+    sure = [m["text"] for m in held if m["kind"] in ("decision", "constraint", "rejected") and not m["unsure"]]
+    return " ".join(sure[:3]) or "No confirmed decisions found in this chat."
 
 
 def _claims(db, conversation_id):
@@ -230,15 +248,22 @@ def _claims(db, conversation_id):
     c, own = _get(db, "conversations", conversation_id), {}
     for r in db.execute("SELECT * FROM memories WHERE conversation_id=? ORDER BY pos", (conversation_id,)):
         own.setdefault(r["message_id"], []).append(dict(r))
+    proof = {r["memory_id"]: r for r in db.execute("SELECT * FROM evidence WHERE conversation_id=?", (conversation_id,))}
     msgs = path(db, conversation_id)
-    for i, m in enumerate(msgs):
+    place = {m["id"]: m["seq"] for m in msgs}
+    for m in msgs:
         for r in own.get(m["id"], []):
-            yield dict(r, seq=m["seq"], at=m["seq"], title=c["title"], source=c["source"], via="", replaced=[], by=m["role"],
-                       unsure=_unsure(r, m, msgs[i + 1] if i + 1 < len(msgs) else None))
+            p = proof.get(r["id"])
+            agreed = {"seq": place[p["message_id"]], "message_id": p["message_id"], "quote": p["quote"]} if p and p["message_id"] in place else None
+            # Why this is not a decision the person made: an open question, only the assistant said it, or not worded as one.
+            unsure = "question" if r["kind"] == "question" else "implied" if p and p["mark"] == "implied" else "ai" if m["role"] == "assistant" and not agreed else ""
+            start = m["text"].find(r["quote"])
+            yield dict(r, seq=m["seq"], at=m["seq"], title=c["title"], source=c["source"], via="", replaced=[], by=m["role"], unsure=unsure, agreed=agreed,
+                       before=m["text"][max(0, start - 200):max(0, start)])
         if m["role"] == "update":
             u = db.execute("SELECT * FROM updates WHERE message_id=?", (m["id"],)).fetchone()
             for it in json.loads(u["items"]) if u else ():  # without its record an update is only text
-                yield dict(it["memory"], at=m["seq"], via=u["from_title"], replaced=it["replaces"], unsure="")
+                yield dict(it["memory"], at=m["seq"], via=u["from_title"], replaced=it["replaces"], unsure="", before="")
 
 
 def memories(db, conversation_id):
@@ -266,7 +291,7 @@ ONE_OF = {
     "app type": ["native app", "web app"],
     "sign-in method": ["password", "passkey", "magic link", "google sign-in"],
 }
-NUM_WORDS = {w: str(i) for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
+NUM_WORDS = extract.NUM_WORDS
 MONTH = re.compile(r"\b(January|February|March|April|May|June|July|August|September|October|November|December)\b")
 NEG = re.compile(r"\b(not|no|never|cannot|won't|can't|don't|doesn't|without|against|ruled out|rejected)\b", re.I)
 
@@ -292,8 +317,42 @@ def _features(text):
         hit = {"postgresql" if o == "postgres" else o for o in opts if re.search(rf"\b{o}\b", low)}
         if hit:
             options[cat] = hit
-    return {"tokens": {_stem(w) for w in words if w not in STOP and not w[0].isdigit()}, "nums": nums, "options": options,
+    return {"tokens": {_stem(w) for w in words if w not in STOP and not w[0].isdigit()}, "nums": nums, "options": options, "out": _ruled_out(low),
             "months": MONTH.findall(text), "neg": bool(NEG.search(low))}
+
+
+_OUT = [re.compile(p) for p in (
+    r"\b(?:no|without|skip|drop|scrap|ditch|remove|ban|dropping|removing|skipping|cancel|ruled out|decided against)\s+(?:the |any |a |an |all |our |more )*([a-z][a-z' -]*)",
+    r"\b(?:not|never|won't|don't)(?: going to| want to| need to)? (?:use|using|build|have|allow|want|need|order|buy|add|include|offer)\s+(?:the |any |a |an |our )*([a-z][a-z' -]*)")]
+_FREE = re.compile(r"\b([a-z]+)[ -]free\b")
+_GONE = re.compile(r"\b([a-z]+) (?:is|are) out\b")
+
+
+def _ruled_out(low):
+    """The things a sentence says no to: "no weekly digest" gives "digest"."""
+    out = {_stem(w) for p in (_FREE, _GONE) for w in p.findall(low)}
+    for p in _OUT:
+        for phrase in p.findall(low):
+            noun = list(itertools.takewhile(lambda w: w not in DULL, phrase.split()))[:3]  # up to the next small word
+            if noun:
+                out.add(_stem(noun[-1]))
+    return out - {_stem(w) for w in DULL}
+
+
+RULED = "One rules out what the other uses."
+CHANGE = re.compile(r"\b(instead|switch(?:ing)?|back to|actually|no longer|not any ?more|scrap|chang(?:e|ed|ing)|rather|make it|too (?:many|much|big|small|long|short)|cut(?:ting)? (?:it|them|that)|replac(?:e|ed|ing)|says? no|after all)\b", re.I)
+
+
+def _revises(old, new):
+    """Does a later message drop the earlier decision by naming it and changing course? "The IT person says no to WordPress. Let's switch to Google Sites." """
+    said = f"{new.get('before') or ''} {new['quote']}"
+    if new["unsure"] or old["unsure"] or new["by"] != "user" or new["kind"] == "fact" or not CHANGE.search(said):
+        return 0
+    words = lambda t: {_stem(NUM_WORDS.get(w, w)) for w in re.findall(r"\d+|[a-z][a-z'-]*", t.lower()) if w not in DULL or w in NUM_WORDS}
+    left = words(old["text"]) & words(new["before"])
+    left |= {w for w in words(old["text"]) & words(new["quote"]) if re.search(rf"\b(?:{'|'.join([w, *(k for k, v in NUM_WORDS.items() if v == w)])})\w* (?:is|are|was|were) (?:too|not|no longer)\b"
+                                                                           rf"|\b(?:no to|not|instead of|rather than|than|from|against|drop|scrap|skip|cancel) (?:the |a |any )?{w}", new["quote"].lower())}
+    return len(left)
 
 
 NICE = {"sqlite": "SQLite", "postgresql": "PostgreSQL", "mysql": "MySQL", "mongodb": "MongoDB"}
@@ -308,7 +367,7 @@ def _relate(ta, tb):
     """Offline comparison of two claims -> (relation, reason, a_value, b_value) or None.
 
     shortcut: word overlap, numbers and known either/or choices only. It misses clashes
-    phrased in unrelated words; the Haiku cross-check covers those.
+    phrased in unrelated words; a model reader covers those.
     """
     a, b = (dict(zip(("text", "kind", "about", "value"), t)) for t in (ta, tb))
     if "question" in (a["kind"], b["kind"]):
@@ -327,6 +386,11 @@ def _relate(ta, tb):
                 if x == y:
                     vx, vy = ((f"No {vx}", vy) if a["kind"] == "rejected" else (vx, f"No {vy}"))
                 return "contradicts", f"The chats settle on a different {cat}.", vx, vy
+        for x, y, flip in ((fa, fb, False), (fb, fa, True)):
+            hit = sorted(w for w in x["out"] & y["tokens"] - y["out"] if len(w) > 2)
+            if hit and a["kind"] != "fact" and b["kind"] != "fact":
+                name = next((w for w in re.findall(r"[A-Za-z][A-Za-z'-]*", (tb if not flip else ta)[0]) if _stem(w.lower()) == hit[0]), hit[0]).lower()
+                return ("contradicts", RULED, name.capitalize(), f"No {name}") if flip else ("contradicts", RULED, f"No {name}", name.capitalize())
     for unit in fa["nums"].keys() & fb["nums"].keys():
         x, y = fa["nums"][unit], fb["nums"][unit]
         if x.isdisjoint(y) and len(shared - {unit}) >= 2 and overlap >= 0.4:
@@ -346,18 +410,19 @@ def _relate(ta, tb):
 
 
 def cross_check(db, a, b):
-    """Ask Haiku for contradictions and matches the offline rules cannot see."""
+    """Ask the model reader for contradictions and matches the offline rules cannot see."""
     ma, mb = memories(db, a), memories(db, b)
     if not ma or not mb:
         raise ValueError("Both chats need at least one memory.")
-    pairs = extract.pair_haiku(ma, mb)
-    for x, y, rel, reason, vx, vy in pairs:
+    found = model.pairs(ma, mb)
+    found = [p for p in found if "question" not in (p[0]["kind"], p[1]["kind"])]  # an open question contradicts nothing
+    for x, y, rel, reason, vx, vy in found:
         db.execute("INSERT OR REPLACE INTO links VALUES(?,?,?,?,?,?)", (x["id"], y["id"], rel, reason, vx, vy))
-    return sum(p[2] == "contradicts" for p in pairs)
+    return sum(p[2] == "contradicts" for p in found)
 
 
 def _linked(links, xs, ys):
-    """A stored Haiku verdict between two sets of memory ids, seen from the first set."""
+    """A stored verdict of a model between two sets of memory ids, seen from the first set."""
     for x in xs if links else ():
         for y in ys:
             if (x, y) in links:
@@ -380,7 +445,7 @@ def head_state(db, context_id):
 
 def _source(m):
     return {"memory": m["id"], "conversation": m["conversation_id"], "title": m["title"], "source": m["source"],
-            "message": m["seq"], "message_id": m["message_id"], "quote": m["quote"], "text": m["text"], "by": m.get("by", "")}
+            "message": m["seq"], "message_id": m["message_id"], "quote": m["quote"], "text": m["text"], "by": m.get("by", "")} | ({"agreed": m["agreed"]} if m.get("agreed") else {})
 
 
 def compare(db, context_id, conversation_ids):
@@ -398,6 +463,7 @@ def compare(db, context_id, conversation_ids):
     for n in nodes:
         f = _features(n["text"])
         n["tokens"], n["size"], n["cats"] = f["tokens"], len(f["tokens"]) or 1, set(f["options"])
+        n["out"] = f["out"]
         n["subject"] = (n.get("about") or "").strip().lower()
         n["quotes"] = {(s["message_id"], s["quote"]) for s in n["sources"]}
 
@@ -416,7 +482,7 @@ def compare(db, context_id, conversation_ids):
             y = nodes[j]
             # No rule in _relate can match below these bounds, so skip the full comparison.
             if (not links and len(x["tokens"] & y["tokens"]) < 0.4 * min(x["size"], y["size"]) and not x["cats"] & y["cats"]
-                    and not (x["subject"] and x["subject"] == y["subject"]) and not x["quotes"] & y["quotes"]):
+                    and not (x["out"] & y["tokens"] or y["out"] & x["tokens"]) and not (x["subject"] and x["subject"] == y["subject"]) and not x["quotes"] & y["quotes"]):
                 continue
             r = rel(nodes[i], nodes[j])
             if r and r[0] == "same":
@@ -456,12 +522,14 @@ def _replay(db, conversation_id):
 
     A later claim retires the earlier one it contradicts; an approved update says exactly what it replaces.
     """
-    held = []
+    held, links = [], _links(db)
     for at, claims in itertools.groupby(_claims(db, conversation_id), key=lambda m: m["at"]):
         changes = []
         for m in claims:
-            gone = [x for x in held if (any(_same_place(x, r) for r in m["replaced"]) if m["via"]
-                                        else x["at"] < at and (relate(x, m) or " ")[0] == "contradicts")]
+            gone = [x for x in held if (any(_same_place(x, r) for r in m["replaced"]) if m["via"] else x["at"] < at and _retires(links, x, m))]
+            if not gone and not m["via"]:  # it can also name the old decision in other words; the closest one is meant
+                best = max((x for x in held if x["at"] < at), key=lambda x: (_revises(x, m), x["at"]), default=None)
+                gone = [best] if best and _revises(best, m) else []
             again = [x for x in held if _plain(x) == _plain(m)]
             if again and not gone:
                 continue  # said before and still standing, so nothing changed
@@ -471,6 +539,15 @@ def _replay(db, conversation_id):
             changes.append(m)
         if changes:
             yield at, changes, held
+
+
+def _retires(links, old, new):
+    """A later claim takes the place of the one it contradicts, but a mere proposal never takes the place of a decision."""
+    if new["unsure"] and not old["unsure"]:
+        return False
+    r = _linked(links, [old["id"]], [new["id"]]) or relate(old, new)
+    # "No folders" ends the folders. Mentioning them later does not undo a "no folders".
+    return bool(r) and r[0] == "contradicts" and not (r[1] == RULED and not r[3].startswith("No "))
 
 
 def _since(db, conversation_id, fork):
@@ -497,20 +574,32 @@ only also instead without within until during between both than too really right
 people person time day days week weeks month months year years hour hours minute minutes percent""".split())
 
 
-def _relies(new, known):
+# A sentence that begins like this follows from what was said just before.
+LEAN = re.compile(r"(?:(?:yes|ok|okay|right|and|fine)\b[,.!]?\s+)*(so|then|since|because|therefore|otherwise|that means|which means|in that case)\b", re.I)
+
+
+def _relies(new, known, leans=()):
     """Which earlier decision a claim leans on: the one that first used a word the other chat has never seen.
 
-    shortcut: shared words only. It cannot see a dependency that is put in different words.
+    A claim that opens with "so", "then" or "since" leans on the decision just before it.
+    shortcut: shared words and openings only. Other wording needs a model, which stores its finds in `leans`.
     """
-    out, first = {}, {}
+    out, first, by, last = {}, {}, {x["id"]: x for x in new}, None
+    add = lambda x, y, word: y is not x and all(r["id"] != y["id"] for r in out.get(x["id"], [])) and out.setdefault(x["id"], []).append({"id": y["id"], "text": y["text"], "word": word})
     for x in new:
+        for a, b in leans:
+            if a == x["id"] and b in by:
+                add(x, by[b], "")
+        open_ = LEAN.match(x["quote"])
+        if open_ and last and x["by"] == "user" and 0 < x["at"] - last["at"] <= 3:
+            add(x, last, open_.group(1))
+        if not x["unsure"]:
+            last = x
         for w in re.findall(r"[A-Za-z][A-Za-z'-]*", x["text"]):
             t = _stem(w.lower())
             if w.lower() in DULL or t in known or w.lower() in NUM_WORDS or len(w) < 2:
                 continue
-            y = first.setdefault(t, x)
-            if y is not x and all(r["id"] != y["id"] for r in out.get(x["id"], [])):
-                out.setdefault(x["id"], []).append({"id": y["id"], "text": y["text"], "word": w})
+            add(x, first.setdefault(t, x), w)
     return out
 
 
@@ -525,6 +614,7 @@ def branches(db, a, b, picks=(), keep=(), settled=()):
     fork = fork_of(*paths)
     if a == b or not fork:
         raise ValueError("These chats do not share any messages, so there is no branch point.")
+    leans = [tuple(r) for r in db.execute("SELECT a, b FROM leans")]
     links, split = _links(db), [_since(db, i, fork) for i in ids]
     held = [{x["id"] for x in split[s][1] if any(x["id"] == y["id"] or _plain(x) == _plain(y) for y in sum(split[1 - s], []))} for s in (0, 1)]
     clashes = []
@@ -547,7 +637,7 @@ def branches(db, a, b, picks=(), keep=(), settled=()):
         mine, theirs, items = sum(split[s], []), sum(split[1 - s], []), []
         new = [x for x in split[1 - s][1] if x["id"] not in held[1 - s]]
         known = {_stem(w) for m in paths[s] for w in re.findall(r"[a-z][a-z'-]*", m["text"].lower())}
-        relies.update(_relies(new, known))
+        relies.update(_relies(new, known, leans))
         for x in new:
             hit = [t for t in mine if not any(_same_place(t, o) for o in theirs)
                    and (t["id"] in x["over"] or (x["id"], t["id"]) in pairs or (t["id"], x["id"]) in pairs
@@ -589,7 +679,7 @@ def _chain(m):
 
 
 def _carry(m):
-    return {k: m[k] for k in ("id", "conversation_id", "title", "source", "seq", "message_id", "quote", "text", "kind", "topic", "about", "value")} | {"by": m.get("by", "")}
+    return {k: m[k] for k in ("id", "conversation_id", "title", "source", "seq", "message_id", "quote", "text", "kind", "topic", "about", "value")} | {"by": m.get("by", "")} | ({"agreed": m["agreed"]} if m.get("agreed") else {})
 
 
 def _note(title, fork, items):
@@ -604,7 +694,9 @@ def _note(title, fork, items):
         if not it["replaces"]:
             out += [f"  - This stands alongside: {flat(r['text'])}" for r in it["could_replace"]]
         if it.get("unsure"):
-            out.append("  - Not decided: " + ("this is still an open question" if it["unsure"] == "question" else "the assistant said this and nobody confirmed it"))
+            out.append("  - Not decided: " + {"question": "this is still an open question", "implied": "this was an answer, not worded as a decision"}.get(it["unsure"], "the assistant said this and nobody confirmed it"))
+        if m.get("agreed"):
+            out.append(f'  - The assistant proposed this and I agreed in message {m["agreed"]["seq"]}: "{flat(m["agreed"]["quote"])}"')
         out += [f"  - This relies on a decision that was left out: {flat(t)}" for t in it.get("missing", [])]
         if m["quote"].replace("**", "") != m["text"]:
             out.append(f'  - Original words: "{flat(m["quote"])}"')
@@ -704,10 +796,10 @@ def _quoted(db, conv, msgs, quote, number, text=None):
     """A claim tied to the exact words of one message."""
     m = msgs[number - 1] if isinstance(number, int) and 1 <= number <= len(msgs) else None
     if m and m["role"] == "update":  # it came from another chat before, so keep the original source
-        old = next((it["memory"] for it in _items(db, m["id"]) if extract.find_quote(quote, it["memory"]["text"]) or extract.find_quote(quote, it["memory"]["quote"])), None)
+        old = next((it["memory"] for it in _items(db, m["id"]) if model.find_quote(quote, it["memory"]["text"]) or model.find_quote(quote, it["memory"]["quote"])), None)
         if old:
             return dict(old, text=text or old["text"])
-    exact = m and m["role"] != "update" and extract.find_quote(quote, m["text"])
+    exact = m and m["role"] != "update" and model.find_quote(quote, m["text"])
     if not exact:
         raise ValueError(f"This quote is not in message {number} of “{conv['title']}”, word for word: “{str(quote)[:120]}”")
     text = text or exact
@@ -926,7 +1018,7 @@ def render(title, state, fmt):
             body.append(f"- {flat(i['text'])} {cite(i['sources'])}")
             body += [f"  - Considered and set aside: {flat(x['text'])} {cite(x['sources'])}" for x in i["set_aside"]]
             body += [f"  - Kept alongside a differing claim: {flat(t)}" for t in i["stands_with"]]
-    src = [f"[{n}] {flat(s['title'])} ({s['source']}), message {s['message']}: \"{flat(s['quote'])}\"" for n, s in refs.values()]
+    src = [f"[{n}] {flat(s['title'])} ({s['source']}), message {s['message']}: \"{flat(s['quote'])}\"" + (f", agreed in message {s['agreed']['seq']}: \"{flat(s['agreed']['quote'])}\"" if s.get("agreed") else "") for n, s in refs.values()]
     if fmt == "short":  # references only; the quotes stay in ContextForge
         src = [f"{flat(t)} ({k}): " + ", ".join(f"[{n}] message {s['message']}" for n, s in refs.values() if (s["title"], s["source"]) == (t, k))
                for t, k in dict.fromkeys((s["title"], s["source"]) for _, s in refs.values())]
@@ -953,4 +1045,4 @@ def overview(db):
     for x in ctxs:
         x["commits"] = [dict(r, sources=json.loads(r["sources"]), state=json.loads(r["state"]))
                         for r in db.execute("SELECT * FROM commits WHERE context_id=? ORDER BY created", (x["id"],))]
-    return {"conversations": convs, "contexts": ctxs, "history": history(db), "haiku": extract.haiku_available()}
+    return {"conversations": convs, "contexts": ctxs, "history": history(db), "reader": model.current()}

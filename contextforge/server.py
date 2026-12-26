@@ -3,6 +3,7 @@ import argparse
 import json
 import mimetypes
 import pathlib
+import signal
 import sys
 import tempfile
 import traceback
@@ -203,6 +204,7 @@ def main():
     p.add_argument("--no-open", action="store_true", help="with demo: do not open the browser")
     a = p.parse_args()
     if a.do == "demo":
+        signal.signal(signal.SIGTERM, lambda *_: sys.exit())  # so the temporary folder goes away however the demo is ended
         with tempfile.TemporaryDirectory(prefix="contextforge-demo-") as d:
             db = core.connect(str(pathlib.Path(d) / "demo.db"))
             with db:
@@ -227,7 +229,10 @@ def main():
 
 def run(db_path, port, page=None):
     Handler.db_path = db_path
-    core.connect(db_path).close()
+    db = core.connect(db_path)
+    with db:
+        core.upgrade(db)
+    db.close()
     try:
         srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     except OSError:

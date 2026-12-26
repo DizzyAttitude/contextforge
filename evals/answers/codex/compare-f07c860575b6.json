@@ -1,0 +1,44 @@
+{
+ "pairs": [
+  {
+   "a": 1,
+   "b": 1,
+   "relation": "same",
+   "reason": "Both describe a planned night walk to see fireflies.",
+   "a_value": "firefly night walk",
+   "b_value": "firefly night walk"
+  },
+  {
+   "a": 1,
+   "b": 2,
+   "relation": "same",
+   "reason": "Both place the walk near the lake.",
+   "a_value": "near the lake",
+   "b_value": "near the lake"
+  },
+  {
+   "a": 2,
+   "b": 3,
+   "relation": "same",
+   "reason": "Both identify the weeks just before the monsoon as best for seeing fireflies.",
+   "a_value": "just before the monsoon",
+   "b_value": "just before the monsoon"
+  },
+  {
+   "a": 3,
+   "b": 4,
+   "relation": "same",
+   "reason": "Both specify twelve people per group.",
+   "a_value": "twelve people",
+   "b_value": "twelve people"
+  },
+  {
+   "a": 4,
+   "b": 5,
+   "relation": "same",
+   "reason": "Both recommend two guides per group for safety.",
+   "a_value": "two guides",
+   "b_value": "two guides"
+  }
+ ]
+}

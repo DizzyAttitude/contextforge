@@ -9,6 +9,7 @@ const ROOT = path.resolve(import.meta.dirname, "../.."), PORT = 4197, URL_ = `ht
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "contextforge-chrome-"));
 const app = spawn("python3", ["-m", "contextforge", "demo", "--no-open", "--port", PORT], { cwd: ROOT, stdio: "inherit" });
 const chrome = spawn(process.env.CHROME ?? "google-chrome", ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${dir}`, "--no-first-run", "--no-sandbox", "--window-size=1440,900", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+chrome.on("error", (e) => console.log("Chrome did not start. Set CHROME to its name or path.", e.message)); // the journey then gives up and cleans up
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const until = async (what, f) => { for (let i = 0; i < 100; i++) { try { const v = await f(); if (v) return v; } catch {} await sleep(100); } throw new Error("Gave up waiting for " + what); };
 let failed = false;

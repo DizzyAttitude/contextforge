@@ -1,0 +1,76 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Flatmates",
+   "text": "Four people share the flat.",
+   "message": 1,
+   "quote": "Four people.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "flatmates",
+   "value": "four people",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Quiet hours",
+   "text": "Everyone must keep quiet after 11 p.m.",
+   "message": 1,
+   "quote": "Quiet after 11 at night.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "quiet hours",
+   "value": "after 11 p.m.",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Guests",
+   "text": "Guests are allowed in the flat.",
+   "message": 3,
+   "quote": "Guests are fine.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "guests",
+   "value": "allowed",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Guests",
+   "text": "Flatmates must ask in the group chat before having an overnight guest.",
+   "message": 5,
+   "quote": "Ask in the group chat before somebody stays over.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "overnight guests",
+   "value": "ask in group chat",
+   "replaces": [],
+   "relies_on": [
+    3
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Cleaning",
+   "text": "The flatmates clean on Sundays.",
+   "message": 7,
+   "quote": "We clean on Sundays.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "cleaning day",
+   "value": "Sundays",
+   "replaces": [],
+   "relies_on": []
+  }
+ ]
+}

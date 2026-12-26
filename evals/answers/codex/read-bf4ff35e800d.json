@@ -1,0 +1,193 @@
+{
+ "claims": [
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Concert attire",
+   "text": "The choir needs a uniform look for the concert.",
+   "message": 1,
+   "quote": "Our choir needs one look for the concert.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "concert attire",
+   "value": "uniform look",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Concert attire",
+   "text": "Everyone will wear black shirts.",
+   "message": 1,
+   "quote": "Black shirts for everyone.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "shirt color",
+   "value": "black",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Concert attire",
+   "text": "Most people own a black shirt.",
+   "message": 2,
+   "quote": "most people own one.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "black shirt ownership",
+   "value": "most people",
+   "replaces": [],
+   "relies_on": [
+    2
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Song folders",
+   "text": "The user is ordering forty song folders from the print shop.",
+   "message": 3,
+   "quote": "I'm ordering forty song folders from the print shop.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "folder order",
+   "value": "forty printed folders",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "question",
+   "status": "open",
+   "topic": "Song folders",
+   "text": "Do the song folders need the choir's logo?",
+   "message": 4,
+   "quote": "Do the folders need the choir's logo?",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "folder logo",
+   "value": "undecided",
+   "replaces": [],
+   "relies_on": [
+    4
+   ]
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Song folders",
+   "text": "The choir will scrap the song folders.",
+   "message": 5,
+   "quote": "Scrap the folders",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "folder order",
+   "value": "scrapped",
+   "replaces": [
+    4,
+    5
+   ],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Reading music",
+   "text": "Everyone now reads from a tablet.",
+   "message": 5,
+   "quote": "everybody reads from a tablet now.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "reading music",
+   "value": "tablets",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "proposed",
+   "topic": "Reading music",
+   "text": "The choir should test the tablets under the stage light.",
+   "message": 6,
+   "quote": "Then test the tablets under the stage light.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "tablet testing",
+   "value": "under stage light",
+   "replaces": [],
+   "relies_on": [
+    7
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Concert attire",
+   "text": "Half the altos hate black.",
+   "message": 7,
+   "quote": "Half the altos hate black.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "alto color preferences",
+   "value": "half hate black",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Concert attire",
+   "text": "The choir will wear dark blue shirts.",
+   "message": 7,
+   "quote": "We're doing dark blue.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "shirt color",
+   "value": "dark blue",
+   "replaces": [
+    2
+   ],
+   "relies_on": [
+    1,
+    9
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Concert attire",
+   "text": "The choir confirms dark blue shirts for the concert.",
+   "message": 8,
+   "quote": "So dark blue shirts",
+   "agreed_message": 9,
+   "agreed_quote": "Yes.",
+   "about": "shirt color",
+   "value": "dark blue",
+   "replaces": [],
+   "relies_on": [
+    10
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Reading music",
+   "text": "The choir will use tablets instead of song folders.",
+   "message": 8,
+   "quote": "tablets instead of folders.",
+   "agreed_message": 9,
+   "agreed_quote": "Yes.",
+   "about": "reading music",
+   "value": "tablets instead of folders",
+   "replaces": [],
+   "relies_on": [
+    6,
+    7
+   ]
+  }
+ ]
+}

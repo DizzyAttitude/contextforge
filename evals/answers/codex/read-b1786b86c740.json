@@ -1,0 +1,239 @@
+{
+ "claims": [
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Play venue",
+   "text": "The play will be staged in the college courtyard.",
+   "message": 1,
+   "quote": "We are staging a play in the college courtyard in November.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "play venue",
+   "value": "college courtyard",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Performance date",
+   "text": "The play will be staged in November.",
+   "message": 1,
+   "quote": "We are staging a play in the college courtyard in November.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "performance month",
+   "value": "November",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Sound planning",
+   "text": "Outdoor sound needs priority in planning.",
+   "message": 2,
+   "quote": "Outdoors, sound and light need the most planning.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "sound planning",
+   "value": "high priority",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Lighting planning",
+   "text": "Outdoor lighting needs priority in planning.",
+   "message": 2,
+   "quote": "Outdoors, sound and light need the most planning.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "lighting planning",
+   "value": "high priority",
+   "replaces": [],
+   "relies_on": [
+    1
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "decided",
+   "topic": "Performance time",
+   "text": "The performance starts at 7 in the evening.",
+   "message": 3,
+   "quote": "We perform at 7 in the evening.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "performance time",
+   "value": "7 pm",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Lighting",
+   "text": "It will be dark by the time of the performance.",
+   "message": 4,
+   "quote": "It will be dark by then",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "daylight",
+   "value": "dark by performance",
+   "replaces": [],
+   "relies_on": [
+    2,
+    5
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "proposed",
+   "topic": "Lighting",
+   "text": "The play needs stage lights.",
+   "message": 4,
+   "quote": "so you need stage lights.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "stage lights",
+   "value": "required",
+   "replaces": [],
+   "relies_on": [
+    1,
+    6
+   ]
+  },
+  {
+   "kind": "rejected",
+   "status": "decided",
+   "topic": "Sound",
+   "text": "The production will drop microphones.",
+   "message": 5,
+   "quote": "We're dropping the microphones",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "microphones",
+   "value": "dropped",
+   "replaces": [],
+   "relies_on": []
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Sound",
+   "text": "The actors will speak louder.",
+   "message": 5,
+   "quote": "the actors will simply speak louder.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "actor voice",
+   "value": "speak louder",
+   "replaces": [],
+   "relies_on": [
+    8
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Audience seating",
+   "text": "The audience must sit close to the stage.",
+   "message": 6,
+   "quote": "Then the audience has to sit close to the stage.",
+   "agreed_message": 7,
+   "agreed_quote": "Yes, so only eighty seats.",
+   "about": "seating distance",
+   "value": "close to stage",
+   "replaces": [],
+   "relies_on": [
+    8,
+    9
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Audience seating",
+   "text": "Seating will be limited to eighty seats.",
+   "message": 7,
+   "quote": "Yes, so only eighty seats.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "seating capacity",
+   "value": "80 seats",
+   "replaces": [],
+   "relies_on": [
+    10
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Ticket income",
+   "text": "Ticket income is estimated to fall to about 16,000 rupees.",
+   "message": 8,
+   "quote": "Ticket income then falls to about 16,000 rupees.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "ticket income",
+   "value": "about 16,000 rupees",
+   "replaces": [],
+   "relies_on": [
+    11
+   ]
+  },
+  {
+   "kind": "decision",
+   "status": "decided",
+   "topic": "Costumes",
+   "text": "The costumes must come from the drama club's cupboard.",
+   "message": 9,
+   "quote": "Then the costumes have to come from the drama club's cupboard",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "costume source",
+   "value": "drama club's cupboard",
+   "replaces": [],
+   "relies_on": [
+    12
+   ]
+  },
+  {
+   "kind": "constraint",
+   "status": "decided",
+   "topic": "Costumes",
+   "text": "There is no money for new costumes.",
+   "message": 9,
+   "quote": "there's no money for new ones.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "new costume budget",
+   "value": "no money",
+   "replaces": [],
+   "relies_on": [
+    12
+   ]
+  },
+  {
+   "kind": "fact",
+   "status": "proposed",
+   "topic": "Costumes",
+   "text": "The drama club has plenty of costumes from last year's production.",
+   "message": 10,
+   "quote": "They have plenty from last year's production.",
+   "agreed_message": 0,
+   "agreed_quote": "",
+   "about": "costume availability",
+   "value": "plenty from last year",
+   "replaces": [],
+   "relies_on": [
+    13
+   ]
+  }
+ ]
+}

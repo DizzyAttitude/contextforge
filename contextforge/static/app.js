@@ -149,7 +149,7 @@ async function openChat(id, msg, quote) {
   const { messages } = await api("conversation?id=" + encodeURIComponent(id));
   if (msg && !messages.some((m) => m.id === msg)) toast("That message is not in this chat any more. The quote was kept.");
   open(c.title, messages.map((m, i) => `<article class="msg ${m.role}" id="m${m.id}"><div><span>${m.seq}. ${said(c, m)}</span>${m.role === "update" && i === messages.length - 1 ? `<button class="text" data-act="undo-bring" data-id="${id}" data-msg="${m.id}">Undo this update</button>` : ""}<button class="text" data-act="open-branch" data-id="${id}" data-msg="${m.id}" data-seq="${m.seq}">Branch from here</button></div><p>${m.id === msg ? marked(m.text, quote) : esc(m.text)}</p></article>`).join(""),
-    `<button class="text" data-act="open-delete" data-id="${id}">Delete chat</button><button class="text" data-act="open-organise" data-id="${id}">Rename or move</button>${S.data.haiku ? `<button class="text" data-act="ask-haiku" data-id="${id}">Summarise with Haiku</button>` : ""}${c.session ? "" : `<button class="line" data-act="open-message" data-id="${id}">Add a message</button>`}`, inkFor(id));
+    `<button class="text" data-act="open-delete" data-id="${id}">Delete chat</button><button class="text" data-act="open-organise" data-id="${id}">Rename or move</button>${S.data.reader ? `<button class="text" data-act="ask-model" data-id="${id}">Read with ${esc(S.data.reader.name)}</button>` : ""}${c.session ? "" : `<button class="line" data-act="open-message" data-id="${id}">Add a message</button>`}`, inkFor(id));
   const el = msg && document.getElementById("m" + msg);
   if (el) el.scrollIntoView({ block: "center" }); else $(".body", dialog).scrollTop = 0;
 }
@@ -174,7 +174,7 @@ async function showHandoff(id, format = "markdown") {
     copyFoot(text, format, format === "project" ? conv(id).project ?? "project" : conv(id).title), inkFor(id));
 }
 
-const haikuNote = "This sends the text to Anthropic through Claude Code on this computer and counts towards your Claude usage. The offline reader sends nothing.";
+const readerNote = () => `<p class="summary">${esc(S.data.reader.note)} The offline reader sends nothing.</p>`;
 
 /* ---------- sessions from Claude Code and Codex ---------- */
 function sessionList(find = "") {
@@ -301,19 +301,19 @@ const acts = {
   "open-message": (d) => open("Add a message", ...form("message", `<p class="summary">Continue in Claude or ChatGPT, then paste the new messages here.</p><label class="field"><span>Written by</span><select name="role"><option value="user">You</option><option value="assistant">The AI</option></select></label><label class="field"><span>Message</span><textarea name="text" required></textarea></label>`, "Add message", `data-id="${d.id}"`)),
   "open-delete": (d) => open("Delete this chat?", `<p>“${esc(conv(d.id).title)}” is removed for good. Quotes already merged or brought to another chat stay there.</p>`, `<button class="line" data-act="close">Keep it</button><button class="fill" data-act="delete" data-id="${d.id}">Delete chat</button>`),
   delete: async (d) => { await api("delete", { conversation: d.id }); dialog.close(); await load(); toast("Chat deleted."); },
-  "ask-haiku": (d) => open("Summarise with Haiku", `<p>Haiku reads “${esc(conv(d.id).title)}” and replaces its summary, topics and decisions. Any decision whose quote is not word for word in the chat is thrown away.</p><p class="summary">${haikuNote}</p>`, `<button class="line" data-act="close">Cancel</button><button class="fill" data-act="haiku" data-id="${d.id}">Send to Haiku</button>`),
-  haiku: async (d, b) => {
-    b.disabled = true; b.textContent = "Haiku is reading";
-    const r = await api("read", { conversation: d.id, reader: "haiku" });
+  "ask-model": (d) => { const n = esc(S.data.reader.name); open(`Read with ${n}`, `<p>${n} reads “${esc(conv(d.id).title)}” and replaces its decisions and summary. A decision is dropped if its quote is not word for word in the chat, and stays marked if you never agreed to it.</p>${readerNote()}`, `<button class="line" data-act="close">Cancel</button><button class="fill" data-act="model" data-id="${d.id}">Send to ${n}</button>`); },
+  model: async (d, b) => {
+    b.disabled = true; b.textContent = `${S.data.reader.name} is reading`;
+    const r = await api("read", { conversation: d.id, reader: "model" });
     dialog.close(); await load();
     toast(r.dropped ? `Done. ${plural(r.dropped, "decision")} dropped for lacking an exact quote.` : "Done. Every decision has an exact quote.");
   },
-  "ask-cross": () => open("Look for more contradictions", `<p>Haiku compares the decisions of both chats and flags clashes the offline rules cannot see. You still settle each one.</p><p class="summary">${haikuNote}</p>`, `<button class="line" data-act="close">Cancel</button><button class="fill" data-act="cross">Send to Haiku</button>`),
+  "ask-cross": () => { const n = esc(S.data.reader.name); open("Look for more contradictions", `<p>${n} compares the decisions of both chats and flags clashes the offline rules cannot see. You still settle each one.</p>${readerNote()}`, `<button class="line" data-act="close">Cancel</button><button class="fill" data-act="cross">Send to ${n}</button>`); },
   cross: async (d, b) => {
-    b.disabled = true; b.textContent = "Haiku is comparing";
+    b.disabled = true; b.textContent = `${S.data.reader.name} is comparing`;
     const r = await api("crosscheck", { a: S.pair[0], b: S.pair[1] });
     dialog.close(); await refresh();
-    toast(`Haiku flagged ${plural(r.found, "contradiction")}. ${S.diff ? "New ones appear under Decided differently." : "They appear when you tick either side."}`);
+    toast(`${S.data.reader.name} flagged ${plural(r.found, "contradiction")}. ${S.diff ? "New ones appear under Decided differently." : "They appear when you tick either side."}`);
   },
   apart: async () => { S.apart = !S.apart; reset(); await refresh(); },
   "preview-bring": async () => {
@@ -443,7 +443,7 @@ document.addEventListener("change", (e) => {
   if (t.name === "session") return void S.wanted[t.checked ? "add" : "delete"](t.value);
   if (t.id === "handoff") return guard(() => showHandoff(t.value, d.format));
   if (d.mem) pick(d.mem, t.checked);
-  else if (d.topic !== undefined) for (const m of conv(S.pair[d.side]).memories) { if (m.topic === d.topic && !S.prev.inside.includes(m.id) && (!t.checked || m.unsure !== "ai")) pick(m.id, t.checked); } // what nobody confirmed is ticked by hand
+  else if (d.topic !== undefined) for (const m of conv(S.pair[d.side]).memories) { if (m.topic === d.topic && !S.prev.inside.includes(m.id) && (!t.checked || !["ai", "implied"].includes(m.unsure))) pick(m.id, t.checked); } // what nobody confirmed is ticked by hand
   else if (d.side !== undefined) { S.pair[d.side] = t.value; S.chat = S.pair[0]; S.project = conv(t.value).project; reset(); return guard(load); }
   else if (t.id === "chat") { S.chat = t.value; S.asked = []; }
   else if (t.id === "ctx") { S.ctx = t.value; S.choices = {}; }
