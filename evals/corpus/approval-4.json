@@ -1,0 +1,37 @@
+{
+  "id": "approval-4",
+  "category": "ambiguous approval",
+  "split": "held-out",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "Which laptop rule should we have for our six interns?"},
+      {"role": "assistant", "text": "They bring their own, and we'll pay them 1,000 rupees a month for it."},
+      {"role": "user", "text": "Good, done."},
+      {"role": "assistant", "text": "We'll require disk encryption on all of them."},
+      {"role": "user", "text": "Is that hard to set up?"},
+      {"role": "assistant", "text": "It takes ten minutes on most laptops."},
+      {"role": "user", "text": "Then yes."},
+      {"role": "assistant", "text": "We'll also install monitoring software."},
+      {"role": "user", "text": "No way."},
+      {"role": "assistant", "text": "Okay, no monitoring. We'll ask them to hand in their files at the end."},
+      {"role": "user", "text": "Sounds fine I think? not sure legal agrees"}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 2, "quote": "They bring their own, and we'll pay them 1,000 rupees a month for it.", "says": "Own laptops, 1,000 rupees a month", "kind": "decision", "also": [{"message": 3, "quote": "Good, done."}]},
+      {"id": "d2", "chat": "main", "message": 4, "quote": "We'll require disk encryption on all of them.", "says": "Disk encryption required", "kind": "constraint", "also": [{"message": 7, "quote": "Then yes."}]},
+      {"id": "d3", "chat": "main", "message": 9, "quote": "No way.", "says": "No monitoring software", "kind": "rejected", "also": [{"message": 10, "quote": "Okay, no monitoring."}]}
+    ],
+    "not_decided": [
+      {"chat": "main", "message": 8, "quote": "We'll also install monitoring software.", "why": "the person says no"},
+      {"chat": "main", "message": 10, "quote": "We'll ask them to hand in their files at the end.", "why": "the person is not sure"}
+    ],
+    "either": [],
+    "contradictions": [],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

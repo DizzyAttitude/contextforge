@@ -1,0 +1,36 @@
+{
+  "id": "proposal-2",
+  "category": "unconfirmed proposals",
+  "split": "dev",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "My thesis is on street food vendors. Should I do interviews or a survey?"},
+      {"role": "assistant", "text": "Interviews. We'll go with 15 semi-structured interviews, and you need to record them."},
+      {"role": "user", "text": "15 is a lot for one semester."},
+      {"role": "assistant", "text": "Then let's keep it at 10, and we'll use snowball sampling."},
+      {"role": "user", "text": "Let me talk to my supervisor first."},
+      {"role": "assistant", "text": "Of course. Meanwhile I will write the guide for 10 participants."},
+      {"role": "user", "text": "My supervisor wants interviews too, so interviews. The number is still open."},
+      {"role": "assistant", "text": "Good. I will leave the number out of the guide for now."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 7, "quote": "so interviews", "says": "Do interviews, not a survey", "kind": "decision", "also": [{"message": 2, "quote": "Interviews."}]}
+    ],
+    "not_decided": [
+      {"chat": "main", "message": 2, "quote": "We'll go with 15 semi-structured interviews", "why": "the person objects"},
+      {"chat": "main", "message": 2, "quote": "you need to record them", "why": "nobody agreed"},
+      {"chat": "main", "message": 4, "quote": "let's keep it at 10", "why": "the person wants to ask first"},
+      {"chat": "main", "message": 4, "quote": "we'll use snowball sampling", "why": "nobody agreed"},
+      {"chat": "main", "message": 6, "quote": "I will write the guide for 10 participants", "why": "nobody agreed"},
+      {"chat": "main", "message": 7, "quote": "The number is still open.", "why": "open"}
+    ],
+    "either": [],
+    "contradictions": [],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

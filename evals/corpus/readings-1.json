@@ -1,0 +1,39 @@
+{
+  "id": "readings-1",
+  "category": "several valid readings",
+  "split": "dev",
+  "fork": 4,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "Let's write down the rules for our shared flat. Four people. Quiet after 11 at night."},
+      {"role": "assistant", "text": "Good start. What about guests?"},
+      {"role": "user", "text": "Guests are fine."},
+      {"role": "assistant", "text": "Overnight guests too, or only visits?"},
+      {"role": "user", "text": "Ask in the group chat before somebody stays over."},
+      {"role": "assistant", "text": "And cleaning?"},
+      {"role": "user", "text": "We clean on Sundays."}
+    ],
+    "side": [
+      {"role": "user", "text": "Nobody needs permission for guests."},
+      {"role": "assistant", "text": "And the kitchen?"},
+      {"role": "user", "text": "Whoever cooks doesn't clean."},
+      {"role": "assistant", "text": "Fair. The others can take turns."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 1, "quote": "Quiet after 11 at night.", "says": "Quiet after 11 pm", "kind": "constraint"},
+      {"id": "d2", "chat": "main", "message": 3, "quote": "Guests are fine.", "says": "Guests are allowed", "kind": "decision"},
+      {"id": "d3", "chat": "main", "message": 5, "quote": "Ask in the group chat before somebody stays over.", "says": "Ask before overnight guests", "kind": "constraint"},
+      {"id": "d4", "chat": "main", "message": 7, "quote": "We clean on Sundays.", "says": "Clean on Sundays", "kind": "decision"},
+      {"id": "d5", "chat": "side", "message": 5, "quote": "Nobody needs permission for guests.", "says": "No permission needed for guests", "kind": "decision"},
+      {"id": "d6", "chat": "side", "message": 7, "quote": "Whoever cooks doesn't clean.", "says": "The cook does not clean", "kind": "decision"}
+    ],
+    "not_decided": [],
+    "either": [],
+    "contradictions": [],
+    "either_contradictions": [["d3", "d5"], ["d2", "d3"], ["d4", "d6"]],
+    "depends": [],
+    "either_depends": []
+  }
+}

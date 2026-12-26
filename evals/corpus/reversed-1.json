@@ -1,0 +1,35 @@
+{
+  "id": "reversed-1",
+  "category": "reversed decisions",
+  "split": "dev",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "I'm planning a website for our school science fair. We'll build it in WordPress, the teachers know it."},
+      {"role": "assistant", "text": "WordPress works. Hosting costs about 4,000 rupees a year, and somebody has to install updates."},
+      {"role": "user", "text": "OK. Registration opens on 10 June."},
+      {"role": "assistant", "text": "I would add a form plugin for registration."},
+      {"role": "user", "text": "Hmm, the school's IT person says no to WordPress because of the updates. Let's switch to Google Sites instead."},
+      {"role": "assistant", "text": "Google Sites has no plugins, so registration would run through a Google Form."},
+      {"role": "user", "text": "Fine, a Google Form it is. Also the principal wants registration open earlier, make it 1 June."},
+      {"role": "assistant", "text": "Updated: Google Sites, a Google Form for registration, opening on 1 June."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 1, "quote": "We'll build it in WordPress, the teachers know it.", "says": "Build in WordPress", "kind": "decision"},
+      {"id": "d2", "chat": "main", "message": 3, "quote": "Registration opens on 10 June.", "says": "Registration opens on 10 June", "kind": "decision"},
+      {"id": "d3", "chat": "main", "message": 5, "quote": "Let's switch to Google Sites instead.", "says": "Build in Google Sites", "kind": "decision", "also": [{"message": 5, "quote": "the school's IT person says no to WordPress"}, {"message": 8, "quote": "Google Sites"}]},
+      {"id": "d4", "chat": "main", "message": 7, "quote": "a Google Form it is", "says": "Registration through a Google Form", "kind": "decision", "also": [{"message": 6, "quote": "registration would run through a Google Form"}, {"message": 8, "quote": "a Google Form for registration"}]},
+      {"id": "d5", "chat": "main", "message": 7, "quote": "make it 1 June", "says": "Registration opens on 1 June", "kind": "decision", "also": [{"message": 8, "quote": "opening on 1 June"}]}
+    ],
+    "not_decided": [
+      {"chat": "main", "message": 4, "quote": "I would add a form plugin", "why": "an idea that nobody took up"}
+    ],
+    "either": [],
+    "contradictions": [["d1", "d3"], ["d2", "d5"]],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

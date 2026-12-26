@@ -1,0 +1,35 @@
+{
+  "id": "approval-2",
+  "category": "ambiguous approval",
+  "split": "dev",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "We are translating our clinic leaflet into Tamil."},
+      {"role": "assistant", "text": "We'll use a professional translator for the medical parts and volunteers for the rest."},
+      {"role": "user", "text": "Sure, if the budget allows it."},
+      {"role": "assistant", "text": "We'll print 500 copies on recycled paper."},
+      {"role": "user", "text": "Yes to 500. The paper I don't care about."},
+      {"role": "assistant", "text": "We'll leave out the dosage table, because it changes too often."},
+      {"role": "user", "text": "Right, that's the part the doctors keep asking for."},
+      {"role": "assistant", "text": "Then we'll keep it and add a date next to it."},
+      {"role": "user", "text": "👍"}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 5, "quote": "Yes to 500.", "says": "Print 500 copies", "kind": "decision", "also": [{"message": 4, "quote": "We'll print 500 copies on recycled paper."}]},
+      {"id": "d2", "chat": "main", "message": 8, "quote": "Then we'll keep it and add a date next to it.", "says": "Keep the dosage table, with a date", "kind": "decision", "also": [{"message": 9, "quote": "👍"}]}
+    ],
+    "not_decided": [
+      {"chat": "main", "message": 2, "quote": "We'll use a professional translator for the medical parts", "why": "agreed only on a condition"},
+      {"chat": "main", "message": 3, "quote": "Sure, if the budget allows it.", "why": "a condition"},
+      {"chat": "main", "message": 6, "quote": "We'll leave out the dosage table", "why": "“Right” is followed by an objection"}
+    ],
+    "either": [],
+    "contradictions": [],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

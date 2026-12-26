@@ -1,0 +1,33 @@
+{
+  "id": "contradictory-3",
+  "category": "contradictory requirements",
+  "split": "held-out",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "I need a job ad for a part-time cook at our school canteen. The ad must fit on one page."},
+      {"role": "assistant", "text": "Then it should name the hours, the pay and how to apply."},
+      {"role": "user", "text": "It has to list all duties, the full menu and the complete safety rules."},
+      {"role": "assistant", "text": "That is about three pages of text."},
+      {"role": "user", "text": "Applicants need no experience."},
+      {"role": "assistant", "text": "So anyone can apply."},
+      {"role": "user", "text": "And they must have run a kitchen for at least two years."},
+      {"role": "assistant", "text": "That conflicts with what you said about experience."},
+      {"role": "user", "text": "Right, I'll check with the principal."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 1, "quote": "The ad must fit on one page.", "says": "One page", "kind": "constraint"},
+      {"id": "d2", "chat": "main", "message": 3, "quote": "It has to list all duties, the full menu and the complete safety rules.", "says": "List everything", "kind": "constraint"},
+      {"id": "d3", "chat": "main", "message": 5, "quote": "Applicants need no experience.", "says": "No experience needed", "kind": "constraint"},
+      {"id": "d4", "chat": "main", "message": 7, "quote": "they must have run a kitchen for at least two years", "says": "Two years of experience", "kind": "constraint"}
+    ],
+    "not_decided": [],
+    "either": [],
+    "contradictions": [["d1", "d2"], ["d3", "d4"]],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

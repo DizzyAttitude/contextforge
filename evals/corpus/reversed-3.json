@@ -1,0 +1,36 @@
+{
+  "id": "reversed-3",
+  "category": "reversed decisions",
+  "split": "held-out",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "I'm training for a half marathon in January. Four runs a week."},
+      {"role": "assistant", "text": "That is a solid base. Keep one long run, one tempo run and two easy ones."},
+      {"role": "user", "text": "The long run is on Saturday."},
+      {"role": "assistant", "text": "Then Friday should be a rest day."},
+      {"role": "user", "text": "My physio looked at my shin. He says three runs, so three it is."},
+      {"role": "assistant", "text": "Then I would drop the tempo run."},
+      {"role": "user", "text": "No, I'd rather lose one of the easy ones. And my sister moved her classes, so the long run goes to Sunday."},
+      {"role": "assistant", "text": "Noted: three runs, with the long one on Sunday."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 1, "quote": "Four runs a week.", "says": "Four runs a week", "kind": "decision"},
+      {"id": "d2", "chat": "main", "message": 3, "quote": "The long run is on Saturday.", "says": "Long run on Saturday", "kind": "decision"},
+      {"id": "d3", "chat": "main", "message": 5, "quote": "so three it is", "says": "Three runs a week", "kind": "decision", "also": [{"message": 5, "quote": "He says three runs"}, {"message": 8, "quote": "three runs"}]},
+      {"id": "d4", "chat": "main", "message": 7, "quote": "I'd rather lose one of the easy ones", "says": "Drop an easy run", "kind": "decision"},
+      {"id": "d5", "chat": "main", "message": 7, "quote": "the long run goes to Sunday", "says": "Long run on Sunday", "kind": "decision", "also": [{"message": 8, "quote": "with the long one on Sunday"}]}
+    ],
+    "not_decided": [
+      {"chat": "main", "message": 6, "quote": "Then I would drop the tempo run.", "why": "the person says no"},
+      {"chat": "main", "message": 4, "quote": "Friday should be a rest day", "why": "advice without an answer"}
+    ],
+    "either": [],
+    "contradictions": [["d1", "d3"], ["d2", "d5"]],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

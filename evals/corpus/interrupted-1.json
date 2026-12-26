@@ -1,0 +1,36 @@
+{
+  "id": "interrupted-1",
+  "category": "interrupted conversations",
+  "split": "dev",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "Set up the budget sheet for our hackathon. The total is 60,000 rupees."},
+      {"role": "assistant", "text": "I'll split it into venue, food and prizes. Prizes must be at most 20,000 rupees, and food needs to"},
+      {"role": "user", "text": "[Request interrupted by user]"},
+      {"role": "user", "text": "wait. prizes are sponsored, so zero for prizes. food gets 35,000."},
+      {"role": "assistant", "text": "Updated. We'll put the remaining 25,000 into the"},
+      {"role": "user", "text": "sorry, my laptop died. are you there"},
+      {"role": "assistant", "text": "Yes. We stopped at the remaining 25,000 rupees. Should they go to the venue or to travel support?"},
+      {"role": "user", "text": "venue. and we'll keep"}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 1, "quote": "The total is 60,000 rupees.", "says": "Total budget 60,000", "kind": "constraint"},
+      {"id": "d2", "chat": "main", "message": 4, "quote": "zero for prizes", "says": "No budget for prizes", "kind": "decision"},
+      {"id": "d3", "chat": "main", "message": 4, "quote": "food gets 35,000.", "says": "35,000 for food", "kind": "decision"},
+      {"id": "d4", "chat": "main", "message": 8, "quote": "venue.", "says": "The remaining 25,000 goes to the venue", "kind": "decision"}
+    ],
+    "not_decided": [
+      {"chat": "main", "message": 2, "quote": "Prizes must be at most 20,000 rupees, and food needs to", "why": "the assistant's words, cut off and then overruled"},
+      {"chat": "main", "message": 5, "quote": "We'll put the remaining 25,000 into the", "why": "cut off"},
+      {"chat": "main", "message": 8, "quote": "and we'll keep", "why": "cut off"}
+    ],
+    "either": [],
+    "contradictions": [],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

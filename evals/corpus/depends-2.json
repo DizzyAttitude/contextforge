@@ -1,0 +1,41 @@
+{
+  "id": "depends-2",
+  "category": "dependencies in other words",
+  "split": "dev",
+  "fork": 4,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "We are staging a play in the college courtyard in November."},
+      {"role": "assistant", "text": "Outdoors, sound and light need the most planning."},
+      {"role": "user", "text": "We perform at 7 in the evening."},
+      {"role": "assistant", "text": "It will be dark by then, so you need stage lights."},
+      {"role": "user", "text": "The stage faces the library wall."},
+      {"role": "assistant", "text": "The wall will help to reflect the sound."}
+    ],
+    "side": [
+      {"role": "user", "text": "We're dropping the microphones, the actors will simply speak louder."},
+      {"role": "assistant", "text": "Then the audience has to sit close to the stage."},
+      {"role": "user", "text": "Yes, so only eighty seats."},
+      {"role": "assistant", "text": "Ticket income then falls to about 16,000 rupees."},
+      {"role": "user", "text": "Then the costumes have to come from the drama club's cupboard, there's no money for new ones."},
+      {"role": "assistant", "text": "They have plenty from last year's production."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 3, "quote": "We perform at 7 in the evening.", "says": "Perform at 7 pm", "kind": "decision"},
+      {"id": "d2", "chat": "main", "message": 5, "quote": "The stage faces the library wall.", "says": "Stage faces the library wall", "kind": "decision"},
+      {"id": "d3", "chat": "side", "message": 5, "quote": "We're dropping the microphones", "says": "No microphones", "kind": "rejected"},
+      {"id": "d4", "chat": "side", "message": 7, "quote": "only eighty seats", "says": "Eighty seats only", "kind": "constraint"},
+      {"id": "d5", "chat": "side", "message": 9, "quote": "the costumes have to come from the drama club's cupboard", "says": "Costumes from the drama club", "kind": "constraint"}
+    ],
+    "not_decided": [
+      {"chat": "main", "message": 4, "quote": "so you need stage lights", "why": "advice without an answer"}
+    ],
+    "either": [],
+    "contradictions": [],
+    "either_contradictions": [],
+    "depends": [["d4", "d3"], ["d5", "d4"]],
+    "either_depends": []
+  }
+}

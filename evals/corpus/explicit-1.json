@@ -1,0 +1,35 @@
+{
+  "id": "explicit-1",
+  "category": "explicit decisions",
+  "split": "dev",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "I run the newsletter for our cycling club, about 300 readers. I want to stop doing it by hand in email. What are my options?"},
+      {"role": "assistant", "text": "Three common routes are a mailing list service, a blog with a feed, or a shared document. A mailing list service gives you unsubscribe links and delivery reports. Which matters more to you, looks or effort?"},
+      {"role": "user", "text": "Effort. We'll use Buttondown for sending. The newsletter goes out on the first Sunday of every month."},
+      {"role": "assistant", "text": "That keeps it simple. You could also offer a weekly digest for people who want more."},
+      {"role": "user", "text": "No weekly digest. One issue a month is plenty."},
+      {"role": "assistant", "text": "Understood. Do you want photos in it?"},
+      {"role": "user", "text": "At most three photos per issue, because many read it on a phone. And I've decided that route reports get their own section."},
+      {"role": "assistant", "text": "Good. I'll draft a template with a short introduction, a section for route reports and a calendar."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 3, "quote": "We'll use Buttondown for sending.", "says": "Send with Buttondown", "kind": "decision"},
+      {"id": "d2", "chat": "main", "message": 3, "quote": "The newsletter goes out on the first Sunday of every month.", "says": "Send on the first Sunday of each month", "kind": "decision"},
+      {"id": "d3", "chat": "main", "message": 5, "quote": "No weekly digest.", "says": "No weekly digest", "kind": "rejected", "also": [{"message": 5, "quote": "One issue a month is plenty."}]},
+      {"id": "d4", "chat": "main", "message": 7, "quote": "At most three photos per issue", "says": "Three photos per issue at most", "kind": "constraint"},
+      {"id": "d5", "chat": "main", "message": 7, "quote": "route reports get their own section", "says": "Route reports get their own section", "kind": "decision", "also": [{"message": 8, "quote": "a section for route reports"}]}
+    ],
+    "not_decided": [
+      {"chat": "main", "message": 4, "quote": "You could also offer a weekly digest", "why": "an idea of the assistant that the person turns down"}
+    ],
+    "either": [],
+    "contradictions": [],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

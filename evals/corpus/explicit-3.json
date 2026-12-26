@@ -1,0 +1,34 @@
+{
+  "id": "explicit-3",
+  "category": "explicit decisions",
+  "split": "held-out",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "We run a small library of board games at the hostel. I want clear rules for lending."},
+      {"role": "assistant", "text": "Typical rules cover the length of a loan, a deposit and damage."},
+      {"role": "user", "text": "A loan lasts four days. We take a deposit of 100 rupees for every game."},
+      {"role": "assistant", "text": "What about missing pieces?"},
+      {"role": "user", "text": "Whoever loses a piece pays for it. I decided against late fees, they only cause arguments."},
+      {"role": "assistant", "text": "Who keeps track of the loans?"},
+      {"role": "user", "text": "Meera keeps the list in a notebook. We are not going to build an app for this."},
+      {"role": "assistant", "text": "Clear. I can turn this into a one-page notice."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 3, "quote": "A loan lasts four days.", "says": "Loans last four days", "kind": "decision"},
+      {"id": "d2", "chat": "main", "message": 3, "quote": "We take a deposit of 100 rupees for every game.", "says": "Deposit of 100 rupees", "kind": "decision"},
+      {"id": "d3", "chat": "main", "message": 5, "quote": "Whoever loses a piece pays for it.", "says": "The borrower pays for lost pieces", "kind": "decision"},
+      {"id": "d4", "chat": "main", "message": 5, "quote": "I decided against late fees", "says": "No late fees", "kind": "rejected"},
+      {"id": "d5", "chat": "main", "message": 7, "quote": "Meera keeps the list in a notebook.", "says": "Meera keeps the list on paper", "kind": "decision"},
+      {"id": "d6", "chat": "main", "message": 7, "quote": "We are not going to build an app for this.", "says": "No app", "kind": "rejected"}
+    ],
+    "not_decided": [],
+    "either": [],
+    "contradictions": [],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

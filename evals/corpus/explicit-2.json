@@ -1,0 +1,34 @@
+{
+  "id": "explicit-2",
+  "category": "explicit decisions",
+  "split": "dev",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "Help me plan the food for my sister's wedding. 120 guests, mostly vegetarian."},
+      {"role": "assistant", "text": "A buffet suits that size, and it usually costs less per head than plated service. Do you have a fixed budget?"},
+      {"role": "user", "text": "Let's go with a buffet. The budget is 90,000 rupees for food and that is fixed."},
+      {"role": "assistant", "text": "With 120 guests that gives 750 rupees each. Should there be live counters?"},
+      {"role": "user", "text": "Yes, one live dosa counter. No alcohol, the hall does not allow it."},
+      {"role": "assistant", "text": "Noted: a buffet, one dosa counter and no alcohol. What about dessert?"},
+      {"role": "user", "text": "My aunt is making the sweets, so we don't order dessert. The final headcount goes to the caterer on 3 May."},
+      {"role": "assistant", "text": "Then I will ask the caterer for a quote without dessert."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 3, "quote": "Let's go with a buffet.", "says": "Buffet, not plated", "kind": "decision", "also": [{"message": 6, "quote": "a buffet"}]},
+      {"id": "d2", "chat": "main", "message": 3, "quote": "The budget is 90,000 rupees for food and that is fixed.", "says": "Food budget 90,000 rupees", "kind": "constraint"},
+      {"id": "d3", "chat": "main", "message": 5, "quote": "one live dosa counter", "says": "One live dosa counter", "kind": "decision", "also": [{"message": 6, "quote": "one dosa counter"}]},
+      {"id": "d4", "chat": "main", "message": 5, "quote": "No alcohol", "says": "No alcohol", "kind": "constraint", "also": [{"message": 6, "quote": "no alcohol"}]},
+      {"id": "d5", "chat": "main", "message": 7, "quote": "we don't order dessert", "says": "Do not order dessert", "kind": "rejected"},
+      {"id": "d6", "chat": "main", "message": 7, "quote": "The final headcount goes to the caterer on 3 May.", "says": "Headcount to the caterer on 3 May", "kind": "decision"}
+    ],
+    "not_decided": [],
+    "either": [],
+    "contradictions": [],
+    "either_contradictions": [],
+    "depends": [],
+    "either_depends": []
+  }
+}

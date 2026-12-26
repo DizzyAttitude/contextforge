@@ -1,0 +1,32 @@
+{
+  "id": "contradictory-1",
+  "category": "contradictory requirements",
+  "split": "dev",
+  "fork": null,
+  "chats": {
+    "main": [
+      {"role": "user", "text": "I need a spec for a visitor sign-in tablet at our clinic. Visitors must never have to type anything."},
+      {"role": "assistant", "text": "Then a badge scan or a tap on a name in a list would work."},
+      {"role": "user", "text": "Every visitor must enter their phone number so that we can call them back."},
+      {"role": "assistant", "text": "Those two pull against each other. A phone number normally has to be typed. Could the receptionist enter it?"},
+      {"role": "user", "text": "Good point, I'm not sure yet how to solve that. Also, it must work offline, and the list must show up on the reception computer within a minute."},
+      {"role": "assistant", "text": "Both can hold if the tablet and the computer share a local network."}
+    ]
+  },
+  "expected": {
+    "decisions": [
+      {"id": "d1", "chat": "main", "message": 1, "quote": "Visitors must never have to type anything.", "says": "Visitors type nothing", "kind": "constraint"},
+      {"id": "d2", "chat": "main", "message": 3, "quote": "Every visitor must enter their phone number", "says": "Visitors enter a phone number", "kind": "constraint"},
+      {"id": "d3", "chat": "main", "message": 5, "quote": "it must work offline", "says": "Works offline", "kind": "constraint"},
+      {"id": "d4", "chat": "main", "message": 5, "quote": "the list must show up on the reception computer within a minute", "says": "List reaches reception within a minute", "kind": "constraint"}
+    ],
+    "not_decided": [
+      {"chat": "main", "message": 5, "quote": "I'm not sure yet how to solve that", "why": "open"}
+    ],
+    "either": [],
+    "contradictions": [["d1", "d2"]],
+    "either_contradictions": [["d3", "d4"]],
+    "depends": [],
+    "either_depends": []
+  }
+}
