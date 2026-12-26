@@ -90,7 +90,7 @@ Chats are grouped by project, with branches below the chat they came from. The m
 1. **Decided differently** comes first: both chats changed the same thing. Pick a side, keep both, or leave them different.
 2. Below that, what only one chat decided, next to what the other chat holds now. You see what a decision would replace before you pick it.
 3. **Relies on** warns you when a decision needs another one that the receiving chat has never heard of. Bring it too, or leave it out and the update says so.
-4. Something only the AI said, which you never confirmed, is marked. So is a question that is still open. Neither goes over unless you pick it by hand.
+4. Something only the AI said, which you never clearly confirmed, is marked. So is a question that is still open, and an answer of yours that was not worded as a decision. None of them goes over unless you pick it by hand.
 5. The preview shows the plan before and after, and the exact message. If a chat changes in the meantime, nothing is written and you review again.
 
 It works from the keyboard: `↑` `↓` to move, `←` `→` to bring a decision to that side, `B` to keep both, `X` to leave out, `Enter` for the source, `P` to preview. `?` lists all keys.
@@ -136,15 +136,26 @@ ContextForge reads session files and never changes them.
 
 The [JSON format](docs/format.md) is documented. An imported file is checked: if a quote is not in the message it names, the whole file is refused.
 
-## Two ways to find decisions
+## How it finds decisions
 
-In the browser, the offline reader is the default. It follows wording rules, so it finds plainly stated decisions in English and misses implied ones.
+In the browser, offline rules read the chats. They need no model and send nothing. On [32 annotated test chats](evals/README.md), measured on the part that was not used for tuning:
 
-**Summarise with Haiku** is optional and needs Claude Code installed and signed in. It sends that chat to Anthropic and counts towards your Claude usage. Haiku runs with all tools off, and any decision whose quote is not in the chat word for word is dropped.
+| | 0.1.0 | 0.2.0 |
+|---|---|---|
+| Decisions you can see and pick | 20% | 83% |
+| Decisions shown as decided | 13% | 52% |
+| Of what is shown as decided, how much is right | 44% | 97% |
+| Contradictions found | 0 of 9 | 1 of 9 |
 
+So the rules seldom claim something false, but they miss some decisions and most contradictions that are put in unrelated words. The test chats are invented, short and in English; expect less on long real ones.
+
+**A model can read a chat instead**, and it is always optional. ContextForge works with any command that takes JSON and returns JSON: Haiku through Claude Code, a model on your own computer, or your own script. It found 97% of the decisions in the same test, and reported more false ones. Each quote and each "you agreed" is checked against the messages first. See [model readers](docs/readers.md).
 ## More
 
-- [What works where, and known limits](docs/limits.md)
+- [Compatibility report](docs/compatibility.md) and [known limits](docs/limits.md)
+- [Changelog](CHANGELOG.md)
+- [How well it finds decisions](evals/README.md), with the annotated chats
+- [Model readers](docs/readers.md)
 - [Architecture](docs/architecture.md)
 - [Comparison with similar projects](docs/research.md)
 - [The three interface concepts](docs/concepts/README.md)

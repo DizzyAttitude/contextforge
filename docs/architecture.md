@@ -4,7 +4,7 @@ One Python process, one SQLite file and a plain HTML interface. No packages, bui
 
 ```
 Browser ── choices ──> server.py ──> core.py ──> contextforge.db <── mcp.py <── /merge, /compare, /bisect
-        <── preview ──   │        └─> extract.py ──(optional)──> claude CLI, Haiku
+        <── preview ──   │        └─> extract.py (offline rules), or reader.py ──(optional)──> any model
                          └─> sessions.py <── Claude Code and Codex session files (read only)
 
 Claude Code or Codex ── prompt sent ──> contextforge hook ── approved updates ──> the same session
@@ -12,7 +12,8 @@ Claude Code or Codex ── prompt sent ──> contextforge hook ── approve
 
 | File | Job |
 |---|---|
-| `extract.py` | Reads exports; turns messages into topics and memories |
+| `extract.py` | Reads exports; finds decisions with offline rules |
+| `reader.py` | Optional: hands a chat to a model through one small [interface](readers.md) and checks the answer |
 | `core.py` | Message graph, comparison, dependencies, merge, history, bisect, versions |
 | `portable.py` | Markdown and JSON export of a chat; export and import of a whole project ([format](format.md)) |
 | `sessions.py` | Finds and reads Claude Code and Codex sessions; adds and removes the hook |
@@ -29,6 +30,7 @@ Claude Code or Codex ── prompt sent ──> contextforge hook ── approve
 
 - **Messages** point to their parent, which makes a directed acyclic graph. A conversation is a pointer to its last message, so a branch copies nothing.
 - **Memories** belong to a conversation and hold a kind, topic, text, source message and exact quote.
+- **Evidence** holds, for a proposal of the assistant, the message and words with which the person agreed. It also marks answers that are not worded as a decision.
 - **Contexts** are chains of versions. Each version stores its full state and the chats it drew from. Rolling back adds a version that repeats an old state, so history is never lost.
 - **Events** record every merge and undo with their decisions and quotes. They are only added, never changed, and they outlive the chats they came from.
 - **Left out** holds the decisions a person looked at and did not want in the other chat, so they are not offered as new again.
@@ -55,11 +57,13 @@ The code that builds the preview also writes the export, and a test checks that 
 
 ### Dependencies
 
-A decision relies on an earlier one if it uses a word that first came up there and that the receiving chat has never used. "We'll launch in February, because QR codes need no wiring" relies on "We'll put a printed QR code on every desk". Common words are ignored. If the person leaves the earlier decision out, the update says so.
+A decision relies on an earlier one if it uses a word that first came up there and that the receiving chat has never used. "We'll launch in February, because QR codes need no wiring" relies on "We'll put a printed QR code on every desk". Common words are ignored. A decision that opens with "so", "then" or "since" relies on the one just before it. A model reader can add links in other words. If the person leaves the earlier decision out, the update says so.
 
 ### Confirmed or not
 
-A claim in an assistant's message counts as confirmed if the person's next message starts with agreement. Everything the person wrote counts. Open questions never count as decided.
+A claim in an assistant's message counts as confirmed only if the person's next message is a clear yes, and those words are kept as evidence. "Okay" followed by a question, a condition or a doubt is not a clear yes. If the assistant's message ends with a question, the yes belongs to that question. What the person wrote counts, except leanings ("probably"), sentences that were cut off, and open questions. A person's answer that is not worded as a decision is offered with a mark.
+
+The summary of a chat is its first three confirmed decisions that still stand, word for word. No model writes it.
 
 ## The map
 
@@ -107,13 +111,16 @@ Both tools keep each conversation as a file with one JSON record per line. Neith
 
 ## Detecting contradictions
 
-Offline rules compare numbers and months on the same subject, known either/or choices such as databases, and yes against no. Haiku can add pairs that the rules cannot see. A person always decides.
+Offline rules compare numbers and months on the same subject, known either/or choices such as databases, yes against no, and a thing that one side rules out and the other uses. Inside one chat, a decision also ends when the person names it and changes course ("no to WordPress, let's switch to Google Sites"). A proposal of the assistant never ends a decision of the person. A model can add pairs that the rules cannot see. A person always decides.
+
+How well this works is [measured on annotated chats](../evals/README.md), and the tests fail if it gets worse.
 
 ## Safety
 
 - The server listens on this computer only, and refuses requests from other websites.
 - Imported text is always displayed as text and never run.
 - An imported project file is not trusted: message ids, links and quotes are checked, and one failure refuses the whole file.
+- What a model returns is checked against the messages before it is stored ([what is checked](readers.md#what-contextforge-checks)). The command for a model can only be set where ContextForge is started, never from the page.
 - Haiku runs with no tools, no connectors and an empty folder, because an imported chat could contain hostile instructions.
 - The hook only passes on updates the person approved, and only to the session they were approved for.
 - The MCP server can add an update to a chat and nothing else. Chat text it returns is labelled as evidence, not instructions, and it can return any session of either tool on this computer when the agent asks for it.
@@ -122,7 +129,7 @@ Offline rules compare numbers and months on the same subject, known either/or ch
 
 ## Known limits
 
-See [What works where, and known limits](limits.md).
+See [Known limits](limits.md) and the [compatibility report](compatibility.md).
 
 ## Left out on purpose
 

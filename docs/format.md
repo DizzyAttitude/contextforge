@@ -16,6 +16,7 @@
     "id": "d1", "chat": "c1", "text": "We'll launch the pilot in February.", "kind": "decision", "topic": "Schedule",
     "confirmed": true, "brought_from": null,
     "source": { "chat": "c1", "title": "QR codes", "tool": "Codex", "message": 13, "message_id": "m13", "said_by": "user", "quote": "We'll launch the pilot in February" },
+    "agreed": null,
     "replaced": [{ "text": "We'll launch the pilot in March.", "source": { "...": "same shape" } }]
   }],
   "history": [{ "kind": "merge", "from": "QR codes", "into": "Seat finder", "when": "2026-12-26T10:00:00Z", "undone": false, "decisions": [] }]
@@ -25,7 +26,8 @@
 | Field | Meaning |
 |---|---|
 | `kind` of a decision | `decision`, `constraint`, `fact`, `rejected` or `question` |
-| `confirmed` | `false` if only the assistant said it, or if it is an open question |
+| `confirmed` | `false` if only the assistant said it, if it is an open question, or if it was an answer not worded as a decision |
+| `agreed` | For a proposal of the assistant: the message number, id and words with which the person agreed. Otherwise `null` |
 | `brought_from` | The chat it was merged from, if it did not start in this one |
 | `source.message` | The number of the message, counted from 1 in the chat named by `source.chat` |
 | `role` of a message | `user`, `assistant`, `document`, or `update` for an approved merge |
